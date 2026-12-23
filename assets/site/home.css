@@ -111,7 +111,7 @@ html:not(.js) :is(.dial,.runs,.f-theme,#step-simulated>p span){display:none}
 .hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px clamp(24px,4vw,56px);align-items:end;margin-bottom:clamp(20px,2.6vw,34px)}
 .top h2{font-size:clamp(1.7rem,1.2rem + 1.7vw,2.6rem);line-height:1.04}
-.top p{max-width:44em}.top sup{line-height:0}
+.top>div{display:grid;gap:10px}.top p{max-width:44em}.top code{white-space:nowrap}.top sup{line-height:0}
 .group{display:grid;grid-template-columns:5.9rem minmax(0,1fr);border-top:2px solid var(--ink)}
 .group h3{font-size:1.75rem;line-height:1;letter-spacing:-.02em;position:sticky;top:16px;align-self:start;padding:17px 0 14px}
 .group h3 small{display:block;font-size:.95rem;font-weight:400;letter-spacing:0;line-height:1.3;margin-top:6px}
