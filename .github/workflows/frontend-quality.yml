@@ -6,6 +6,8 @@ on:
       - ".github/scripts/**"
       - ".github/workflows/frontend-quality.yml"
       - "index.html"
+      - "assets/chain/**"
+      - "resources/**"
       - "sitemap.xml"
       - "public-graph.manifest.json"
       - "public-graph.manifest.upstream.json"
@@ -18,12 +20,16 @@ on:
       - ".github/scripts/**"
       - ".github/workflows/frontend-quality.yml"
       - "index.html"
+      - "assets/chain/**"
+      - "resources/**"
       - "sitemap.xml"
       - "public-graph.manifest.json"
       - "public-graph.manifest.upstream.json"
       - "public-graph.source-ref.json"
       - "scripts/sync_public_graph.mjs"
   workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
   workflow_run:
     workflows:
       - "pages-build-deployment"
@@ -66,6 +72,7 @@ jobs:
     # GitHub Pages is still serving the previous deployment.
     if: >
       github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'schedule' ||
       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -86,7 +93,11 @@ jobs:
       - name: Verify Chrome
         run: google-chrome --version
 
+      - name: Open every public link
+        run: node .github/scripts/check_public_links.mjs
+
       - name: Run full quality gate
+        if: always()
         # SCPortal and Homepage are independent repositories, so their commit SHAs
         # are intentionally not compared here. The gate verifies that SCPortal
         # publishes a release marker; graph provenance is pinned by source-ref.json.
@@ -94,6 +105,7 @@ jobs:
 
       - name: Locate latest report
         id: report
+        if: always()
         run: |
           latest="$(ls -td .omx/reports/frontend-quality-* | head -1)"
           echo "path=$latest" >> "$GITHUB_OUTPUT"
@@ -103,6 +115,7 @@ jobs:
           sed -n '1,120p' "$latest/summary.md" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload quality report artifact
+        if: always()
         uses: actions/upload-artifact@v7.0.1
         with:
           name: frontend-quality-report-${{ github.run_id }}

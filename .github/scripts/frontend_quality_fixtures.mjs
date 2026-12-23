@@ -4,13 +4,20 @@ const EXPECTED_HOMEPAGE_GUIDE_BADGES = 4;
 const SCPORTAL_URL = 'https://peterponyu.github.io/scportal/';
 const LIORA_URL = 'https://peterponyu.github.io/liora-ui/';
 const SCCCVGBEN_ATLAS_URL = 'https://peterponyu.github.io/scCCVGBen/';
-const MODEL_ROUTER_URL = 'https://github.com/PeterPonyu/model-router';
+const MCCVAE_URL = 'https://peterponyu.github.io/MCCVAE/';
+const PRIVATE_ROUTER_URL = 'https://github.com/PeterPonyu/model-router';
 
 const SCPORTAL_PUBLIC_ROUTE_PATTERNS = Object.freeze({
   datasets: /^\/scportal\/datasets$/i,
   explorer: /^\/scportal\/explorer$/i,
   benchmarks: /^\/scportal\/(?:benchmarks|metrics)$/i,
   models: /^\/scportal\/(?:models|model-catalog|methods)$/i,
+});
+
+const MCCVAE_PUBLIC_ROUTE_PATTERNS = Object.freeze({
+  models: /^\/MCCVAE\/models$/i,
+  datasets: /^\/MCCVAE\/datasets$/i,
+  metrics: /^\/MCCVAE\/metrics$/i,
 });
 
 const LIORA_PUBLIC_ROUTE_PATTERNS = Object.freeze({
@@ -41,6 +48,7 @@ const positiveFixtures = Object.freeze({
         <a href="https://peterponyu.github.io/scccvgben-next/">scCCVGBen</a>
         <a href="https://peterponyu.github.io/scCCVGBen/">scCCVGBen Atlas</a>
         <a href="https://peterponyu.github.io/gahib-site/">GAHIB</a>
+        <a href="https://peterponyu.github.io/MCCVAE/">MCCVAE</a>
       </div>
     </div>
     <aside class="routing-aside">
@@ -55,9 +63,7 @@ const positiveFixtures = Object.freeze({
       <h2>More linked pages</h2>
       <a href="https://peterponyu.github.io/liora-ui/">LAIOR Benchmarks</a>
       <a href="https://peterponyu.github.io/iAODE/">iAODE Pages</a>
-      <a href="https://github.com/PeterPonyu/model-router">Model Router</a>
     </div>
-    <div class="resource-card"><span>Local infrastructure</span></div>
   </section>
 </body>
 </html>`,
@@ -102,16 +108,17 @@ const positiveFixtures = Object.freeze({
   mccvae: `<!doctype html>
 <html>
 <head>
-  <title>MCCVAE Landing Page</title>
-  <meta name="robots" content="noindex, follow">
+  <title>MCCVAE portal - Single-Cell Analysis</title>
   <link rel="canonical" href="https://peterponyu.github.io/MCCVAE/">
 </head>
 <body>
   <main>
-    <p>Landing-Only Project Surface</p>
-    <h1>MCCVAE Landing</h1>
-    <p>MCCVAE is exposed here as a landing-only project page for a local-first workflow.</p>
-    <p>The operational MCCVAE training interface is intentionally not exposed here as a public app.</p>
+    <nav aria-label="MCCVAE portal routes">
+      <a href="/MCCVAE/datasets">Datasets</a>
+      <a href="/MCCVAE/models">Models</a>
+      <a href="/MCCVAE/metrics">Metrics</a>
+    </nav>
+    <h1>MCCVAE portal</h1>
     <a href="https://peterponyu.github.io/">Homepage</a>
     <a href="https://peterponyu.github.io/scportal/">SCPortal</a>
     <a href="https://github.com/PeterPonyu/MCCVAE">Open Repository</a>
@@ -200,11 +207,19 @@ const negativeCases = Object.freeze([
     }),
   },
   {
-    id: 'homepage-router-link-removed',
-    expectedFailure: 'Homepage must link to the Model Router public protocol.',
+    id: 'homepage-private-repository-linked',
+    expectedFailure: 'Homepage must not link to a private repository.',
     mutate: (fixtures) => ({
       ...fixtures,
-      homepage: fixtures.homepage.replaceAll(MODEL_ROUTER_URL, 'https://example.com/router/'),
+      homepage: fixtures.homepage.replace('</aside>', `<a href="${PRIVATE_ROUTER_URL}">Model Router</a></aside>`),
+    }),
+  },
+  {
+    id: 'homepage-mccvae-portal-removed',
+    expectedFailure: 'Homepage must link to the MCCVAE portal.',
+    mutate: (fixtures) => ({
+      ...fixtures,
+      homepage: fixtures.homepage.replaceAll(MCCVAE_URL, 'https://example.com/mccvae/'),
     }),
   },
   {
@@ -262,24 +277,19 @@ const negativeCases = Object.freeze([
     }),
   },
   {
-    id: 'mccvae-landing-only-language-removed',
-    expectedFailure: 'MCCVAE must preserve landing-only language.',
+    id: 'mccvae-metric-route-removed',
+    expectedFailure: 'MCCVAE must link to its model, dataset, and metric pages.',
     mutate: (fixtures) => ({
       ...fixtures,
-      mccvae: fixtures.mccvae
-        .replace('Landing-Only Project Surface', 'Public Application Surface')
-        .replace('landing-only project page', 'live hosted application'),
+      mccvae: fixtures.mccvae.replace('\n      <a href="/MCCVAE/metrics">Metrics</a>', ''),
     }),
   },
   {
-    id: 'mccvae-live-app-route-promoted',
-    expectedFailure: 'MCCVAE must not promote live app routes.',
+    id: 'mccvae-hidden-from-search',
+    expectedFailure: 'The MCCVAE portal must allow indexing.',
     mutate: (fixtures) => ({
       ...fixtures,
-      mccvae: fixtures.mccvae.replace(
-        '<a href="https://github.com/PeterPonyu/MCCVAE">Open Repository</a>',
-        '<a href="https://peterponyu.github.io/MCCVAE/models/">Launch App</a>',
-      ),
+      mccvae: fixtures.mccvae.replace('</head>', '<meta name="robots" content="noindex, follow"></head>'),
     }),
   },
   {
@@ -436,8 +446,8 @@ export function validateHomepageFixture(html) {
   );
   collectCheck(!textIncludes(apps, 'Also in the public graph') && !textIncludes(apps, 'Hidden by design'), 'Homepage must not contain retired public-graph boundary copy.', failures);
   collectCheck(hasHrefContaining(apps, SCCCVGBEN_ATLAS_URL), 'Homepage must link to the scCCVGBen atlas.', failures);
-  collectCheck(hasHrefContaining(apps, MODEL_ROUTER_URL), 'Homepage must link to the Model Router public protocol.', failures);
-  collectCheck(textIncludes(apps, 'local infrastructure'), 'Homepage must label Model Router as local infrastructure.', failures);
+  collectCheck(hasHrefContaining(apps, MCCVAE_URL), 'Homepage must link to the MCCVAE portal.', failures);
+  collectCheck(!hasHrefContaining(html, PRIVATE_ROUTER_URL), 'Homepage must not link to a private repository.', failures);
   collectCheck(!hasHrefContaining(apps, '/iAODE/frontend/'), 'Homepage must not promote iAODE Workspace as a visible app destination.', failures);
   collectCheck(!/(localhost|127\.0\.0\.1|file:\/|\/home\/)/i.test(apps), 'Homepage #apps must not expose private runtime URLs or paths.', failures);
 
@@ -472,20 +482,16 @@ export function validateLioraFixture(html) {
 export function validateMccvaeFixture(html) {
   const failures = [];
   const text = stripTags(html).toLowerCase();
-  const promotesLiveAppRoutes = hasHrefMatching(html, /\/MCCVAE\/(?:datasets|models|metrics|explorer)(?:\/|$)/i);
-  const promotesLiveAppCopy = ['launch app', 'open app', 'try the app', 'explore datasets', 'launch explorer', 'training ui'].some((phrase) => text.includes(phrase));
+  const routes = routePresence(html, MCCVAE_URL, MCCVAE_PUBLIC_ROUTE_PATTERNS);
 
-  collectCheck(/<title>[^<]*MCCVAE[^<]*Landing[^<]*<\/title>/i.test(html), 'MCCVAE title must identify the landing page.', failures);
+  collectCheck(/<title>[^<]*MCCVAE[^<]*<\/title>/i.test(html), 'MCCVAE title must contain MCCVAE.', failures);
   collectCheck(/rel=["']canonical["'][^>]*href=["']https:\/\/peterponyu\.github\.io\/MCCVAE\/["']/i.test(html), 'MCCVAE canonical URL must point to /MCCVAE/.', failures);
-  collectCheck(/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html), 'MCCVAE landing page must keep noindex robots metadata.', failures);
+  collectCheck(!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html), 'The MCCVAE portal must allow indexing.', failures);
   collectCheck(hasHrefContaining(html, 'peterponyu.github.io/'), 'MCCVAE must link to homepage.', failures);
   collectCheck(hasHrefContaining(html, 'scportal'), 'MCCVAE must link to SCPortal.', failures);
   collectCheck(hasHrefContaining(html, 'github.com/PeterPonyu/MCCVAE'), 'MCCVAE must link to source repository.', failures);
-  collectCheck(text.includes('landing-only') || text.includes('landing only'), 'MCCVAE must preserve landing-only language.', failures);
-  collectCheck(text.includes('local-first'), 'MCCVAE must preserve local-first boundary language.', failures);
-  collectCheck(text.includes('not exposed here as a public app'), 'MCCVAE must state the training interface is not public.', failures);
-  collectCheck(!promotesLiveAppRoutes, 'MCCVAE must not promote live app routes.', failures);
-  collectCheck(!promotesLiveAppCopy, 'MCCVAE must not use live-app promotion copy.', failures);
+  collectCheck(allRoutesPresent(routes), 'MCCVAE must link to its model, dataset, and metric pages.', failures);
+  collectCheck(!text.includes('training ui'), 'MCCVAE must not promote the local training tool.', failures);
 
   return failures;
 }

@@ -55,17 +55,14 @@ const lioraSite = siteById.get('liora_benchmarks');
 const iaodeWorkspaceSite = siteById.get('iaode_workspace');
 const mccvaeSite = siteById.get('mccvae');
 const atlasSite = siteById.get('scccvgben_atlas');
-const modelRouter = manifest.resources?.find((resource) => resource.id === 'model_router');
 
 assert(manifest.version === '2.0', 'Homepage mirror must use public-graph v2.');
 assert(homepageSite?.role === 'identity_root', 'Homepage must remain identity_root.');
 assert(scportalSite?.role === 'discovery_hub', 'SCPortal must remain discovery_hub.');
 assert(lioraSite?.role === 'microsite', 'Liora must remain a microsite.');
 assert(iaodeWorkspaceSite?.availability === 'local_only', 'iAODE workspace must remain local_only.');
-assert(mccvaeSite?.availability === 'landing_only', 'MCCVAE must remain landing_only.');
+assert(mccvaeSite?.availability === 'public', 'The MCCVAE portal must be public.');
 assert(atlasSite?.canonical_url === 'https://peterponyu.github.io/scCCVGBen/', 'scCCVGBen atlas must remain canonical.');
-assert(modelRouter?.runtime_endpoint === null, 'Model Router must not expose a runtime endpoint.');
-assert(modelRouter?.public_url === 'https://github.com/PeterPonyu/model-router', 'Model Router public URL must remain GitHub-only.');
 
 for (const site of manifest.sites) {
   if (site.visibility.homepage !== 'hidden' && site.availability === 'public') {
@@ -90,9 +87,8 @@ assert(
 assert(homepage.includes('https://peterponyu.github.io/scportal/'), 'Homepage must link to SCPortal.');
 assert(homepage.includes('https://peterponyu.github.io/liora-ui/'), 'Homepage must link to Liora UI.');
 assert(homepage.includes('https://peterponyu.github.io/scCCVGBen/'), 'Homepage must link to the scCCVGBen atlas.');
-assert(homepage.includes('https://github.com/PeterPonyu/model-router'), 'Homepage must link to the Model Router public protocol.');
+assert(!homepage.includes('https://github.com/PeterPonyu/model-router'), 'Homepage must not link to a private repository.');
 assert(!homepage.includes('href="https://peterponyu.github.io/iAODE/frontend/"'), 'Homepage must not link to iAODE Workspace.');
-assert(!generatedGraphText.includes('https://peterponyu.github.io/MCCVAE/'), 'Generated graph cards must not promote MCCVAE landing-only pages.');
 
 assert(sitemap.includes('https://peterponyu.github.io/'), 'Sitemap must include homepage.');
 assert(sitemap.includes('https://peterponyu.github.io/scportal/'), 'Sitemap must include SCPortal.');
@@ -100,7 +96,9 @@ assert(sitemap.includes('https://peterponyu.github.io/liora-ui/'), 'Sitemap must
 assert(sitemap.includes('https://peterponyu.github.io/iAODE/'), 'Sitemap must include iAODE Pages.');
 assert(sitemap.includes('https://peterponyu.github.io/scCCVGBen/'), 'Sitemap must include the scCCVGBen atlas.');
 assert(!sitemap.includes('https://peterponyu.github.io/iAODE/frontend/'), 'Sitemap must exclude iAODE workspace.');
-assert(!sitemap.includes('https://peterponyu.github.io/MCCVAE/'), 'Sitemap must exclude MCCVAE landing-only surface.');
+assert(sitemap.includes('https://peterponyu.github.io/MCCVAE/'), 'Sitemap must include the MCCVAE portal.');
+assert(sitemap.includes('https://peterponyu.github.io/resources/'), 'Sitemap must include the index of public resources.');
+assert(homepage.includes('href="resources/"'), 'Homepage must link to the index of public resources.');
 assert(!/(localhost|127\.0\.0\.1|file:\/|\/home\/)/i.test(homepage), 'Homepage must not expose private runtime URLs or paths.');
 assert(!/(localhost|127\.0\.0\.1|file:\/|\/home\/)/i.test(sitemap), 'Sitemap must not expose private runtime URLs or paths.');
 

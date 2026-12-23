@@ -206,11 +206,11 @@
                   <span>peer-reviewed papers highlighted on this homepage</span>
                 </div>
                 <div class="stat-card">
-                  <strong><!-- HOMEPAGE_SOFTWARE_COUNT_START -->10<!-- HOMEPAGE_SOFTWARE_COUNT_END --></strong>
+                  <strong><!-- HOMEPAGE_SOFTWARE_COUNT_START -->13<!-- HOMEPAGE_SOFTWARE_COUNT_END --></strong>
                   <span>published software projects with code or package distribution</span>
                 </div>
                 <div class="stat-card">
-                  <strong><!-- HOMEPAGE_ROUTE_COUNT_START -->7<!-- HOMEPAGE_ROUTE_COUNT_END --></strong>
+                  <strong><!-- HOMEPAGE_ROUTE_COUNT_START -->8<!-- HOMEPAGE_ROUTE_COUNT_END --></strong>
                   <span>public sites and tools linked from this homepage</span>
                 </div>
               </div>
@@ -305,7 +305,7 @@
             <span class="badge">Secondary Route</span>
           </div>
           <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">iAODE Pages</h3>
-          <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Public-facing iAODE destination for datasets, explorer pages, and project overview content.</p>
+          <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Simulated trajectories in the Continuity Explorer, 113 public studies in the dataset browser, and their statistics.</p>
           <span class="mt-3 inline-flex text-xs font-medium" style="color:var(--accent)">Open iAODE Pages &rarr;</span>
         </a>
         <a href="https://peterponyu.github.io/scccvgben-next/" target="_blank" rel="noopener noreferrer" class="glass rounded-2xl p-4 block transition-all group">
@@ -335,50 +335,125 @@
           <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Reference atlas for scCCVGBen datasets, methods, metrics, and the companion application.</p>
           <span class="mt-3 inline-flex text-xs font-medium" style="color:var(--accent)">Open scCCVGBen Atlas &rarr;</span>
         </a>
+        <a href="https://peterponyu.github.io/MCCVAE/" target="_blank" rel="noopener noreferrer" class="glass rounded-2xl p-4 block transition-all group">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.16em]" style="color:var(--text-m)">Microsite</span>
+            <span class="badge">Secondary Route</span>
+          </div>
+          <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">MCCVAE</h3>
+          <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Portal of the MCCVAE benchmark: public scRNA-seq and scATAC-seq studies, 13 metrics and 29 baseline models.</p>
+          <span class="mt-3 inline-flex text-xs font-medium" style="color:var(--accent)">Open MCCVAE &rarr;</span>
+        </a>
               <!-- PUBLIC_GRAPH_ROUTE_STRIP_END -->
       </div>
     </div>
   </section>
 
 
-  <!-- Flagship Journey -->
-  <section id="journey" class="py-8">
+  <!-- How the public sites connect: the steps come from assets/chain/chain.json, by scripts/sync_public_graph.mjs -->
+  <section id="journey" class="py-8" data-public-chain>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 fade-in">
       <div class="glass rounded-[28px] p-6 md:p-7">
         <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-5">
           <div>
-            <span class="kicker">Suggested route</span>
-            <h2 class="section-title text-2xl mt-2 mb-2">Start broad, then open the detail you need</h2>
-            <p class="text-sm max-w-3xl" style="color:var(--text-m)">A simple path from the homepage overview to broader browsing and then benchmark-specific detail.</p>
+            <span class="kicker">How the sites connect</span>
+            <h2 class="section-title text-2xl mt-2 mb-2">From the data to the code in six steps</h2>
+            <p class="text-sm max-w-3xl" style="color:var(--text-m)">The same public data sets, metrics and methods run through the single-cell sites, from the data to the package that runs a method.</p>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="badge">Overview</span>
-            <span class="badge">Browse</span>
-            <span class="badge">Compare</span>
-          </div>
+          <a href="resources/" class="badge">Search all data sets, metrics and methods</a>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- PUBLIC_CHAIN_START -->
           <div class="step-card">
-            <span class="step-index">01</span>
-            <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">Homepage: overview</h3>
-            <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Research themes, publication highlights, profile links, and released tools in one place.</p>
+            <div class="flex items-center justify-between gap-3">
+              <span class="step-index">01</span>
+              <strong class="text-lg" style="color:var(--text-h)">214</strong>
+            </div>
+            <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">Data sets</h3>
+            <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Public studies, by GEO series.</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <a href="https://peterponyu.github.io/scportal/datasets/" target="_blank" rel="noopener noreferrer" class="badge">SCPortal</a>
+              <a href="https://peterponyu.github.io/iAODE/datasets/" target="_blank" rel="noopener noreferrer" class="badge">iAODE</a>
+              <a href="https://peterponyu.github.io/liora-ui/datasets/" target="_blank" rel="noopener noreferrer" class="badge">LAIOR Benchmarks</a>
+              <a href="https://peterponyu.github.io/MCCVAE/datasets/" target="_blank" rel="noopener noreferrer" class="badge">MCCVAE portal</a>
+              <a href="https://peterponyu.github.io/scccvgben-next/datasets/" target="_blank" rel="noopener noreferrer" class="badge">scCCVGBen cards</a>
+              <a href="https://peterponyu.github.io/scCCVGBen/datasets/" target="_blank" rel="noopener noreferrer" class="badge">scCCVGBen atlas</a>
+              <a href="https://peterponyu.github.io/gahib-site/data/" target="_blank" rel="noopener noreferrer" class="badge">GAHIB</a>
+            </div>
           </div>
-          <a href="https://peterponyu.github.io/scportal/" target="_blank" rel="noopener noreferrer" class="step-card block transition-all">
-            <span class="step-index">02</span>
-            <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">SCPortal: browse the catalog</h3>
-            <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Compare datasets, models, benchmarks, and related tools across the public work.</p>
-            <span class="mt-3 inline-flex text-xs font-medium" style="color:var(--accent)">Open SCPortal &rarr;</span>
-          </a>
-          <a href="https://peterponyu.github.io/liora-ui/" target="_blank" rel="noopener noreferrer" class="step-card block transition-all">
-            <span class="step-index">03</span>
-            <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">LAIOR: compare benchmarks</h3>
-            <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Model, dataset, and metric pages when you need benchmark-specific detail.</p>
-            <span class="mt-3 inline-flex text-xs font-medium" style="color:var(--accent)">Open benchmarks &rarr;</span>
-          </a>
+          <div class="step-card">
+            <div class="flex items-center justify-between gap-3">
+              <span class="step-index">02</span>
+              <strong class="text-lg" style="color:var(--text-h)">320</strong>
+            </div>
+            <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">Simulated trajectories</h3>
+            <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Runs with known continuity; they show how each latent-space metric reacts.</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <a href="https://peterponyu.github.io/scportal/explorer/" target="_blank" rel="noopener noreferrer" class="badge">SCPortal</a>
+              <a href="https://peterponyu.github.io/iAODE/explorer/explorer/" target="_blank" rel="noopener noreferrer" class="badge">iAODE explorer</a>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="flex items-center justify-between gap-3">
+              <span class="step-index">03</span>
+              <strong class="text-lg" style="color:var(--text-h)">26</strong>
+            </div>
+            <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">Metrics</h3>
+            <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Clusters, 2-D view, latent space, run time.</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <a href="https://peterponyu.github.io/scportal/benchmarks/" target="_blank" rel="noopener noreferrer" class="badge">SCPortal</a>
+              <a href="https://peterponyu.github.io/liora-ui/metrics/" target="_blank" rel="noopener noreferrer" class="badge">LAIOR Benchmarks</a>
+              <a href="https://peterponyu.github.io/MCCVAE/metrics/" target="_blank" rel="noopener noreferrer" class="badge">MCCVAE portal</a>
+              <a href="https://peterponyu.github.io/scccvgben-next/metrics/" target="_blank" rel="noopener noreferrer" class="badge">scCCVGBen cards</a>
+              <a href="https://peterponyu.github.io/scCCVGBen/metrics/" target="_blank" rel="noopener noreferrer" class="badge">scCCVGBen atlas</a>
+              <a href="https://peterponyu.github.io/gahib-site/metrics/" target="_blank" rel="noopener noreferrer" class="badge">GAHIB</a>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="flex items-center justify-between gap-3">
+              <span class="step-index">04</span>
+              <strong class="text-lg" style="color:var(--text-h)">67</strong>
+            </div>
+            <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">Methods</h3>
+            <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Methods, graph encoders and cell graphs that the papers compare.</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <a href="https://peterponyu.github.io/scportal/models/" target="_blank" rel="noopener noreferrer" class="badge">SCPortal</a>
+              <a href="https://peterponyu.github.io/liora-ui/models/" target="_blank" rel="noopener noreferrer" class="badge">LAIOR Benchmarks</a>
+              <a href="https://peterponyu.github.io/MCCVAE/models/" target="_blank" rel="noopener noreferrer" class="badge">MCCVAE portal</a>
+              <a href="https://peterponyu.github.io/scccvgben-next/methods/" target="_blank" rel="noopener noreferrer" class="badge">scCCVGBen cards</a>
+              <a href="https://peterponyu.github.io/scCCVGBen/methods/" target="_blank" rel="noopener noreferrer" class="badge">scCCVGBen atlas</a>
+              <a href="https://peterponyu.github.io/gahib-site/methods/" target="_blank" rel="noopener noreferrer" class="badge">GAHIB</a>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="flex items-center justify-between gap-3">
+              <span class="step-index">05</span>
+            </div>
+            <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">Choosing a method</h3>
+            <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">SCPortal AutoSelect goes from a question about the data to a method; its scores are examples.</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <a href="https://peterponyu.github.io/scportal/autoselect/" target="_blank" rel="noopener noreferrer" class="badge">SCPortal AutoSelect</a>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="flex items-center justify-between gap-3">
+              <span class="step-index">06</span>
+            </div>
+            <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">Papers and code</h3>
+            <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">The results are in the papers, and each of the 13 methods is a package.</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <a href="#pubs" class="badge">Publications</a>
+              <a href="#soft" class="badge">Software</a>
+              <a href="https://peterponyu.github.io/CODE/" target="_blank" rel="noopener noreferrer" class="badge">CODE</a>
+              <a href="https://peterponyu.github.io/gahib-site/code/" target="_blank" rel="noopener noreferrer" class="badge">GAHIB code</a>
+            </div>
+          </div>
+              <!-- PUBLIC_CHAIN_END -->
         </div>
       </div>
     </div>
   </section>
+
   <!-- About -->
   <section id="about" class="py-10">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 fade-in">
@@ -602,6 +677,7 @@
                 <a href="https://pubmed.ncbi.nlm.nih.gov/41775921/" target="_blank" rel="noopener noreferrer" class="badge">PubMed</a>
                 <a href="https://github.com/PeterPonyu/iAODE" target="_blank" rel="noopener noreferrer" class="badge">Code</a>
                 <a href="https://pypi.org/project/iaode/" target="_blank" rel="noopener noreferrer" class="badge">PyPI</a>
+                <a href="https://peterponyu.github.io/iAODE/" target="_blank" rel="noopener noreferrer" class="badge">Site</a>
               </div>
             </div>
           </div>
@@ -618,6 +694,7 @@
                 <a href="https://pubmed.ncbi.nlm.nih.gov/41046682/" target="_blank" rel="noopener noreferrer" class="badge">PubMed</a>
                 <a href="https://github.com/PeterPonyu/CODE" target="_blank" rel="noopener noreferrer" class="badge">Code</a>
                 <a href="https://pypi.org/project/scCODE/" target="_blank" rel="noopener noreferrer" class="badge">PyPI</a>
+                <a href="https://peterponyu.github.io/CODE/" target="_blank" rel="noopener noreferrer" class="badge">Site</a>
               </div>
             </div>
           </div>
@@ -696,7 +773,7 @@
   <section id="soft" class="py-10">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 fade-in">
       <h2 class="section-title text-2xl mb-1">Open-Source Software</h2>
-      <p class="text-xs mb-6" style="color:var(--text-m)">10 published tools and code releases (10 on PyPI)</p>
+      <p class="text-xs mb-6" style="color:var(--text-m)">13 published tools and code releases (13 on PyPI)</p>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         <!-- SOFTWARE_CARD_LIST_START -->
 
@@ -772,6 +849,27 @@
             <div><h3 class="text-sm font-semibold" style="color:var(--text-h)">CODE</h3><p class="text-[10px] font-mono" style="color:var(--text-m)">pip install scCODE</p></div>
           </div>
           <p class="text-xs leading-relaxed" style="color:var(--text-m)">Correlated latent space learning for single-cell RNA continuum modeling.</p>
+        </a>
+        <a href="https://github.com/PeterPonyu/GAHIB" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+          <div class="flex items-center gap-2.5 mb-2">
+            <svg class="w-8 h-8 flex-shrink-0" viewBox="0 0 128 128"><circle cx="64" cy="64" r="62" fill="#1e3a5f"/><circle cx="64" cy="64" r="60" fill="none" stroke="#2e5f8f" stroke-width="2.5"/><path d="M18 46C38 46 50 22 64 22C78 22 92 46 110 46" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><path d="M18 22C38 22 50 46 64 46C78 46 92 22 110 22" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><circle cx="18" cy="46" r="3" fill="#6ba3e8"/><circle cx="110" cy="46" r="3" fill="#6ba3e8"/><circle cx="18" cy="22" r="3" fill="#6ba3e8"/><circle cx="110" cy="22" r="3" fill="#6ba3e8"/><text x="64" y="82" font-family="JetBrains Mono,monospace" font-size="44" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">GH</text></svg>
+            <div><h3 class="text-sm font-semibold" style="color:var(--text-h)">GAHIB</h3><p class="text-[10px] font-mono" style="color:var(--text-m)">pip install gahib</p></div>
+          </div>
+          <p class="text-xs leading-relaxed" style="color:var(--text-m)">Graph attention VAE with a hyperbolic information bottleneck.</p>
+        </a>
+        <a href="https://github.com/PeterPonyu/scCCVGBen" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+          <div class="flex items-center gap-2.5 mb-2">
+            <svg class="w-8 h-8 flex-shrink-0" viewBox="0 0 128 128"><circle cx="64" cy="64" r="62" fill="#1e3a5f"/><circle cx="64" cy="64" r="60" fill="none" stroke="#2e5f8f" stroke-width="2.5"/><path d="M18 46C38 46 50 22 64 22C78 22 92 46 110 46" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><path d="M18 22C38 22 50 46 64 46C78 46 92 22 110 22" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><circle cx="18" cy="46" r="3" fill="#6ba3e8"/><circle cx="110" cy="46" r="3" fill="#6ba3e8"/><circle cx="18" cy="22" r="3" fill="#6ba3e8"/><circle cx="110" cy="22" r="3" fill="#6ba3e8"/><text x="64" y="82" font-family="JetBrains Mono,monospace" font-size="44" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">SB</text></svg>
+            <div><h3 class="text-sm font-semibold" style="color:var(--text-h)">scCCVGBen</h3><p class="text-[10px] font-mono" style="color:var(--text-m)">pip install scccvgben</p></div>
+          </div>
+          <p class="text-xs leading-relaxed" style="color:var(--text-m)">Benchmark of graph encoders, cell graphs and baselines on 200 single-cell data sets.</p>
+        </a>
+        <a href="https://github.com/PeterPonyu/Liora" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+          <div class="flex items-center gap-2.5 mb-2">
+            <svg class="w-8 h-8 flex-shrink-0" viewBox="0 0 128 128"><circle cx="64" cy="64" r="62" fill="#1e3a5f"/><circle cx="64" cy="64" r="60" fill="none" stroke="#2e5f8f" stroke-width="2.5"/><path d="M18 46C38 46 50 22 64 22C78 22 92 46 110 46" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><path d="M18 22C38 22 50 46 64 46C78 46 92 22 110 22" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><circle cx="18" cy="46" r="3" fill="#6ba3e8"/><circle cx="110" cy="46" r="3" fill="#6ba3e8"/><circle cx="18" cy="22" r="3" fill="#6ba3e8"/><circle cx="110" cy="22" r="3" fill="#6ba3e8"/><text x="64" y="82" font-family="JetBrains Mono,monospace" font-size="44" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">LA</text></svg>
+            <div><h3 class="text-sm font-semibold" style="color:var(--text-h)">LAIOR</h3><p class="text-[10px] font-mono" style="color:var(--text-m)">pip install laior</p></div>
+          </div>
+          <p class="text-xs leading-relaxed" style="color:var(--text-m)">Hyperbolic neural ODE VAE for manifold learning and trajectory inference.</p>
         </a>
         <!-- SOFTWARE_CARD_LIST_END -->
 
@@ -859,7 +957,7 @@
                   <span class="badge">Secondary</span>
                 </div>
                 <p class="text-[10px] uppercase tracking-[0.16em] mb-2" style="color:var(--text-m)">Public Surface</p>
-                <p class="text-xs mb-2" style="color:var(--text-m)">Public-facing iAODE destination for datasets, explorer pages, and project overview content.</p>
+                <p class="text-xs mb-2" style="color:var(--text-m)">Simulated trajectories in the Continuity Explorer, 113 public studies in the dataset browser, and their statistics.</p>
                 <span class="text-xs font-medium" style="color:var(--accent)">Open iAODE Pages &rarr;</span>
               </a>
               <a href="https://peterponyu.github.io/scccvgben-next/" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
@@ -889,6 +987,15 @@
                 <p class="text-xs mb-2" style="color:var(--text-m)">Reference atlas for scCCVGBen datasets, methods, metrics, and the companion application.</p>
                 <span class="text-xs font-medium" style="color:var(--accent)">Open scCCVGBen Atlas &rarr;</span>
               </a>
+              <a href="https://peterponyu.github.io/MCCVAE/" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="text-sm font-semibold mb-1" style="color:var(--text-h)">MCCVAE</h3>
+                  <span class="badge">Secondary</span>
+                </div>
+                <p class="text-[10px] uppercase tracking-[0.16em] mb-2" style="color:var(--text-m)">Microsite</p>
+                <p class="text-xs mb-2" style="color:var(--text-m)">Portal of the MCCVAE benchmark: public scRNA-seq and scATAC-seq studies, 13 metrics and 29 baseline models.</p>
+                <span class="text-xs font-medium" style="color:var(--accent)">Open MCCVAE &rarr;</span>
+              </a>
               <!-- PUBLIC_GRAPH_SECONDARY_CARDS_END -->
             </div>
           </div>
@@ -914,27 +1021,16 @@
               <a href="https://peterponyu.github.io/scccvgben-next/" target="_blank" rel="noopener noreferrer" class="badge">scCCVGBen</a>
               <a href="https://peterponyu.github.io/gahib-site/" target="_blank" rel="noopener noreferrer" class="badge">GAHIB Companion Site</a>
               <a href="https://peterponyu.github.io/scCCVGBen/" target="_blank" rel="noopener noreferrer" class="badge">scCCVGBen Atlas</a>
+              <a href="https://peterponyu.github.io/MCCVAE/" target="_blank" rel="noopener noreferrer" class="badge">MCCVAE</a>
               <!-- PUBLIC_GRAPH_SECONDARY_END -->
             </div>
           </div>
           <div class="lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-3">
             <!-- PUBLIC_GRAPH_RESOURCES_START -->
+
               <!-- PUBLIC_GRAPH_RESOURCES_END -->
             <!-- PUBLIC_GRAPH_BOUNDARY_NOTES_START -->
-              <div class="boundary-note">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="badge">Local-First</span>
-                  <span class="text-sm font-medium" style="color:var(--text-h)">Local-First boundary</span>
-                </div>
-                <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Kept off the homepage because it is a local-first workspace rather than a public hosted app surface.</p>
-              </div>
-              <div class="boundary-note">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="badge">Landing-Only</span>
-                  <span class="text-sm font-medium" style="color:var(--text-h)">Landing-Only boundary</span>
-                </div>
-                <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Maintained as a landing-only reference surface, so the homepage does not present it as an actively browsable public tool.</p>
-              </div>
+
               <!-- PUBLIC_GRAPH_BOUNDARY_NOTES_END -->
           </div>
         </div>
@@ -1017,7 +1113,8 @@
           <ul class="mt-2 space-y-2 leading-relaxed">
             <li><a href="https://peterponyu.github.io/scportal/" target="_blank" rel="noopener noreferrer" class="footer-link font-medium">SCPortal</a><span> - compare datasets, benchmarks, models, and linked tools.</span></li>
             <li><a href="https://peterponyu.github.io/liora-ui/" target="_blank" rel="noopener noreferrer" class="footer-link font-medium">LAIOR Benchmarks</a><span> - compare benchmark models, datasets, and metrics.</span></li>
-            <li><a href="https://peterponyu.github.io/iAODE/" target="_blank" rel="noopener noreferrer" class="footer-link font-medium">iAODE Pages</a><span> - project materials, datasets, and explorer pages.</span></li>
+            <li><a href="https://peterponyu.github.io/iAODE/" target="_blank" rel="noopener noreferrer" class="footer-link font-medium">iAODE Pages</a><span> - simulated trajectories, dataset browser, and statistics.</span></li>
+            <li><a href="https://peterponyu.github.io/MCCVAE/" target="_blank" rel="noopener noreferrer" class="footer-link font-medium">MCCVAE</a><span> - data sets, metrics, and baseline models of its benchmark.</span></li>
             <li><a href="https://peterponyu.github.io/mrnapp-intersection/" target="_blank" rel="noopener noreferrer" class="footer-link font-medium">mRNA Intersection</a><span> - interactively compare overlapping gene lists.</span></li>
             <li><a href="https://peterponyu.github.io/gahib-site/" target="_blank" rel="noopener noreferrer" class="footer-link font-medium">GAHIB</a><span> - review method notes and benchmark setup.</span></li>
           </ul>
@@ -1036,6 +1133,7 @@
           <div class="text-xs font-semibold" style="color:var(--text-h)">Resources</div>
           <ul class="mt-2 space-y-2 leading-relaxed">
             <li><a href="https://github.com/PeterPonyu/PeterPonyu.github.io" target="_blank" rel="noopener noreferrer" class="footer-link font-medium">Source code</a><span> - homepage code and update script for the linked sites.</span></li>
+            <li><a href="resources/" class="footer-link font-medium">Public resources</a><span> - every page of a data set, a metric, or a method.</span></li>
             <li><a href="sitemap.xml" class="footer-link font-medium">All pages</a><span> - complete list of available pages.</span></li>
           </ul>
         </div>

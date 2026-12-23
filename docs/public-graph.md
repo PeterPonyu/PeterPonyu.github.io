@@ -22,7 +22,20 @@ node .github/scripts/check_frontend_public_graph.mjs
 node .github/scripts/frontend_quality_fixtures.mjs
 ```
 
-The graph renderer emits only public Pages destinations and the public
-documentation URL for local Model Router infrastructure. Local-only sites,
-landing-only pages, runtime endpoints, credentials, and workstation paths
-must remain outside the generated HTML and sitemap.
+The graph renderer emits only public Pages destinations. Sites that exist only
+on a workstation, runtime endpoints, credentials, and workstation paths must
+remain outside the generated HTML and sitemap.
+
+# The chain of public sites
+
+`assets/chain/chain.json` lists every page of a data set, a metric or a method
+on the single-cell sites, and the six steps that join the sites. Four things
+read it:
+
+- `assets/chain/chain.js`, the strip at the foot of every site. A site loads it
+  with `<script src="/assets/chain/chain.js" defer></script>`.
+- `resources/index.html`, the searchable index.
+- `scripts/sync_public_graph.mjs`, which writes the six steps into `index.html`.
+- `.github/scripts/check_public_links.mjs`, which opens every address in it,
+  every site of the graph and every link of their start pages. It runs after
+  each deployment and once a week, so a page that disappears is found.

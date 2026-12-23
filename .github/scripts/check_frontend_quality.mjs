@@ -60,6 +60,12 @@ const SCPORTAL_PUBLIC_ROUTE_PATTERNS = Object.freeze({
   models: /^\/scportal\/(?:models|model-catalog|methods)$/i,
 });
 
+const MCCVAE_PUBLIC_ROUTE_PATTERNS = Object.freeze({
+  models: /^\/MCCVAE\/models$/i,
+  datasets: /^\/MCCVAE\/datasets$/i,
+  metrics: /^\/MCCVAE\/metrics$/i,
+});
+
 const LIORA_PUBLIC_ROUTE_PATTERNS = Object.freeze({
   models: /^\/liora-ui\/models$/i,
   datasets: /^\/liora-ui\/datasets$/i,
@@ -94,12 +100,11 @@ const V2A_SURFACES = {
     },
   },
   mccvae: {
-    label: 'MCCVAE landing-only',
+    label: 'MCCVAE portal',
     sources: {
       page: {
-        label: 'Landing page',
+        label: 'Start page',
         url: 'https://peterponyu.github.io/MCCVAE/',
-        localPath: path.resolve(root, '../ui-phase23/MCCVAE/out/index.html'),
         fileName: 'mccvae.html',
         cacheBust: true,
       },
@@ -354,13 +359,14 @@ const checkHomepage = ({ html, status, headers }) => {
   recordCheck(checks, html.includes('https://peterponyu.github.io/scportal/') || html.includes('/scportal/'), 'contains_scportal_route');
   recordCheck(checks, html.includes('https://peterponyu.github.io/liora-ui/') || html.includes('/liora-ui/'), 'contains_liora_route');
   recordCheck(checks, html.includes('https://peterponyu.github.io/scCCVGBen/'), 'contains_scccvgben_atlas_route');
-  recordCheck(checks, html.includes('https://github.com/PeterPonyu/model-router'), 'contains_model_router_protocol_link');
+  recordCheck(checks, !html.includes('https://github.com/PeterPonyu/model-router'), 'private_repository_link_absent');
   recordCheck(checks, Boolean(routingAside), 'apps_contains_quick_guide_aside');
   recordCheck(checks, quickGuideBadgeCount >= 4, 'apps_quick_guide_has_at_least_4_badges', { quickGuideBadgeCount });
   recordCheck(checks, hasCurrentToolGroups, 'apps_contains_current_tool_group_headings');
   recordCheck(checks, !appsText.includes('also in the public graph') && !appsText.includes('hidden by design'), 'retired_public_graph_boundary_copy_absent');
   recordCheck(checks, !hrefMatches(appsSection, /\/iAODE\/frontend\//i), 'iaode_workspace_not_visible_homepage_app_destination');
-  recordCheck(checks, !hrefMatches(appsSection, /\/MCCVAE\//i), 'mccvae_not_visible_live_hosted_app_destination');
+  recordCheck(checks, hrefMatches(appsSection, /\/MCCVAE\//i), 'contains_mccvae_portal_route');
+  recordCheck(checks, hrefMatches(html, /(?:^|\/)resources\/$/i), 'contains_public_resources_index');
   recordCheck(checks, !/(localhost|127\.0\.0\.1|file:\/|\/home\/)/i.test(html), 'homepage_private_runtime_values_absent');
   recordInfo(checks, 'headers', {
     lastModified: headers['last-modified'] ?? null,
@@ -384,7 +390,7 @@ const checkScportal = ({ html, status, headers }) => {
   recordCheck(checks, html.includes(SURFACES.liora.url) || html.includes('/liora-ui/'), 'contains_liora_link');
   recordCheck(checks, hrefExists(html, 'https://peterponyu.github.io/scCCVGBen/'), 'contains_scccvgben_atlas_link');
   recordCheck(checks, hrefExists(html, 'https://peterponyu.github.io/scportal/autoselect/'), 'contains_autoselect_link');
-  recordCheck(checks, html.includes('Model Router'), 'contains_model_router_scope_copy');
+  recordCheck(checks, !html.includes('https://github.com/PeterPonyu/model-router'), 'private_repository_link_absent');
   const release = getMetaContent(html, 'name', 'scportal-release');
   recordCheck(checks, Boolean(release), 'release_marker_present', { release });
   if (expectedScportalRelease) {
@@ -413,7 +419,7 @@ const checkAutoselect = ({ html, status, headers }) => {
   recordCheck(checks, ok, 'canonical_or_og_url_points_to_autoselect', { canonical, ogUrl });
   recordCheck(checks, visibleText.includes('published methods'), 'contains_published_methods');
   recordCheck(checks, visibleText.includes('synthetic data'), 'contains_synthetic_data_note');
-  recordCheck(checks, visibleText.includes('model router') && visibleText.includes('local infrastructure'), 'contains_local_router_scope');
+  recordCheck(checks, !html.includes('https://github.com/PeterPonyu/model-router'), 'private_repository_link_absent');
   recordCheck(checks, hrefExists(html, SURFACES.homepage.url), 'contains_homepage_link');
   recordCheck(checks, hrefExists(html, SURFACES.scportal.url), 'contains_scportal_link');
   recordCheck(checks, !/(localhost|127\.0\.0\.1|file:\/|\/home\/)/i.test(html), 'autoselect_private_runtime_values_absent');
@@ -458,30 +464,18 @@ const checkMccvae = ({ html, status, headers }) => {
   const { canonical, ogUrl, ok } = checkCanonicalOrOg(html, SURFACES.mccvae.url);
   const robots = getMetaContent(html, 'name', 'robots');
   const visibleText = normalizeVisibleText(html);
-  const promotedLiveAppRoutes = hrefMatches(html, /\/MCCVAE\/(?:datasets|models|metrics|explorer)(?:\/|$)/i);
-  const liveAppPromotionCopy = visibleTextIncludesAny(visibleText, [
-    'launch app',
-    'open app',
-    'try the app',
-    'explore datasets',
-    'launch explorer',
-    'start training',
-    'training ui',
-    'upload data',
-  ]);
+  const routes = routePresence(html, SURFACES.mccvae.url, MCCVAE_PUBLIC_ROUTE_PATTERNS);
+  const localToolPromotion = visibleTextIncludesAny(visibleText, ['start training', 'training ui', 'upload data']);
 
   recordCheck(checks, status === 200, 'http_200', { status });
-  recordCheck(checks, /MCCVAE/i.test(title) && /Landing/i.test(title), 'title_contains_mccvae_landing', { title });
+  recordCheck(checks, /MCCVAE/i.test(title), 'title_contains_mccvae', { title });
   recordCheck(checks, ok, 'canonical_or_og_url_points_to_mccvae', { canonical, ogUrl });
-  recordCheck(checks, robots.toLowerCase().includes('noindex'), 'robots_noindex_landing_page', { robots });
+  recordCheck(checks, !robots.toLowerCase().includes('noindex'), 'robots_allow_indexing', { robots });
   recordCheck(checks, hrefExists(html, SURFACES.homepage.url), 'contains_homepage_link');
   recordCheck(checks, html.includes(SURFACES.scportal.url) || html.includes('/scportal/'), 'contains_scportal_link');
   recordCheck(checks, html.includes('https://github.com/PeterPonyu/MCCVAE'), 'contains_mccvae_source_link');
-  recordCheck(checks, visibleText.includes('landing-only') || visibleText.includes('landing only'), 'contains_landing_only_language');
-  recordCheck(checks, visibleText.includes('local-first'), 'contains_local_first_boundary_language');
-  recordCheck(checks, visibleText.includes('not exposed here as a public app') || visibleText.includes('instead of presenting the operational training interface as a public app'), 'states_operational_interface_not_public_app');
-  recordCheck(checks, !promotedLiveAppRoutes, 'does_not_link_live_mccvae_app_routes');
-  recordCheck(checks, !liveAppPromotionCopy, 'does_not_use_live_app_promotion_copy');
+  recordCheck(checks, allRoutesPresent(routes), 'contains_mccvae_portal_routes', routes);
+  recordCheck(checks, !localToolPromotion, 'does_not_promote_local_training_tool');
   recordInfo(checks, 'headers', {
     lastModified: headers['last-modified'] ?? null,
     cacheControl: headers['cache-control'] ?? null,
@@ -807,7 +801,6 @@ const geometryForAutoselect = (html) => {
   return {
     containsPublishedMethods: visibleText.includes('published methods'),
     containsSyntheticCandidates: visibleText.includes('synthetic') && visibleText.includes('candidate'),
-    containsLocalRouter: visibleText.includes('model router') && visibleText.includes('local infrastructure'),
     hasHomepageLink: hrefExists(html, SURFACES.homepage.url),
     hasScportalLink: hrefExists(html, SURFACES.scportal.url),
   };
@@ -824,18 +817,13 @@ const geometryForLiora = (html) => ({
   hasScportalLink: html.includes(SURFACES.scportal.url) || html.includes('/scportal/'),
 });
 
-const geometryForMccvae = (html) => {
-  const visibleText = normalizeVisibleText(html);
-  return {
-    containsLandingOnly: visibleText.includes('landing-only') || visibleText.includes('landing only'),
-    containsLocalFirst: visibleText.includes('local-first'),
-    robotsNoindex: getMetaContent(html, 'name', 'robots').toLowerCase().includes('noindex'),
-    hasHomepageLink: hrefExists(html, SURFACES.homepage.url),
-    hasScportalLink: html.includes(SURFACES.scportal.url) || html.includes('/scportal/'),
-    hasSourceLink: html.includes('https://github.com/PeterPonyu/MCCVAE'),
-    promotesLiveAppRoutes: hrefMatches(html, /\/MCCVAE\/(?:datasets|models|metrics|explorer)(?:\/|$)/i),
-  };
-};
+const geometryForMccvae = (html) => ({
+  routes: routePresence(html, SURFACES.mccvae.url, MCCVAE_PUBLIC_ROUTE_PATTERNS),
+  robotsNoindex: getMetaContent(html, 'name', 'robots').toLowerCase().includes('noindex'),
+  hasHomepageLink: hrefExists(html, SURFACES.homepage.url),
+  hasScportalLink: html.includes(SURFACES.scportal.url) || html.includes('/scportal/'),
+  hasSourceLink: html.includes('https://github.com/PeterPonyu/MCCVAE'),
+});
 
 const geometryForIaode = (html) => {
   const visibleText = normalizeVisibleText(html);

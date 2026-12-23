@@ -8,6 +8,7 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDir, '..');
 const mirrorPath = path.join(repoRoot, 'public-graph.manifest.json');
 const homepagePath = path.join(repoRoot, 'index.html');
+const chainPath = path.join(repoRoot, 'assets/chain/chain.json');
 const sitemapPath = path.join(repoRoot, 'sitemap.xml');
 
 const sourceFlagIndex = process.argv.findIndex((argument) => argument === '--source' || argument.startsWith('--source='));
@@ -35,6 +36,7 @@ const requiredMarkers = [
   ['secondary', '<!-- PUBLIC_GRAPH_SECONDARY_START -->', '<!-- PUBLIC_GRAPH_SECONDARY_END -->'],
   ['resources', '<!-- PUBLIC_GRAPH_RESOURCES_START -->', '<!-- PUBLIC_GRAPH_RESOURCES_END -->'],
   ['boundaryNotes', '<!-- PUBLIC_GRAPH_BOUNDARY_NOTES_START -->', '<!-- PUBLIC_GRAPH_BOUNDARY_NOTES_END -->'],
+  ['chain', '<!-- PUBLIC_CHAIN_START -->', '<!-- PUBLIC_CHAIN_END -->'],
 ];
 
 const escapeHtml = (value) => String(value)
@@ -135,8 +137,9 @@ const visibleSites = manifest.sites
   .sort((a, b) => a.visibility.homepage_order - b.visibility.homepage_order);
 const primarySites = visibleSites.filter((site) => site.visibility.homepage === 'primary');
 const secondarySites = visibleSites.filter((site) => site.visibility.homepage === 'secondary');
+// A site that exists only on a workstation is no destination, so the page does not mention it.
 const boundaryNoteSites = manifest.sites.filter(
-  (site) => site.visibility.homepage === 'hidden' && site.availability !== 'public',
+  (site) => site.visibility.homepage === 'hidden' && site.availability === 'landing_only',
 );
 const routeStripSites = [...primarySites, ...secondarySites];
 
@@ -217,6 +220,31 @@ const renderResource = (resource) => `            <a href="${escapeHtml(resource
               <span class="mt-3 inline-flex text-xs font-medium" style="color:var(--accent)">Read public protocol &rarr;</span>
             </a>`;
 
+// The steps that join the sites, from the data to the code.
+const chain = JSON.parse(fs.readFileSync(chainPath, 'utf8'));
+const chainSize = {
+  data: Object.keys(chain.data).length,
+  simulated: chain.simulated,
+  metrics: Object.keys(chain.metrics).length,
+  methods: Object.keys(chain.methods).length,
+};
+const renderStepLink = ([site, address, label]) => {
+  const own = address.startsWith('#');
+  const href = own ? address : `https://peterponyu.github.io/${address}`;
+  return `<a href="${escapeHtml(href)}"${own ? '' : ' target="_blank" rel="noopener noreferrer"'} class="badge">${escapeHtml(label ?? chain.sites[site][0])}</a>`;
+};
+const renderStep = (step, index) => `          <div class="step-card">
+            <div class="flex items-center justify-between gap-3">
+              <span class="step-index">0${index + 1}</span>${chainSize[step.id] ? `
+              <strong class="text-lg" style="color:var(--text-h)">${chainSize[step.id]}</strong>` : ''}
+            </div>
+            <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">${escapeHtml(step.name)}</h3>
+            <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">${escapeHtml(step.about)}.</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              ${step.pages.map(renderStepLink).join('\n              ')}
+            </div>
+          </div>`;
+
 const replaceMarkedSection = (html, label, startMarker, endMarker, body) => {
   const start = html.indexOf(startMarker);
   const end = html.indexOf(endMarker, start + startMarker.length);
@@ -253,10 +281,12 @@ homepage = replaceMarkedSection(homepage, 'secondaryCards', requiredMarkers[6][1
 homepage = replaceMarkedSection(homepage, 'secondary', requiredMarkers[7][1], requiredMarkers[7][2], secondarySites.map(renderSecondaryBadge).join('\n'));
 homepage = replaceMarkedSection(homepage, 'resources', requiredMarkers[8][1], requiredMarkers[8][2], manifest.resources.map(renderResource).join('\n'));
 homepage = replaceMarkedSection(homepage, 'boundaryNotes', requiredMarkers[9][1], requiredMarkers[9][2], boundaryNoteSites.map(renderBoundaryNote).join('\n'));
+homepage = replaceMarkedSection(homepage, 'chain', requiredMarkers[10][1], requiredMarkers[10][2], chain.steps.map(renderStep).join('\n'));
 
 fs.writeFileSync(homepagePath, homepage);
 fs.writeFileSync(mirrorPath, `${JSON.stringify(manifest, null, 2)}\n`);
 
+const resourcesUrl = 'https://peterponyu.github.io/resources/';
 const sitemapSites = manifest.sites.filter(
   (site) => site.availability === 'public' && site.canonical_url !== null && site.visibility.sitemap === true && site.indexing.mode === 'index_follow',
 );
@@ -264,7 +294,7 @@ const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<!-- Generated from public-graph.manifest.json. -->',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...sitemapSites.map((site) => `  <url>\n    <loc>${escapeXml(site.canonical_url)}</loc>\n  </url>`),
+  ...[...sitemapSites.map((site) => site.canonical_url), resourcesUrl].map((url) => `  <url>\n    <loc>${escapeXml(url)}</loc>\n  </url>`),
   '</urlset>',
   '',
 ].join('\n');
