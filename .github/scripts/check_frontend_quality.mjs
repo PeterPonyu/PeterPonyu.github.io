@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   runNegativeFixtureChecks,
+  validateHomepageFixture,
   validateIaodePublicFixture,
   validateIaodeReadmeFixture,
   validateMccvaeFixture,
@@ -25,6 +26,11 @@ const SURFACES = {
     label: 'Homepage',
     url: 'https://peterponyu.github.io/',
     screenshotBase: 'homepage',
+  },
+  resources: {
+    label: 'Index of all records',
+    url: 'https://peterponyu.github.io/resources/',
+    screenshotBase: 'resources',
   },
   scportal: {
     label: 'SCPortal',
@@ -142,6 +148,12 @@ const CHECK_STATUS = {
 };
 
 const args = new Set(process.argv.slice(2));
+// --base http://127.0.0.1:8770/ checks a local copy that serves every site under its public address
+const ORIGIN = 'https://peterponyu.github.io/';
+const baseFlag = process.argv.indexOf('--base');
+const base = baseFlag < 0 ? ORIGIN : process.argv[baseFlag + 1];
+if (!/^https?:\/\/.+\/$/.test(base ?? '')) throw new Error('--base needs an address that ends with a slash.');
+const served = (url) => (url.startsWith(ORIGIN) ? base + url.slice(ORIGIN.length) : url);
 const runFixtureSelfTest = args.has('--fixture-self-test') || args.has('--self-test');
 const expectedScportalRelease = process.env.EXPECTED_SCPORTAL_RELEASE?.trim() || null;
 
@@ -188,6 +200,11 @@ const hrefExists = (html, expected) => {
   return new RegExp(`\\bhref=["'][^"']*${escaped}[^"']*["']`, 'i').test(html) || html.includes(expected);
 };
 
+// the strip /assets/chain/chain.js puts links to every single-cell site at the foot of a page
+const hasStrip = (html) => /<script\b[^>]*\bsrc=["'][^"']*\/assets\/chain\/chain\.js["']/i.test(html);
+const linksTo = (html, url) => hrefExists(html, url) || hrefExists(html, url.slice(ORIGIN.length - 1)) || hasStrip(html);
+const privateValue = /(localhost|127\.0\.0\.1|file:\/|\/home\/)/i;
+
 const hrefMatches = (html, pattern) => [...html.matchAll(/\bhref=["']([^"']+)["']/gi)].some((match) => pattern.test(match[1]));
 
 const hrefPaths = (html, baseUrl) =>
@@ -220,38 +237,6 @@ const extractSectionById = (html, id) => {
   return html.slice(marker, close + '</section>'.length);
 };
 
-const findEnclosingTag = (html, markerIndex, tagName) => {
-  if (markerIndex < 0) return '';
-  const before = html.slice(0, markerIndex);
-  const open = before.lastIndexOf(`<${tagName}`);
-  if (open < 0) return '';
-  const close = html.indexOf(`</${tagName}>`, markerIndex);
-  if (close < 0) return '';
-  return html.slice(open, close + tagName.length + 3);
-};
-
-const countClassElements = (html, className) => {
-  const classAttr = /<[^>]+\bclass=["']([^"']+)["'][^>]*>/gi;
-  let count = 0;
-  let match;
-  while ((match = classAttr.exec(html)) !== null) {
-    const classes = match[1].split(/\s+/);
-    if (classes.includes(className)) count += 1;
-  }
-  return count;
-};
-
-const countElementsWithClasses = (html, requiredClasses) => {
-  const classAttr = /<[^>]+\bclass=["']([^"']+)["'][^>]*>/gi;
-  let count = 0;
-  let match;
-  while ((match = classAttr.exec(html)) !== null) {
-    const classes = new Set(match[1].split(/\s+/));
-    if (requiredClasses.every((className) => classes.has(className))) count += 1;
-  }
-  return count;
-};
-
 const countForLabel = (html, label) => {
   const visibleHtml = stripNonVisibleBlocks(html);
   const dataCount = visibleHtml.match(new RegExp(`data-quality-count=["']${label.toLowerCase()}["'][^>]*>\\s*([0-9,]+)`, 'i'));
@@ -260,7 +245,7 @@ const countForLabel = (html, label) => {
   const visibleText = normalizePlainText(visibleHtml);
   const escapedLabel = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const patterns = [
-    new RegExp(`\\b([0-9][0-9,]*)\\s+${escapedLabel}\\b`, 'i'),
+    new RegExp(`\\b([0-9][0-9,]*)\\s+${escapedLabel.replace(/^datasets$/i, 'data ?sets')}\\b`, 'i'),
   ];
   for (const pattern of patterns) {
     const match = visibleText.match(pattern);
@@ -324,7 +309,7 @@ const findChrome = () => {
 };
 
 const fetchSurface = async (surfaceKey, surface, reportDir) => {
-  const url = `${surface.url}${surface.url.includes('?') ? '&' : '?'}v=frontend-quality-${Date.now()}-${surfaceKey}`;
+  const url = `${served(surface.url)}${surface.url.includes('?') ? '&' : '?'}v=frontend-quality-${Date.now()}-${surfaceKey}`;
   const response = await fetchWithRetry(url, {
     redirect: 'follow',
     headers: { 'user-agent': 'frontend-quality-v1/1.0 (+https://peterponyu.github.io/)' },
@@ -346,28 +331,15 @@ const checkHomepage = ({ html, status, headers }) => {
   const checks = [];
   const title = getTitle(html);
   const canonical = getLinkHref(html, 'canonical');
-  const appsSection = extractSectionById(html, 'apps');
-  const routingAside = findEnclosingTag(appsSection, appsSection.indexOf('Quick guide'), 'aside');
-  const quickGuideBadgeCount = countClassElements(routingAside, 'badge');
-  const appsText = normalizeVisibleText(appsSection);
-  const asideText = normalizeVisibleText(routingAside);
-  const hasCurrentToolGroups = ['start here', 'benchmark and companion pages', 'more linked pages'].every((label) => appsText.includes(label));
+  const mistakes = validateHomepageFixture(html);
 
   recordCheck(checks, status === 200, 'http_200', { status });
   recordCheck(checks, title.includes('Zeyu Fu'), 'title_contains_zeyu_fu', { title });
   recordCheck(checks, canonical === SURFACES.homepage.url, 'canonical_url', { canonical });
-  recordCheck(checks, html.includes('https://peterponyu.github.io/scportal/') || html.includes('/scportal/'), 'contains_scportal_route');
-  recordCheck(checks, html.includes('https://peterponyu.github.io/liora-ui/') || html.includes('/liora-ui/'), 'contains_liora_route');
-  recordCheck(checks, html.includes('https://peterponyu.github.io/scCCVGBen/'), 'contains_scccvgben_atlas_route');
-  recordCheck(checks, !html.includes('https://github.com/PeterPonyu/model-router'), 'private_repository_link_absent');
-  recordCheck(checks, Boolean(routingAside), 'apps_contains_quick_guide_aside');
-  recordCheck(checks, quickGuideBadgeCount >= 4, 'apps_quick_guide_has_at_least_4_badges', { quickGuideBadgeCount });
-  recordCheck(checks, hasCurrentToolGroups, 'apps_contains_current_tool_group_headings');
-  recordCheck(checks, !appsText.includes('also in the public graph') && !appsText.includes('hidden by design'), 'retired_public_graph_boundary_copy_absent');
-  recordCheck(checks, !hrefMatches(appsSection, /\/iAODE\/frontend\//i), 'iaode_workspace_not_visible_homepage_app_destination');
-  recordCheck(checks, hrefMatches(appsSection, /\/MCCVAE\//i), 'contains_mccvae_portal_route');
-  recordCheck(checks, hrefMatches(html, /(?:^|\/)resources\/$/i), 'contains_public_resources_index');
-  recordCheck(checks, !/(localhost|127\.0\.0\.1|file:\/|\/home\/)/i.test(html), 'homepage_private_runtime_values_absent');
+  recordCheck(checks, mistakes.length === 0, 'papers_sites_and_links_complete', mistakes);
+  recordCheck(checks, extractSectionById(html, 'pubs') !== '' && extractSectionById(html, 'contact') !== '', 'contains_papers_and_contact');
+  recordCheck(checks, /<a\b[^>]*\bhref="#main-content"/i.test(html) && /<main\b[^>]*\bid="main-content"/i.test(html), 'contains_skip_link_and_main_landmark');
+  recordCheck(checks, !privateValue.test(html), 'homepage_private_runtime_values_absent');
   recordInfo(checks, 'headers', {
     lastModified: headers['last-modified'] ?? null,
     cacheControl: headers['cache-control'] ?? null,
@@ -376,20 +348,40 @@ const checkHomepage = ({ html, status, headers }) => {
   return { title, canonical, checks };
 };
 
+const checkResources = ({ html, status, headers }) => {
+  const checks = [];
+  const title = getTitle(html);
+  const { canonical, ogUrl, ok } = checkCanonicalOrOg(html, SURFACES.resources.url);
+  const chain = JSON.parse(fs.readFileSync(path.join(root, 'assets/chain/chain.json'), 'utf8'));
+  const rows = (html.match(/<tr id="GSE\d+"/g) ?? []).length;
+
+  recordCheck(checks, status === 200, 'http_200', { status });
+  recordCheck(checks, ok, 'canonical_or_og_url_points_to_resources', { canonical, ogUrl });
+  recordCheck(checks, rows === Object.keys(chain.data).length, 'lists_every_study_without_javascript', { rows });
+  recordCheck(checks, /<input\b[^>]*\btype="search"[^>]*\baria-label=/i.test(html), 'contains_labelled_search_field');
+  recordCheck(checks, hrefMatches(html, /^\.\.\/$/), 'contains_homepage_link');
+  recordCheck(checks, !privateValue.test(html), 'resources_private_runtime_values_absent');
+  recordInfo(checks, 'headers', {
+    lastModified: headers['last-modified'] ?? null,
+    cacheControl: headers['cache-control'] ?? null,
+  });
+
+  return { title, canonical, ogUrl, checks };
+};
+
 const checkScportal = ({ html, status, headers }) => {
   const checks = [];
   const title = getTitle(html);
   const { canonical, ogUrl, ok } = checkCanonicalOrOg(html, SURFACES.scportal.url);
-  const visibleText = normalizeVisibleText(html);
   const routes = routePresence(html, SURFACES.scportal.url, SCPORTAL_PUBLIC_ROUTE_PATTERNS);
 
   recordCheck(checks, status === 200, 'http_200', { status });
-  recordCheck(checks, /SCPortal|Discovery Hub/i.test(title), 'title_contains_scportal_or_discovery_hub', { title });
+  recordCheck(checks, /SCPortal/i.test(title), 'title_contains_scportal', { title });
   recordCheck(checks, ok, 'canonical_or_og_url_points_to_scportal', { canonical, ogUrl });
   recordCheck(checks, hrefExists(html, SURFACES.homepage.url), 'contains_homepage_link');
-  recordCheck(checks, html.includes(SURFACES.liora.url) || html.includes('/liora-ui/'), 'contains_liora_link');
-  recordCheck(checks, hrefExists(html, 'https://peterponyu.github.io/scCCVGBen/'), 'contains_scccvgben_atlas_link');
-  recordCheck(checks, hrefExists(html, 'https://peterponyu.github.io/scportal/autoselect/'), 'contains_autoselect_link');
+  recordCheck(checks, linksTo(html, SURFACES.liora.url), 'contains_liora_link');
+  recordCheck(checks, linksTo(html, 'https://peterponyu.github.io/scCCVGBen/'), 'contains_scccvgben_atlas_link');
+  recordCheck(checks, linksTo(html, SURFACES.autoselect.url), 'contains_autoselect_link');
   recordCheck(checks, !html.includes('https://github.com/PeterPonyu/model-router'), 'private_repository_link_absent');
   const release = getMetaContent(html, 'name', 'scportal-release');
   recordCheck(checks, Boolean(release), 'release_marker_present', { release });
@@ -400,7 +392,6 @@ const checkScportal = ({ html, status, headers }) => {
     });
   }
   recordCheck(checks, allRoutesPresent(routes), 'contains_scportal_public_task_routes', routes);
-  recordCheck(checks, !visibleText.includes('homepage as a discovery hub replacement'), 'does_not_present_homepage_as_discovery_hub_replacement');
   recordInfo(checks, 'headers', {
     lastModified: headers['last-modified'] ?? null,
     cacheControl: headers['cache-control'] ?? null,
@@ -417,12 +408,11 @@ const checkAutoselect = ({ html, status, headers }) => {
   recordCheck(checks, status === 200, 'http_200', { status });
   recordCheck(checks, /AutoSelect/i.test(title), 'title_contains_autoselect', { title });
   recordCheck(checks, ok, 'canonical_or_og_url_points_to_autoselect', { canonical, ogUrl });
-  recordCheck(checks, visibleText.includes('published methods'), 'contains_published_methods');
-  recordCheck(checks, visibleText.includes('synthetic data'), 'contains_synthetic_data_note');
+  recordCheck(checks, /synthetic|invented|made[- ]up|demonstration/i.test(visibleText), 'says_that_the_scores_are_not_measured');
   recordCheck(checks, !html.includes('https://github.com/PeterPonyu/model-router'), 'private_repository_link_absent');
   recordCheck(checks, hrefExists(html, SURFACES.homepage.url), 'contains_homepage_link');
-  recordCheck(checks, hrefExists(html, SURFACES.scportal.url), 'contains_scportal_link');
-  recordCheck(checks, !/(localhost|127\.0\.0\.1|file:\/|\/home\/)/i.test(html), 'autoselect_private_runtime_values_absent');
+  recordCheck(checks, linksTo(html, SURFACES.scportal.url), 'contains_scportal_link');
+  recordCheck(checks, !privateValue.test(html), 'autoselect_private_runtime_values_absent');
   recordInfo(checks, 'headers', {
     lastModified: headers['last-modified'] ?? null,
     cacheControl: headers['cache-control'] ?? null,
@@ -434,7 +424,6 @@ const checkLiora = ({ html, status, headers }) => {
   const checks = [];
   const title = getTitle(html);
   const { canonical, ogUrl, ok } = checkCanonicalOrOg(html, SURFACES.liora.url);
-  const visibleText = normalizeVisibleText(html);
   const routes = routePresence(html, SURFACES.liora.url, LIORA_PUBLIC_ROUTE_PATTERNS);
   const counts = {
     models: countForLabel(html, 'Models'),
@@ -443,13 +432,12 @@ const checkLiora = ({ html, status, headers }) => {
   };
 
   recordCheck(checks, status === 200, 'http_200', { status });
-  recordCheck(checks, title.includes('LAIOR Benchmarks'), 'title_contains_laior_benchmarks', { title });
+  recordCheck(checks, title.includes('LAIOR'), 'title_contains_laior', { title });
   recordCheck(checks, ok, 'canonical_or_og_url_points_to_liora_ui', { canonical, ogUrl });
   recordCheck(checks, hrefExists(html, SURFACES.homepage.url), 'contains_homepage_link');
-  recordCheck(checks, html.includes(SURFACES.scportal.url) || html.includes('/scportal/'), 'contains_scportal_link');
+  recordCheck(checks, linksTo(html, SURFACES.scportal.url), 'contains_scportal_link');
   recordCheck(checks, allRoutesPresent(routes), 'contains_liora_model_dataset_metric_routes', routes);
   recordCheck(checks, counts.models > 0 && counts.datasets > 0 && counts.metrics > 0, 'rendered_model_dataset_metric_counts_nonzero', counts);
-  recordCheck(checks, !/general ecosystem discovery hub/i.test(visibleText) && !/general hub/i.test(visibleText), 'does_not_present_liora_as_general_ecosystem_hub');
   recordInfo(checks, 'headers', {
     lastModified: headers['last-modified'] ?? null,
     cacheControl: headers['cache-control'] ?? null,
@@ -472,7 +460,7 @@ const checkMccvae = ({ html, status, headers }) => {
   recordCheck(checks, ok, 'canonical_or_og_url_points_to_mccvae', { canonical, ogUrl });
   recordCheck(checks, !robots.toLowerCase().includes('noindex'), 'robots_allow_indexing', { robots });
   recordCheck(checks, hrefExists(html, SURFACES.homepage.url), 'contains_homepage_link');
-  recordCheck(checks, html.includes(SURFACES.scportal.url) || html.includes('/scportal/'), 'contains_scportal_link');
+  recordCheck(checks, linksTo(html, SURFACES.scportal.url), 'contains_scportal_link');
   recordCheck(checks, html.includes('https://github.com/PeterPonyu/MCCVAE'), 'contains_mccvae_source_link');
   recordCheck(checks, allRoutesPresent(routes), 'contains_mccvae_portal_routes', routes);
   recordCheck(checks, !localToolPromotion, 'does_not_promote_local_training_tool');
@@ -501,9 +489,6 @@ const checkIaode = ({ html, status, headers }) => {
 
   recordCheck(checks, status === 200, 'http_200', { status });
   recordCheck(checks, /iAODE/i.test(title), 'title_contains_iaode', { title });
-  recordCheck(checks, visibleText.includes('interpretable accessibility ode'), 'contains_project_name_expansion');
-  recordCheck(checks, visibleText.includes('dataset browser'), 'contains_dataset_browser_public_card');
-  recordCheck(checks, visibleText.includes('continuity explorer'), 'contains_continuity_explorer_public_card');
   recordCheck(checks, hrefMatches(html, /(?:^|\/)datasets\/?$/i), 'contains_public_datasets_route');
   recordCheck(checks, hrefMatches(html, /(?:^|\/)explorer\/?$/i), 'contains_public_explorer_route');
   recordCheck(checks, html.includes('https://github.com/PeterPonyu/iAODE'), 'contains_iaode_repository_link');
@@ -525,9 +510,9 @@ const slugCheckName = (message) =>
     .slice(0, 80) || 'contract_failure';
 
 const sourceUrlWithCacheBust = (source, surfaceKey, sourceKey) => {
-  if (!source.cacheBust) return source.url;
+  if (!source.cacheBust) return served(source.url);
   const separator = source.url.includes('?') ? '&' : '?';
-  return `${source.url}${separator}v=frontend-quality-v2a-${Date.now()}-${surfaceKey}-${sourceKey}`;
+  return `${served(source.url)}${separator}v=frontend-quality-v2a-${Date.now()}-${surfaceKey}-${sourceKey}`;
 };
 
 const fetchV2ASource = async (surfaceKey, sourceKey, source, reportDir) => {
@@ -648,27 +633,9 @@ const checkV2ASurface = (surfaceKey, fetchedSources) => {
   const validationFailures = [];
   if (surfaceKey === 'profile') {
     const readme = fetchedSources.readme?.text ?? '';
-    recordCheck(checks, /https:\/\/peterponyu\.github\.io\/(?![A-Za-z0-9_-])/i.test(readme), 'profile_contains_canonical_homepage_link');
-    recordCheck(checks, /AI for Science/i.test(readme) && /Science for AI/i.test(readme), 'profile_states_two_axis_identity');
-    recordCheck(checks, /##\s+Academic Proofs:\s+Selected Publications/i.test(readme), 'profile_contains_selected_publications_section');
-    recordCheck(
-      checks,
-      readme.includes('10.1016/j.bspc.2026.110376') && /https:\/\/github\.com\/PeterPonyu\/MCCVAE/i.test(readme),
-      'profile_promotes_published_mccvae_paper_and_repo',
-    );
-    recordCheck(checks, /\*\*Public identity:\*\*/i.test(readme) && /ORCID/i.test(readme) && /Scopus/i.test(readme), 'profile_contains_public_identity_links');
     validationFailures.push(...validateProfileReadmeFixture(readme));
   } else if (surfaceKey === 'mrna') {
     const readme = fetchedSources.readme?.text ?? '';
-    const text = normalizePlainText(readme);
-    recordCheck(checks, text.includes('public utility surface'), 'mrna_contains_public_utility_surface_language');
-    recordCheck(checks, text.includes('bounded static-export exception'), 'mrna_contains_bounded_static_export_exception_language');
-    recordCheck(checks, text.includes('precomputed mrna-seq analysis results'), 'mrna_contains_precomputed_results_language');
-    recordCheck(checks, /https:\/\/peterponyu\.github\.io\/(?![A-Za-z0-9_-])/i.test(readme), 'mrna_contains_canonical_homepage_link');
-    recordCheck(checks, /https:\/\/peterponyu\.github\.io\/scportal\//i.test(readme), 'mrna_contains_scportal_root_neighbor_link');
-    recordCheck(checks, text.includes('canonical discovery/root neighbors'), 'mrna_contains_root_neighbor_language');
-    recordCheck(checks, text.includes('public boundary is intentional'), 'mrna_contains_intentional_public_boundary_language');
-    recordCheck(checks, !text.includes('root discovery hub'), 'mrna_does_not_claim_root_discovery_hub_role');
     validationFailures.push(...validateMrnaReadmeFixture(readme));
   } else if (surfaceKey === 'mccvae') {
     validationFailures.push(...validateMccvaeFixture(fetchedSources.page?.text ?? ''));
@@ -717,6 +684,7 @@ const runV2AQualityAudit = async (reportDir) => {
 
 const checkerBySurface = {
   homepage: checkHomepage,
+  resources: checkResources,
   scportal: checkScportal,
   autoselect: checkAutoselect,
   liora: checkLiora,
@@ -735,7 +703,7 @@ const captureScreenshot = async ({ chrome, surfaceKey, surface, viewportName, vi
     '--virtual-time-budget=5000',
     `--window-size=${viewport.width},${viewport.height}`,
     `--screenshot=${screenshotFile}`,
-    surface.url,
+    served(surface.url),
   ];
   const result = await runCommand(chrome.command, argsForChrome);
   const exists = fs.existsSync(screenshotFile);
@@ -762,7 +730,7 @@ const dumpDom = async ({ chrome, surfaceKey, surface, reportDir }) => {
     '--dump-dom',
     '--virtual-time-budget=5000',
     `--window-size=${VIEWPORTS.desktop.width},${VIEWPORTS.desktop.height}`,
-    surface.url,
+    served(surface.url),
   ];
   const result = await runCommand(chrome.command, argsForChrome);
   if (result.stdout) writeText(domFile, result.stdout);
@@ -776,35 +744,29 @@ const dumpDom = async ({ chrome, surfaceKey, surface, reportDir }) => {
   };
 };
 
-const geometryForHomepage = (html) => {
-  const apps = extractSectionById(html, 'apps');
-  const aside = findEnclosingTag(apps, apps.indexOf('Quick guide'), 'aside');
-  const appsText = normalizeVisibleText(apps);
-  return {
-    quickGuideBadges: countClassElements(aside, 'badge'),
-    hasStartHere: appsText.includes('start here'),
-    hasBenchmarkAndCompanionPages: appsText.includes('benchmark and companion pages'),
-    hasMoreLinkedPages: appsText.includes('more linked pages'),
-  };
-};
+const geometryForHomepage = (html) => ({
+  papers: (html.match(/<article class="paper"/g) ?? []).length,
+  sites: (html.match(/\bdata-site="/g) ?? []).length,
+  mistakes: validateHomepageFixture(html),
+});
+
+const geometryForResources = (html) => ({
+  studies: (html.match(/<tr id="GSE\d+"/g) ?? []).length,
+  shownAtFirst: (html.match(/<tr id="GSE\d+"(?![^>]*\bhidden)/g) ?? []).length,
+});
 
 const geometryForScportal = (html) => ({
   hasHomepageLink: hrefExists(html, SURFACES.homepage.url),
-  hasLioraLink: html.includes(SURFACES.liora.url) || html.includes('/liora-ui/'),
-  hasAutoselectLink: hrefExists(html, SURFACES.autoselect.url),
-  hasAtlasLink: hrefExists(html, 'https://peterponyu.github.io/scCCVGBen/'),
+  hasLioraLink: linksTo(html, SURFACES.liora.url),
+  hasAutoselectLink: linksTo(html, SURFACES.autoselect.url),
+  hasAtlasLink: linksTo(html, 'https://peterponyu.github.io/scCCVGBen/'),
   routes: routePresence(html, SURFACES.scportal.url, SCPORTAL_PUBLIC_ROUTE_PATTERNS),
 });
 
-const geometryForAutoselect = (html) => {
-  const visibleText = normalizeVisibleText(html);
-  return {
-    containsPublishedMethods: visibleText.includes('published methods'),
-    containsSyntheticCandidates: visibleText.includes('synthetic') && visibleText.includes('candidate'),
-    hasHomepageLink: hrefExists(html, SURFACES.homepage.url),
-    hasScportalLink: hrefExists(html, SURFACES.scportal.url),
-  };
-};
+const geometryForAutoselect = (html) => ({
+  hasHomepageLink: hrefExists(html, SURFACES.homepage.url),
+  hasScportalLink: linksTo(html, SURFACES.scportal.url),
+});
 
 const geometryForLiora = (html) => ({
   routes: routePresence(html, SURFACES.liora.url, LIORA_PUBLIC_ROUTE_PATTERNS),
@@ -814,22 +776,20 @@ const geometryForLiora = (html) => ({
     metrics: countForLabel(html, 'Metrics'),
   },
   hasHomepageLink: hrefExists(html, SURFACES.homepage.url),
-  hasScportalLink: html.includes(SURFACES.scportal.url) || html.includes('/scportal/'),
+  hasScportalLink: linksTo(html, SURFACES.scportal.url),
 });
 
 const geometryForMccvae = (html) => ({
   routes: routePresence(html, SURFACES.mccvae.url, MCCVAE_PUBLIC_ROUTE_PATTERNS),
   robotsNoindex: getMetaContent(html, 'name', 'robots').toLowerCase().includes('noindex'),
   hasHomepageLink: hrefExists(html, SURFACES.homepage.url),
-  hasScportalLink: html.includes(SURFACES.scportal.url) || html.includes('/scportal/'),
+  hasScportalLink: linksTo(html, SURFACES.scportal.url),
   hasSourceLink: html.includes('https://github.com/PeterPonyu/MCCVAE'),
 });
 
 const geometryForIaode = (html) => {
   const visibleText = normalizeVisibleText(html);
   return {
-    containsDatasetBrowser: visibleText.includes('dataset browser'),
-    containsContinuityExplorer: visibleText.includes('continuity explorer'),
     hasDatasetsRoute: hrefMatches(html, /(?:^|\/)datasets\/?$/i),
     hasExplorerRoute: hrefMatches(html, /(?:^|\/)explorer\/?$/i),
     hasSourceLink: html.includes('https://github.com/PeterPonyu/iAODE'),
@@ -846,6 +806,7 @@ const geometryForIaode = (html) => {
 
 const geometryBySurface = {
   homepage: geometryForHomepage,
+  resources: geometryForResources,
   scportal: geometryForScportal,
   autoselect: geometryForAutoselect,
   liora: geometryForLiora,

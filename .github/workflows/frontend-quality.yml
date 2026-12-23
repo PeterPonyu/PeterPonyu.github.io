@@ -6,13 +6,17 @@ on:
       - ".github/scripts/**"
       - ".github/workflows/frontend-quality.yml"
       - "index.html"
+      - "404.html"
       - "assets/chain/**"
+      - "assets/family/**"
+      - "assets/site/**"
+      - "content/**"
       - "resources/**"
       - "sitemap.xml"
       - "public-graph.manifest.json"
       - "public-graph.manifest.upstream.json"
       - "public-graph.source-ref.json"
-      - "scripts/sync_public_graph.mjs"
+      - "scripts/**"
   push:
     branches:
       - main
@@ -20,13 +24,17 @@ on:
       - ".github/scripts/**"
       - ".github/workflows/frontend-quality.yml"
       - "index.html"
+      - "404.html"
       - "assets/chain/**"
+      - "assets/family/**"
+      - "assets/site/**"
+      - "content/**"
       - "resources/**"
       - "sitemap.xml"
       - "public-graph.manifest.json"
       - "public-graph.manifest.upstream.json"
       - "public-graph.source-ref.json"
-      - "scripts/sync_public_graph.mjs"
+      - "scripts/**"
   workflow_dispatch:
   schedule:
     - cron: "17 5 * * 1"
@@ -63,7 +71,7 @@ jobs:
           node .github/scripts/check_frontend_public_graph.mjs
           node .github/scripts/frontend_quality_fixtures.mjs
           node .github/scripts/check_frontend_quality.mjs --fixture-self-test
-          git diff --exit-code -- index.html sitemap.xml public-graph.manifest.json
+          git diff --exit-code -- index.html resources/index.html 404.html sitemap.xml public-graph.manifest.json
 
   live-quality-gate:
     name: Live Quality Gate

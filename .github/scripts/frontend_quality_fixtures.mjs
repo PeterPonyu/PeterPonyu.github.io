@@ -1,11 +1,19 @@
 #!/usr/bin/env node
 
-const EXPECTED_HOMEPAGE_GUIDE_BADGES = 4;
 const SCPORTAL_URL = 'https://peterponyu.github.io/scportal/';
 const LIORA_URL = 'https://peterponyu.github.io/liora-ui/';
 const SCCCVGBEN_ATLAS_URL = 'https://peterponyu.github.io/scCCVGBen/';
 const MCCVAE_URL = 'https://peterponyu.github.io/MCCVAE/';
 const PRIVATE_ROUTER_URL = 'https://github.com/PeterPonyu/model-router';
+const HOMEPAGE_SITES = Object.freeze({
+  SCPortal: SCPORTAL_URL,
+  'LAIOR Benchmarks': LIORA_URL,
+  iAODE: 'https://peterponyu.github.io/iAODE/',
+  'the MCCVAE portal': MCCVAE_URL,
+  'the scCCVGBen cards': 'https://peterponyu.github.io/scccvgben-next/',
+  'the scCCVGBen atlas': SCCCVGBEN_ATLAS_URL,
+  GAHIB: 'https://peterponyu.github.io/gahib-site/',
+});
 
 const SCPORTAL_PUBLIC_ROUTE_PATTERNS = Object.freeze({
   datasets: /^\/scportal\/datasets$/i,
@@ -30,40 +38,27 @@ const positiveFixtures = Object.freeze({
   homepage: `<!doctype html>
 <html>
 <head>
-  <title>Zeyu Fu · PeterPonyu</title>
+  <title>Zeyu Fu, PhD</title>
   <link rel="canonical" href="https://peterponyu.github.io/">
 </head>
 <body>
-  <section id="apps" aria-label="Flagship routes">
-    <div class="tool-groups">
-      <div>
-        <div>Start here</div>
-        <a href="https://peterponyu.github.io/scportal/">SCPortal</a>
-        <a href="https://peterponyu.github.io/mrnapp-intersection/">mRNA Intersection</a>
-      </div>
-      <div>
-        <div>Benchmark and companion pages</div>
-        <a href="https://peterponyu.github.io/liora-ui/">LAIOR Benchmarks</a>
-        <a href="https://peterponyu.github.io/iAODE/">iAODE Pages</a>
-        <a href="https://peterponyu.github.io/scccvgben-next/">scCCVGBen</a>
-        <a href="https://peterponyu.github.io/scCCVGBen/">scCCVGBen Atlas</a>
-        <a href="https://peterponyu.github.io/gahib-site/">GAHIB</a>
-        <a href="https://peterponyu.github.io/MCCVAE/">MCCVAE</a>
-      </div>
-    </div>
-    <aside class="routing-aside">
-      <span class="kicker">Quick guide</span>
-      <h2>Linked pages</h2>
-      <span class="badge">Browse</span>
-      <span class="badge">Analyze</span>
-      <span class="badge">Compare</span>
-      <span class="badge">Read</span>
-    </aside>
-    <div class="linked-pages">
-      <h2>More linked pages</h2>
-      <a href="https://peterponyu.github.io/liora-ui/">LAIOR Benchmarks</a>
-      <a href="https://peterponyu.github.io/iAODE/">iAODE Pages</a>
-    </div>
+  <section id="pubs">
+    <h2><!-- HOMEPAGE_PUBLICATION_COUNT_START -->2<!-- HOMEPAGE_PUBLICATION_COUNT_END --> papers</h2>
+    <article class="paper" id="mccvae"><a href="https://doi.org/10.1016/j.bspc.2026.110376">Islands and bridges</a><code>pip install mccvae</code></article>
+    <article class="paper" id="gahib"><a href="https://doi.org/10.3389/fgene.2026.1863100">GAHIB</a><code>pip install gahib</code></article>
+  </section>
+  <section id="apps">
+    <h2>The sites</h2>
+    <table>
+      <tr data-site="scportal"><th><a href="https://peterponyu.github.io/scportal/">SCPortal</a></th></tr>
+      <tr data-site="iaode_pages"><th><a href="https://peterponyu.github.io/iAODE/">iAODE</a></th></tr>
+      <tr data-site="liora_benchmarks"><th><a href="https://peterponyu.github.io/liora-ui/">LAIOR Benchmarks</a></th></tr>
+      <tr data-site="mccvae"><th><a href="https://peterponyu.github.io/MCCVAE/">MCCVAE portal</a></th></tr>
+      <tr data-site="scccvgben"><th><a href="https://peterponyu.github.io/scccvgben-next/">scCCVGBen cards</a></th></tr>
+      <tr data-site="scccvgben_atlas"><th><a href="https://peterponyu.github.io/scCCVGBen/">scCCVGBen atlas</a></th></tr>
+      <tr data-site="gahib_site"><th><a href="https://peterponyu.github.io/gahib-site/">GAHIB</a></th></tr>
+    </table>
+    <a href="resources/">Index of all records</a>
   </section>
 </body>
 </html>`,
@@ -127,75 +122,71 @@ const positiveFixtures = Object.freeze({
 </html>`,
   iaode: `<!doctype html>
 <html>
-<head><title>iAODE - Interpretable Accessibility ODE</title></head>
+<head><title>iAODE</title></head>
 <body>
   <main>
     <h1>iAODE</h1>
-    <p>Interpretable Accessibility ODE for Single-Cell Analysis.</p>
-    <section>
-      <h2>Dataset Browser</h2>
-      <a href="./datasets/">Explore Datasets</a>
-    </section>
-    <section>
-      <h2>Continuity Explorer</h2>
-      <a href="./explorer/">Launch Explorer</a>
-    </section>
-    <a href="https://github.com/PeterPonyu/iAODE">GitHub Repository</a>
+    <a href="https://peterponyu.github.io/">Zeyu Fu</a>
+    <a href="./datasets/">Data sets</a>
+    <a href="./explorer/">Explorer</a>
+    <a href="https://github.com/PeterPonyu/iAODE">Code on GitHub</a>
   </main>
 </body>
 </html>`,
-  profileReadme: `# Zeyu Fu (付泽宇)
+  profileReadme: `# Zeyu Fu
 
-[![Homepage](https://img.shields.io/badge/Homepage-peterponyu.github.io-2563eb)](https://peterponyu.github.io/)
+[peterponyu.github.io](https://peterponyu.github.io/)
 
-**Official homepage:** [peterponyu.github.io](https://peterponyu.github.io/)
+AI for Science, Science for AI
 
-**Focus:** AI for Science · Science for AI
-
-## Academic Proofs: Selected Publications
+## Selected publications
 
 **Fu, Z.**, Chen, C., Zhang, K. (2026).
 Islands and bridges: Momentum contrastive coupling unifies discrete and continuous structure in single-cell omics.
 ***Biomedical Signal Processing and Control***, 122, 110376.
 [DOI](https://doi.org/10.1016/j.bspc.2026.110376) [Code](https://github.com/PeterPonyu/MCCVAE)
 
-## GitHub Stats & AI Usage
-
-**Public identity:** [Homepage](https://peterponyu.github.io/) &middot; [ORCID](https://orcid.org/0009-0001-8329-0108) &middot; [Scopus](https://www.scopus.com/authid/detail.uri?authorId=59315299200)
+[ORCID](https://orcid.org/0009-0001-8329-0108) [Scopus](https://www.scopus.com/authid/detail.uri?authorId=59315299200)
 `,
-  mrnaReadme: `<div align="center">
-  <a href="https://peterponyu.github.io/">
-    <img src="https://peterponyu.github.io/assets/badges/mrnapp-intersection.svg" width="64" alt="ZF Lab · mrnapp-intersection">
-  </a>
-</div>
+  mrnaReadme: `# mRNA Intersection
 
-# mRNA-seq Static Presentation Site
+Browse precomputed mRNA-seq analysis results.
 
-Public utility surface in the PeterPonyu public graph for browsing precomputed mRNA-seq analysis results.
-
-## Public Graph Status
-
-- This repository is a bounded static-export exception: it currently contains the rendered public export and supporting data/assets rather than the original application source tree.
-- Homepage (https://peterponyu.github.io/) and SCPortal (https://peterponyu.github.io/scportal/) are the canonical discovery/root neighbors for this surface.
-- The current public boundary is intentional.
+[Zeyu Fu](https://peterponyu.github.io/) [Site](https://peterponyu.github.io/mrnapp-intersection/)
 `,
 });
 
 const negativeCases = Object.freeze([
   {
-    id: 'homepage-guide-badges-removed',
-    expectedFailure: 'Homepage #apps quick guide must contain at least 4 badges.',
+    id: 'homepage-paper-row-removed',
+    expectedFailure: 'Homepage must list as many papers as its heading says.',
     mutate: (fixtures) => ({
       ...fixtures,
-      homepage: fixtures.homepage.replaceAll(/\s*<span class="badge">[\s\S]*?<\/span>/g, ''),
+      homepage: fixtures.homepage.replace(/<article class="paper" id="gahib">[\s\S]*?<\/article>/, ''),
     }),
   },
   {
-    id: 'homepage-linked-pages-heading-removed',
-    expectedFailure: 'Homepage #apps must contain the current tool-group headings.',
+    id: 'homepage-doi-removed',
+    expectedFailure: 'Every paper on the homepage must link to its DOI.',
     mutate: (fixtures) => ({
       ...fixtures,
-      homepage: fixtures.homepage.replace('More linked pages', 'Linked pages'),
+      homepage: fixtures.homepage.replace('https://doi.org/10.3389/fgene.2026.1863100', '#'),
+    }),
+  },
+  {
+    id: 'homepage-install-command-removed',
+    expectedFailure: 'Every paper on the homepage must show its install command.',
+    mutate: (fixtures) => ({
+      ...fixtures,
+      homepage: fixtures.homepage.replace('<code>pip install gahib</code>', ''),
+    }),
+  },
+  {
+    id: 'homepage-index-link-removed',
+    expectedFailure: 'Homepage must link to the index of all records.',
+    mutate: (fixtures) => ({
+      ...fixtures,
+      homepage: fixtures.homepage.replace('href="resources/"', 'href="#"'),
     }),
   },
   {
@@ -211,7 +202,15 @@ const negativeCases = Object.freeze([
     expectedFailure: 'Homepage must not link to a private repository.',
     mutate: (fixtures) => ({
       ...fixtures,
-      homepage: fixtures.homepage.replace('</aside>', `<a href="${PRIVATE_ROUTER_URL}">Model Router</a></aside>`),
+      homepage: fixtures.homepage.replace('</table>', `</table><a href="${PRIVATE_ROUTER_URL}">Model Router</a>`),
+    }),
+  },
+  {
+    id: 'homepage-private-address-shown',
+    expectedFailure: 'Homepage must not expose private runtime URLs or paths.',
+    mutate: (fixtures) => ({
+      ...fixtures,
+      homepage: fixtures.homepage.replace('</table>', '</table><a href="http://localhost:3000/">Preview</a>'),
     }),
   },
   {
@@ -271,8 +270,8 @@ const negativeCases = Object.freeze([
     mutate: (fixtures) => ({
       ...fixtures,
       homepage: fixtures.homepage.replace(
-        '</aside>',
-        '<a class="app-card" href="https://peterponyu.github.io/iAODE/frontend/">iAODE Workspace</a></aside>',
+        '</table>',
+        '</table><a href="https://peterponyu.github.io/iAODE/frontend/">iAODE Workspace</a>',
       ),
     }),
   },
@@ -297,10 +296,7 @@ const negativeCases = Object.freeze([
     expectedFailure: 'iAODE public page must not promote local workspace/training UI.',
     mutate: (fixtures) => ({
       ...fixtures,
-      iaode: fixtures.iaode.replace(
-        '<a href="https://github.com/PeterPonyu/iAODE">GitHub Repository</a>',
-        '<a href="http://localhost:8000/ui">Training UI</a><a href="https://github.com/PeterPonyu/iAODE">GitHub Repository</a>',
-      ),
+      iaode: fixtures.iaode.replace('</main>', '<a href="http://localhost:8000/ui">Training UI</a></main>'),
     }),
   },
   {
@@ -313,7 +309,7 @@ const negativeCases = Object.freeze([
   },
   {
     id: 'profile-mcc-paper-removed',
-    expectedFailure: 'Profile README must promote the published MCCVAE paper and repository.',
+    expectedFailure: 'Profile README must link to the published MCCVAE paper and its code.',
     mutate: (fixtures) => ({
       ...fixtures,
       profileReadme: fixtures.profileReadme
@@ -323,36 +319,34 @@ const negativeCases = Object.freeze([
   },
   {
     id: 'profile-current-focus-removed',
-    expectedFailure: 'Profile README must state the two-axis identity.',
+    expectedFailure: 'Profile README must name both lines of work.',
     mutate: (fixtures) => ({
       ...fixtures,
-      profileReadme: fixtures.profileReadme.replace('**Focus:** AI for Science · Science for AI', ''),
+      profileReadme: fixtures.profileReadme.replace('AI for Science, Science for AI', ''),
     }),
   },
   {
-    id: 'profile-selected-publications-heading-removed',
-    expectedFailure: 'Profile README must keep the selected publications section.',
+    id: 'profile-publications-heading-removed',
+    expectedFailure: 'Profile README must keep a section with publications.',
     mutate: (fixtures) => ({
       ...fixtures,
-      profileReadme: fixtures.profileReadme.replace('## Academic Proofs: Selected Publications', '## Publications'),
+      profileReadme: fixtures.profileReadme.replace('## Selected publications', '## More'),
     }),
   },
   {
-    id: 'profile-public-identity-removed',
-    expectedFailure: 'Profile README must keep public identity links.',
+    id: 'profile-identity-links-removed',
+    expectedFailure: 'Profile README must link to ORCID and Scopus.',
     mutate: (fixtures) => ({
       ...fixtures,
-      profileReadme: fixtures.profileReadme.replace('**Public identity:** [Homepage](https://peterponyu.github.io/) &middot; [ORCID](https://orcid.org/0009-0001-8329-0108) &middot; [Scopus](https://www.scopus.com/authid/detail.uri?authorId=59315299200)', ''),
+      profileReadme: fixtures.profileReadme.replace('https://orcid.org/0009-0001-8329-0108', '#'),
     }),
   },
   {
-    id: 'mrna-root-neighbor-link-removed',
-    expectedFailure: 'mRNA README must link to SCPortal as a canonical root neighbor.',
+    id: 'mrna-homepage-link-removed',
+    expectedFailure: 'mRNA README must link to the homepage.',
     mutate: (fixtures) => ({
       ...fixtures,
-      mrnaReadme: fixtures.mrnaReadme
-        .replaceAll('https://peterponyu.github.io/scportal/', 'https://example.com/scportal/')
-        .replace('SCPortal', 'the analysis portal'),
+      mrnaReadme: fixtures.mrnaReadme.replace('(https://peterponyu.github.io/)', '(https://example.com/)'),
     }),
   },
 ]);
@@ -369,17 +363,6 @@ function elementBlockById(html, id) {
   const escaped = id.replaceAll(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const pattern = new RegExp(`<(?<tag>[a-zA-Z][\\w:-]*)\\b[^>]*\\bid=["']${escaped}["'][^>]*>[\\s\\S]*?<\\/\\k<tag>>`, 'i');
   return html.match(pattern)?.[0] ?? '';
-}
-
-function firstBlockByClass(html, className) {
-  const escaped = className.replaceAll(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const pattern = new RegExp(`<(?<tag>[a-zA-Z][\\w:-]*)\\b[^>]*\\bclass=["'][^"']*\\b${escaped}\\b[^"']*["'][^>]*>[\\s\\S]*?<\\/\\k<tag>>`, 'i');
-  return html.match(pattern)?.[0] ?? '';
-}
-
-function countClass(html, className) {
-  const escaped = className.replaceAll(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return [...html.matchAll(new RegExp(`\\bclass=["'][^"']*\\b${escaped}\\b`, 'gi'))].length;
 }
 
 function hasHrefContaining(html, needle) {
@@ -416,10 +399,6 @@ function allRoutesPresent(presence) {
   return Object.values(presence).every(Boolean);
 }
 
-function textIncludes(html, text) {
-  return stripTags(html).toLowerCase().includes(text.toLowerCase());
-}
-
 function readCount(html, key) {
   const escaped = key.replaceAll(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const match = stripNonVisibleBlocks(html).match(new RegExp(`data-quality-count=["']${escaped}["'][^>]*>\\s*([0-9,]+)`, 'i'));
@@ -433,23 +412,18 @@ function collectCheck(condition, message, failures) {
 export function validateHomepageFixture(html) {
   const failures = [];
   const apps = elementBlockById(html, 'apps');
-  const aside = firstBlockByClass(apps, 'routing-aside');
-  const appsText = stripTags(apps).toLowerCase();
+  const papers = html.match(/<article class="paper"[\s\S]*?<\/article>/g) ?? [];
+  const stated = Number(html.match(/<!-- HOMEPAGE_PUBLICATION_COUNT_START -->(\d+)</)?.[1]);
 
   collectCheck(Boolean(apps), 'Homepage must contain #apps section.', failures);
-  collectCheck(Boolean(aside), 'Homepage #apps must contain a routing aside.', failures);
-  collectCheck(countClass(aside, 'badge') >= EXPECTED_HOMEPAGE_GUIDE_BADGES, 'Homepage #apps quick guide must contain at least 4 badges.', failures);
-  collectCheck(
-    ['start here', 'benchmark and companion pages', 'more linked pages'].every((label) => appsText.includes(label)),
-    'Homepage #apps must contain the current tool-group headings.',
-    failures,
-  );
-  collectCheck(!textIncludes(apps, 'Also in the public graph') && !textIncludes(apps, 'Hidden by design'), 'Homepage must not contain retired public-graph boundary copy.', failures);
-  collectCheck(hasHrefContaining(apps, SCCCVGBEN_ATLAS_URL), 'Homepage must link to the scCCVGBen atlas.', failures);
-  collectCheck(hasHrefContaining(apps, MCCVAE_URL), 'Homepage must link to the MCCVAE portal.', failures);
+  for (const [name, url] of Object.entries(HOMEPAGE_SITES)) collectCheck(hasHrefContaining(apps, url), `Homepage must link to ${name}.`, failures);
+  collectCheck(papers.length > 0 && papers.length === stated, 'Homepage must list as many papers as its heading says.', failures);
+  collectCheck(papers.every((paper) => hasHrefContaining(paper, 'https://doi.org/10.')), 'Every paper on the homepage must link to its DOI.', failures);
+  collectCheck(papers.every((paper) => /<code>pip install [\w-]+<\/code>/.test(paper)), 'Every paper on the homepage must show its install command.', failures);
+  collectCheck(hasHrefMatching(html, /(?:^|\/)resources\/$/i), 'Homepage must link to the index of all records.', failures);
   collectCheck(!hasHrefContaining(html, PRIVATE_ROUTER_URL), 'Homepage must not link to a private repository.', failures);
-  collectCheck(!hasHrefContaining(apps, '/iAODE/frontend/'), 'Homepage must not promote iAODE Workspace as a visible app destination.', failures);
-  collectCheck(!/(localhost|127\.0\.0\.1|file:\/|\/home\/)/i.test(apps), 'Homepage #apps must not expose private runtime URLs or paths.', failures);
+  collectCheck(!hasHrefContaining(html, '/iAODE/frontend/'), 'Homepage must not promote iAODE Workspace as a visible app destination.', failures);
+  collectCheck(!/(localhost|127\.0\.0\.1|file:\/|\/home\/)/i.test(html), 'Homepage must not expose private runtime URLs or paths.', failures);
 
   return failures;
 }
@@ -488,7 +462,8 @@ export function validateMccvaeFixture(html) {
   collectCheck(/rel=["']canonical["'][^>]*href=["']https:\/\/peterponyu\.github\.io\/MCCVAE\/["']/i.test(html), 'MCCVAE canonical URL must point to /MCCVAE/.', failures);
   collectCheck(!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html), 'The MCCVAE portal must allow indexing.', failures);
   collectCheck(hasHrefContaining(html, 'peterponyu.github.io/'), 'MCCVAE must link to homepage.', failures);
-  collectCheck(hasHrefContaining(html, 'scportal'), 'MCCVAE must link to SCPortal.', failures);
+  // the shared strip /assets/chain/chain.js links every single-cell site at the foot of a page
+  collectCheck(hasHrefContaining(html, 'scportal') || html.includes('/assets/chain/chain.js'), 'MCCVAE must link to SCPortal.', failures);
   collectCheck(hasHrefContaining(html, 'github.com/PeterPonyu/MCCVAE'), 'MCCVAE must link to source repository.', failures);
   collectCheck(allRoutesPresent(routes), 'MCCVAE must link to its model, dataset, and metric pages.', failures);
   collectCheck(!text.includes('training ui'), 'MCCVAE must not promote the local training tool.', failures);
@@ -502,9 +477,6 @@ export function validateIaodeFixture(html) {
   const promotesLocalWorkspace = ['training ui', 'localhost', 'start_training_ui', 'start training ui', 'local workspace', 'workspace ui'].some((phrase) => text.includes(phrase));
 
   collectCheck(/<title>[^<]*iAODE[^<]*<\/title>/i.test(html), 'iAODE title must contain iAODE.', failures);
-  collectCheck(text.includes('interpretable accessibility ode'), 'iAODE public page must preserve the project expansion.', failures);
-  collectCheck(text.includes('dataset browser'), 'iAODE public page must expose Dataset Browser.', failures);
-  collectCheck(text.includes('continuity explorer'), 'iAODE public page must expose Continuity Explorer.', failures);
   collectCheck(hasHrefMatching(html, /(?:^|\/)datasets\/?$/i), 'iAODE public page must link to public datasets route.', failures);
   collectCheck(hasHrefMatching(html, /(?:^|\/)explorer\/?$/i), 'iAODE public page must link to public explorer route.', failures);
   collectCheck(hasHrefContaining(html, 'github.com/PeterPonyu/iAODE'), 'iAODE public page must link to source repository.', failures);
@@ -530,26 +502,21 @@ export function validateProfileReadmeFixture(markdown) {
   const failures = [];
 
   collectCheck(/https:\/\/peterponyu\.github\.io\/(?![A-Za-z0-9_-])/i.test(markdown), 'Profile README must link to the canonical homepage.', failures);
-  collectCheck(/AI for Science/i.test(markdown) && /Science for AI/i.test(markdown), 'Profile README must state the two-axis identity.', failures);
-  collectCheck(/##\s+Academic Proofs:\s+Selected Publications/i.test(markdown), 'Profile README must keep the selected publications section.', failures);
+  collectCheck(/AI for Science/i.test(markdown) && /Science for AI/i.test(markdown), 'Profile README must name both lines of work.', failures);
+  collectCheck(/^##\s+.*(?:publications|papers)/im.test(markdown), 'Profile README must keep a section with publications.', failures);
   collectCheck(
     /10\.1016\/j\.bspc\.2026\.110376/i.test(markdown) && /https:\/\/github\.com\/PeterPonyu\/MCCVAE/i.test(markdown),
-    'Profile README must promote the published MCCVAE paper and repository.',
+    'Profile README must link to the published MCCVAE paper and its code.',
     failures,
   );
-  collectCheck(/\*\*Public identity:\*\*/i.test(markdown) && /ORCID/i.test(markdown) && /Scopus/i.test(markdown), 'Profile README must keep public identity links.', failures);
+  collectCheck(/https:\/\/orcid\.org\/0009-0001-8329-0108/i.test(markdown) && /https:\/\/www\.scopus\.com\//i.test(markdown), 'Profile README must link to ORCID and Scopus.', failures);
   return failures;
 }
 
 export function validateMrnaReadmeFixture(markdown) {
   const failures = [];
-  collectCheck(textIncludes(markdown, 'Public utility surface'), 'mRNA README must describe a bounded public utility surface.', failures);
-  collectCheck(textIncludes(markdown, 'bounded static-export exception'), 'mRNA README must keep bounded static-export exception language.', failures);
-  collectCheck(textIncludes(markdown, 'precomputed mRNA-seq analysis results'), 'mRNA README must keep precomputed-results utility language.', failures);
-  collectCheck(/https:\/\/peterponyu\.github\.io\/(?![A-Za-z0-9_-])/i.test(markdown), 'mRNA README must link to the canonical homepage.', failures);
-  collectCheck(/https:\/\/peterponyu\.github\.io\/scportal\//i.test(markdown), 'mRNA README must link to SCPortal as a canonical root neighbor.', failures);
-  collectCheck(textIncludes(markdown, 'canonical discovery/root neighbors'), 'mRNA README must keep root-neighbor language.', failures);
-  collectCheck(textIncludes(markdown, 'public boundary is intentional'), 'mRNA README must keep intentional public-boundary language.', failures);
+  collectCheck(/https:\/\/peterponyu\.github\.io\/(?![A-Za-z0-9_-])/i.test(markdown), 'mRNA README must link to the homepage.', failures);
+  collectCheck(!/(localhost|127\.0\.0\.1|file:\/|\/home\/)/i.test(markdown), 'mRNA README must not expose private runtime URLs or paths.', failures);
   return failures;
 }
 

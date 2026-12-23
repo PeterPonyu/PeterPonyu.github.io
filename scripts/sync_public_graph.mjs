@@ -3,12 +3,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import * as pages from './render_pages.mjs';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDir, '..');
 const mirrorPath = path.join(repoRoot, 'public-graph.manifest.json');
 const homepagePath = path.join(repoRoot, 'index.html');
+const indexPath = path.join(repoRoot, 'resources/index.html');
+const lostPath = path.join(repoRoot, '404.html');
 const chainPath = path.join(repoRoot, 'assets/chain/chain.json');
+const contentPath = path.join(repoRoot, 'content/home.json');
 const sitemapPath = path.join(repoRoot, 'sitemap.xml');
 
 const sourceFlagIndex = process.argv.findIndex((argument) => argument === '--source' || argument.startsWith('--source='));
@@ -24,26 +28,6 @@ if (sourceFlagIndex >= 0) {
 
 const sourcePath = sourceValue ? path.resolve(process.cwd(), sourceValue) : mirrorPath;
 const manifest = JSON.parse(fs.readFileSync(sourcePath, 'utf8'));
-
-const requiredMarkers = [
-  ['publicationList', '<!-- PUBLICATION_LIST_START -->', '<!-- PUBLICATION_LIST_END -->'],
-  ['publicationCount', '<!-- HOMEPAGE_PUBLICATION_COUNT_START -->', '<!-- HOMEPAGE_PUBLICATION_COUNT_END -->'],
-  ['softwareCount', '<!-- HOMEPAGE_SOFTWARE_COUNT_START -->', '<!-- HOMEPAGE_SOFTWARE_COUNT_END -->'],
-  ['routeCount', '<!-- HOMEPAGE_ROUTE_COUNT_START -->', '<!-- HOMEPAGE_ROUTE_COUNT_END -->'],
-  ['routeStrip', '<!-- PUBLIC_GRAPH_ROUTE_STRIP_START -->', '<!-- PUBLIC_GRAPH_ROUTE_STRIP_END -->'],
-  ['primary', '<!-- PUBLIC_GRAPH_PRIMARY_START -->', '<!-- PUBLIC_GRAPH_PRIMARY_END -->'],
-  ['secondaryCards', '<!-- PUBLIC_GRAPH_SECONDARY_CARDS_START -->', '<!-- PUBLIC_GRAPH_SECONDARY_CARDS_END -->'],
-  ['secondary', '<!-- PUBLIC_GRAPH_SECONDARY_START -->', '<!-- PUBLIC_GRAPH_SECONDARY_END -->'],
-  ['resources', '<!-- PUBLIC_GRAPH_RESOURCES_START -->', '<!-- PUBLIC_GRAPH_RESOURCES_END -->'],
-  ['boundaryNotes', '<!-- PUBLIC_GRAPH_BOUNDARY_NOTES_START -->', '<!-- PUBLIC_GRAPH_BOUNDARY_NOTES_END -->'],
-  ['chain', '<!-- PUBLIC_CHAIN_START -->', '<!-- PUBLIC_CHAIN_END -->'],
-];
-
-const escapeHtml = (value) => String(value)
-  .replaceAll('&', '&amp;')
-  .replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;')
-  .replaceAll('"', '&quot;');
 
 const escapeXml = (value) => String(value)
   .replaceAll('&', '&amp;')
@@ -135,156 +119,38 @@ for (const resource of manifest.resources) {
 const visibleSites = manifest.sites
   .filter((site) => site.availability === 'public' && site.visibility.homepage !== 'hidden' && site.canonical_url !== null)
   .sort((a, b) => a.visibility.homepage_order - b.visibility.homepage_order);
-const primarySites = visibleSites.filter((site) => site.visibility.homepage === 'primary');
-const secondarySites = visibleSites.filter((site) => site.visibility.homepage === 'secondary');
-// A site that exists only on a workstation is no destination, so the page does not mention it.
-const boundaryNoteSites = manifest.sites.filter(
-  (site) => site.visibility.homepage === 'hidden' && site.availability === 'landing_only',
-);
-const routeStripSites = [...primarySites, ...secondarySites];
 
-const routeBadgeLabel = (site) => site.visibility.homepage === 'primary' ? 'Primary Route' : 'Secondary Route';
-const boundaryLabel = (site) => site.availability === 'local_only' ? 'Local-First' : 'Landing-Only';
-
-const renderRouteCard = (site) => {
-  const presentation = site.presentation?.homepage ?? {};
-  const kind = presentation.kind ?? site.role;
-  const summary = presentation.summary ?? site.name;
-  const cta = presentation.cta_label ?? `Open ${site.name}`;
-  return `        <a href="${escapeHtml(site.canonical_url)}" target="_blank" rel="noopener noreferrer" class="glass rounded-2xl p-4 block transition-all group">
-          <div class="flex items-center justify-between gap-3">
-            <span class="text-[10px] font-semibold uppercase tracking-[0.16em]" style="color:var(--text-m)">${escapeHtml(kind)}</span>
-            <span class="badge">${escapeHtml(routeBadgeLabel(site))}</span>
-          </div>
-          <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">${escapeHtml(site.name)}</h3>
-          <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">${escapeHtml(summary)}</p>
-          <span class="mt-3 inline-flex text-xs font-medium" style="color:var(--accent)">${escapeHtml(cta)} &rarr;</span>
-        </a>`;
-};
-
-const renderPrimaryCard = (site) => {
-  const presentation = site.presentation?.homepage ?? {};
-  const kind = presentation.kind ?? site.role;
-  const badge = presentation.badge ?? 'Entry';
-  const summary = presentation.summary ?? site.name;
-  const cta = presentation.cta_label ?? `Open ${site.name}`;
-  return `              <a href="${escapeHtml(site.canonical_url)}" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
-                <div class="flex items-center justify-between gap-3">
-                  <h3 class="text-sm font-semibold mb-1" style="color:var(--text-h)">${escapeHtml(site.name)} <span class="text-[10px] font-normal" style="color:var(--text-m)">${escapeHtml(kind)}</span></h3>
-                  <span class="badge">${escapeHtml(badge)}</span>
-                </div>
-                <p class="text-xs mb-2" style="color:var(--text-m)">${escapeHtml(summary)}</p>
-                <span class="text-xs font-medium" style="color:var(--accent)">${escapeHtml(cta)} &rarr;</span>
-              </a>`;
-};
-
-const renderSecondaryBadge = (site) =>
-  `              <a href="${escapeHtml(site.canonical_url)}" target="_blank" rel="noopener noreferrer" class="badge">${escapeHtml(site.name)}</a>`;
-
-const renderSecondaryCard = (site) => {
-  const presentation = site.presentation?.homepage ?? {};
-  const kind = presentation.kind ?? site.role;
-  const badge = presentation.badge ?? 'Secondary';
-  const summary = presentation.summary ?? site.name;
-  const cta = presentation.cta_label ?? `Open ${site.name}`;
-  return `              <a href="${escapeHtml(site.canonical_url)}" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
-                <div class="flex items-center justify-between gap-3">
-                  <h3 class="text-sm font-semibold mb-1" style="color:var(--text-h)">${escapeHtml(site.name)}</h3>
-                  <span class="badge">${escapeHtml(badge)}</span>
-                </div>
-                <p class="text-[10px] uppercase tracking-[0.16em] mb-2" style="color:var(--text-m)">${escapeHtml(kind)}</p>
-                <p class="text-xs mb-2" style="color:var(--text-m)">${escapeHtml(summary)}</p>
-                <span class="text-xs font-medium" style="color:var(--accent)">${escapeHtml(cta)} &rarr;</span>
-              </a>`;
-};
-
-const renderBoundaryNote = (site) => {
-  const label = boundaryLabel(site);
-  const note = site.presentation?.homepage?.boundary_note ?? site.name;
-  return `              <div class="boundary-note">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="badge">${escapeHtml(label)}</span>
-                  <span class="text-sm font-medium" style="color:var(--text-h)">${escapeHtml(`${label} boundary`)}</span>
-                </div>
-                <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">${escapeHtml(note)}</p>
-              </div>`;
-};
-
-const renderResource = (resource) => `            <a href="${escapeHtml(resource.public_url)}" target="_blank" rel="noopener noreferrer" class="glass rounded-2xl p-4 block transition-all group">
-              <div class="flex items-center justify-between gap-3">
-                <span class="kicker">Local infrastructure</span>
-                <span class="badge">Protocol</span>
-              </div>
-              <h3 class="mt-2 text-sm font-semibold" style="color:var(--text-h)">${escapeHtml(resource.name)}</h3>
-              <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">${escapeHtml(resource.disclosure)}</p>
-              <span class="mt-3 inline-flex text-xs font-medium" style="color:var(--accent)">Read public protocol &rarr;</span>
-            </a>`;
-
-// The steps that join the sites, from the data to the code.
 const chain = JSON.parse(fs.readFileSync(chainPath, 'utf8'));
-const chainSize = {
-  data: Object.keys(chain.data).length,
-  simulated: chain.simulated,
-  metrics: Object.keys(chain.metrics).length,
-  methods: Object.keys(chain.methods).length,
-};
-const renderStepLink = ([site, address, label]) => {
-  const own = address.startsWith('#');
-  const href = own ? address : `https://peterponyu.github.io/${address}`;
-  return `<a href="${escapeHtml(href)}"${own ? '' : ' target="_blank" rel="noopener noreferrer"'} class="badge">${escapeHtml(label ?? chain.sites[site][0])}</a>`;
-};
-const renderStep = (step, index) => `          <div class="step-card">
-            <div class="flex items-center justify-between gap-3">
-              <span class="step-index">0${index + 1}</span>${chainSize[step.id] ? `
-              <strong class="text-lg" style="color:var(--text-h)">${chainSize[step.id]}</strong>` : ''}
-            </div>
-            <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">${escapeHtml(step.name)}</h3>
-            <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">${escapeHtml(step.about)}.</p>
-            <div class="mt-3 flex flex-wrap gap-1.5">
-              ${step.pages.map(renderStepLink).join('\n              ')}
-            </div>
-          </div>`;
+const content = JSON.parse(fs.readFileSync(contentPath, 'utf8'));
 
-const replaceMarkedSection = (html, label, startMarker, endMarker, body) => {
-  const start = html.indexOf(startMarker);
-  const end = html.indexOf(endMarker, start + startMarker.length);
-  assert(start >= 0 && end >= 0, `Homepage is missing ${label} public-graph markers.`);
-  return `${html.slice(0, start)}${startMarker}\n${body}\n              ${endMarker}${html.slice(end + endMarker.length)}`;
+// put a part between its markers; the page keeps everything else as it was written by hand
+const fill = (html, name, body, inline = false) => {
+  const start = `<!-- ${name}_START -->`, end = `<!-- ${name}_END -->`;
+  const from = html.indexOf(start), to = html.indexOf(end, from + start.length);
+  assert(from >= 0 && to >= 0, `The page is missing the ${name} markers.`);
+  return html.slice(0, from + start.length) + (inline ? body : `\n${body}\n`) + html.slice(to);
 };
 
+const { papers } = content;
+const software = papers.filter((paper) => paper.pip && paper.pypi);
 let homepage = fs.readFileSync(homepagePath, 'utf8');
-for (const [label, startMarker, endMarker] of requiredMarkers) {
-  assert(homepage.includes(startMarker) && homepage.includes(endMarker), `Homepage is missing ${label} public-graph markers.`);
+homepage = fill(homepage, 'HOMEPAGE_PUBLICATION_COUNT', papers.length, true);
+homepage = fill(homepage, 'HOMEPAGE_SOFTWARE_COUNT', software.length, true);
+homepage = fill(homepage, 'HOMEPAGE_SITE_COUNT', pages.recordSites(chain).length, true);
+homepage = fill(homepage, 'STAGE', pages.stage(chain, content));
+homepage = fill(homepage, 'PUBLICATION_LIST', pages.papers(chain, content));
+homepage = fill(homepage, 'PACKAGE_LIST', pages.packages(chain, content));
+homepage = fill(homepage, 'PUBLIC_GRAPH_SITES', pages.sites(chain, content, manifest));
+homepage = fill(homepage, 'PUBLIC_GRAPH_OTHER', pages.otherSites(chain, content, manifest));
+
+let index = fs.readFileSync(indexPath, 'utf8');
+for (const [name, body] of Object.entries(pages.index(chain, content))) index = fill(index, name, body, /ORGANISMS|SITES/.test(name));
+
+const lost = fill(fs.readFileSync(lostPath, 'utf8'), 'SITE_LIST', pages.siteList(chain, content));
+
+for (const site of visibleSites) {
+  assert(homepage.includes(`data-site="${site.id}"`) && homepage.includes(`href="${site.canonical_url}"`), `The home page does not show the public site ${site.id}.`);
 }
-
-const publicationSectionMatch = homepage.match(/<!-- PUBLICATION_LIST_START -->([\s\S]*?)<!-- PUBLICATION_LIST_END -->/);
-const softwareSectionMatch = homepage.match(/<!-- SOFTWARE_CARD_LIST_START -->([\s\S]*?)<!-- SOFTWARE_CARD_LIST_END -->/);
-assert(publicationSectionMatch, 'Homepage is missing PUBLICATION_LIST markers.');
-assert(softwareSectionMatch, 'Homepage is missing SOFTWARE_CARD_LIST markers.');
-const publicationCount = (publicationSectionMatch[1].match(/<article /g) ?? []).length;
-const softwareCount = (softwareSectionMatch[1].match(/<a href=/g) ?? []).length;
-const routeCount = routeStripSites.length;
-
-const scalarReplacements = [
-  [/<!-- HOMEPAGE_PUBLICATION_COUNT_START -->[\s\S]*?<!-- HOMEPAGE_PUBLICATION_COUNT_END -->/, `<!-- HOMEPAGE_PUBLICATION_COUNT_START -->${publicationCount}<!-- HOMEPAGE_PUBLICATION_COUNT_END -->`],
-  [/<!-- HOMEPAGE_SOFTWARE_COUNT_START -->[\s\S]*?<!-- HOMEPAGE_SOFTWARE_COUNT_END -->/, `<!-- HOMEPAGE_SOFTWARE_COUNT_START -->${softwareCount}<!-- HOMEPAGE_SOFTWARE_COUNT_END -->`],
-  [/<!-- HOMEPAGE_ROUTE_COUNT_START -->[\s\S]*?<!-- HOMEPAGE_ROUTE_COUNT_END -->/, `<!-- HOMEPAGE_ROUTE_COUNT_START -->${routeCount}<!-- HOMEPAGE_ROUTE_COUNT_END -->`],
-];
-for (const [pattern, replacement] of scalarReplacements) {
-  assert(pattern.test(homepage), 'Homepage is missing a generated count marker.');
-  homepage = homepage.replace(pattern, replacement);
-}
-
-homepage = replaceMarkedSection(homepage, 'routeStrip', requiredMarkers[4][1], requiredMarkers[4][2], routeStripSites.map(renderRouteCard).join('\n'));
-homepage = replaceMarkedSection(homepage, 'primary', requiredMarkers[5][1], requiredMarkers[5][2], primarySites.map(renderPrimaryCard).join('\n'));
-homepage = replaceMarkedSection(homepage, 'secondaryCards', requiredMarkers[6][1], requiredMarkers[6][2], secondarySites.map(renderSecondaryCard).join('\n'));
-homepage = replaceMarkedSection(homepage, 'secondary', requiredMarkers[7][1], requiredMarkers[7][2], secondarySites.map(renderSecondaryBadge).join('\n'));
-homepage = replaceMarkedSection(homepage, 'resources', requiredMarkers[8][1], requiredMarkers[8][2], manifest.resources.map(renderResource).join('\n'));
-homepage = replaceMarkedSection(homepage, 'boundaryNotes', requiredMarkers[9][1], requiredMarkers[9][2], boundaryNoteSites.map(renderBoundaryNote).join('\n'));
-homepage = replaceMarkedSection(homepage, 'chain', requiredMarkers[10][1], requiredMarkers[10][2], chain.steps.map(renderStep).join('\n'));
-
-fs.writeFileSync(homepagePath, homepage);
-fs.writeFileSync(mirrorPath, `${JSON.stringify(manifest, null, 2)}\n`);
 
 const resourcesUrl = 'https://peterponyu.github.io/resources/';
 const sitemapSites = manifest.sites.filter(
@@ -298,6 +164,11 @@ const sitemap = [
   '</urlset>',
   '',
 ].join('\n');
+
+fs.writeFileSync(homepagePath, homepage);
+fs.writeFileSync(indexPath, index);
+fs.writeFileSync(lostPath, lost);
+fs.writeFileSync(mirrorPath, `${JSON.stringify(manifest, null, 2)}\n`);
 fs.writeFileSync(sitemapPath, sitemap);
 
-console.log(`Synced v2 public graph from ${path.relative(repoRoot, sourcePath)} for ${primarySites.length} primary and ${secondarySites.length} secondary homepage entries.`);
+console.log(`Wrote index.html, resources/index.html and 404.html: ${papers.length} papers, ${software.length} packages, ${visibleSites.length} sites of the public graph (${path.relative(repoRoot, sourcePath)}).`);

@@ -1,0 +1,372 @@
+{
+  "note": "Text of the home page that has no other source. scripts/sync_public_graph.mjs writes it into index.html together with assets/chain/chain.json. A new paper is one more entry in papers and in aims. In authors, ^#,*^ is a raised mark.",
+  "aims": [
+    {
+      "name": "Representation of cell states",
+      "methods": [
+        "iVAE",
+        "CCVGAE"
+      ]
+    },
+    {
+      "name": "Geometry of the latent space",
+      "methods": [
+        "LiVAE",
+        "GAHIB",
+        "MCCVAE"
+      ]
+    },
+    {
+      "name": "Cell-state dynamics",
+      "methods": [
+        "GNODEVAE",
+        "CODE",
+        "iAODE",
+        "LAIOR"
+      ]
+    },
+    {
+      "name": "Lineage decisions",
+      "methods": [
+        "scRL",
+        "scFocus"
+      ]
+    },
+    {
+      "name": "Generation and evaluation",
+      "methods": [
+        "CLOP-DiT",
+        "scCCVGBen"
+      ]
+    }
+  ],
+  "simulated": [
+    {
+      "name": "Linear",
+      "runs": 20,
+      "about": "One path, continuity 0.85 to 0.99."
+    },
+    {
+      "name": "Branching",
+      "runs": 60,
+      "about": "Two, three or four branches, continuity 0.85 to 0.99."
+    },
+    {
+      "name": "Cyclic",
+      "runs": 60,
+      "about": "Two, three or four cycles, continuity 0.85 to 0.99."
+    },
+    {
+      "name": "Separate clusters",
+      "runs": 180,
+      "about": "Eight, ten or twelve clusters that grow into a linear, branching or cyclic path, continuity 0 to 1."
+    }
+  ],
+  "papers": [
+    {
+      "name": "MCCVAE",
+      "year": 2026,
+      "title": "Islands and bridges: Momentum contrastive coupling unifies discrete and continuous structure in single-cell omics",
+      "authors": "Fu, Z.^#,*^, Chen, C.^#^, Zhang, K.",
+      "journal": "Biomedical Signal Processing and Control",
+      "volume": "122, 110376",
+      "doi": "10.1016/j.bspc.2026.110376",
+      "also": [
+        [
+          "ScienceDirect",
+          "https://www.sciencedirect.com/science/article/pii/S1746809426009304"
+        ]
+      ],
+      "repo": "https://github.com/PeterPonyu/MCCVAE",
+      "pypi": "https://pypi.org/project/mccvae/",
+      "pip": "mccvae",
+      "line": "Momentum contrastive coupling for discrete and continuous structure in single-cell omics.",
+      "site": "MCCVAE/"
+    },
+    {
+      "name": "CCVGAE",
+      "year": 2026,
+      "title": "CCVGAE: A centroid-coupled variational graph attention autoencoder for stable and interpretable single-cell representation learning",
+      "authors": "Fu, Z.^#,*^, Liu, Y.^#^, Wang, J., Wang, S.",
+      "journal": "Array",
+      "volume": "30, 100808",
+      "doi": "10.1016/j.array.2026.100808",
+      "also": [
+        [
+          "ScienceDirect",
+          "https://www.sciencedirect.com/science/article/pii/S2590005626001311"
+        ]
+      ],
+      "repo": "https://github.com/PeterPonyu/CCVGAE",
+      "pypi": "https://pypi.org/project/ccvgae/",
+      "pip": "ccvgae",
+      "line": "Centroid-coupled graph attention VAE for stable, interpretable single-cell embeddings.",
+      "site": ""
+    },
+    {
+      "name": "CLOP-DiT",
+      "year": 2026,
+      "title": "CLOP-DiT: Structured-metadata-conditioned single-cell latent generation via contrastive language-omics pretraining and Diffusion Transformers",
+      "authors": "Fu, Z.^#,*^, Liu, Y.^#^, Wang, J.^*^, Wang, S.^*^",
+      "journal": "Array",
+      "volume": "30, 100934",
+      "doi": "10.1016/j.array.2026.100934",
+      "also": [
+        [
+          "ScienceDirect",
+          "https://www.sciencedirect.com/science/article/pii/S2590005626002572"
+        ]
+      ],
+      "repo": "https://github.com/PeterPonyu/CLOP-DiT",
+      "pypi": "https://pypi.org/project/clop-dit/",
+      "pip": "clop-dit",
+      "line": "Structured metadata-conditioned latent generation via language-omics pretraining and DiT.",
+      "site": ""
+    },
+    {
+      "name": "GAHIB",
+      "year": 2026,
+      "title": "GAHIB: Graph Attention VAE with a Hyperbolic Information Bottleneck for Biologically Structured Single-Cell Representations",
+      "authors": "Fu, Z.^#,*^, Fu, J.^#^, Wang, X.^#^, Liu, Y.^*^, Ran, T.^*^",
+      "journal": "Frontiers in Genetics",
+      "volume": "17, 1863100",
+      "doi": "10.3389/fgene.2026.1863100",
+      "also": [
+        [
+          "Frontiers",
+          "https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2026.1863100/full"
+        ]
+      ],
+      "repo": "https://github.com/PeterPonyu/GAHIB",
+      "pypi": "https://pypi.org/project/gahib/",
+      "pip": "gahib",
+      "line": "Graph attention VAE with a hyperbolic information bottleneck.",
+      "site": "gahib-site/"
+    },
+    {
+      "name": "scCCVGBen",
+      "year": 2026,
+      "title": "scCCVGBen for Benchmarking of Single-Cell Representation Learning Anchored on a Centroid-Coupled Variational Graph Attention Autoencoder across scRNA-seq and scATAC-seq",
+      "authors": "Fu, Z.^#^, Fu, J.^#^, Chen, C.^#^, Zhang, K., Wang, J.^*^, Ran, T.^*^, Wang, S.^*^",
+      "journal": "Frontiers in Genetics",
+      "volume": "17, 1822168",
+      "doi": "10.3389/fgene.2026.1822168",
+      "also": [
+        [
+          "Frontiers",
+          "https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2026.1822168/full"
+        ]
+      ],
+      "repo": "https://github.com/PeterPonyu/scCCVGBen",
+      "pypi": "https://pypi.org/project/scccvgben/",
+      "pip": "scccvgben",
+      "line": "Benchmark of graph encoders, cell graphs and baselines on 200 single-cell data sets.",
+      "site": "scccvgben-next/"
+    },
+    {
+      "name": "LAIOR",
+      "year": 2026,
+      "title": "LAIOR: A Hyperbolic Neural ODE Variational Framework for Interpretable Single-Cell Manifold Learning and Trajectory Inference",
+      "authors": "Fu, Z.^#,*^, Fu, J.^#^, Zhang, K., Ran, T.^*^, Chen, C.^*^",
+      "journal": "Frontiers in Genetics",
+      "volume": "17, 1838613",
+      "doi": "10.3389/fgene.2026.1838613",
+      "also": [
+        [
+          "Frontiers",
+          "https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2026.1838613/full"
+        ]
+      ],
+      "repo": "https://github.com/PeterPonyu/Liora",
+      "pypi": "https://pypi.org/project/laior/",
+      "pip": "laior",
+      "line": "Hyperbolic neural ODE VAE for manifold learning and trajectory inference.",
+      "site": "liora-ui/"
+    },
+    {
+      "name": "iVAE",
+      "year": 2025,
+      "title": "iVAE: An Interpretable Representation Learning Framework Enhancing Clustering Performance for Single-Cell Data",
+      "authors": "Fu, Z.^#,*^, Chen, C.^#^, Wang, S., Wang, J.^*^, Chen, S.^*^",
+      "journal": "BMC Biology",
+      "volume": "23, 213",
+      "doi": "10.1186/s12915-025-02315-7",
+      "also": [
+        [
+          "PubMed",
+          "https://pubmed.ncbi.nlm.nih.gov/40660220/"
+        ]
+      ],
+      "repo": "https://github.com/PeterPonyu/iVAE",
+      "pypi": "https://pypi.org/project/ivae-sc/",
+      "pip": "ivae-sc",
+      "line": "Interpretable VAE enhancing clustering for single-cell data.",
+      "site": ""
+    },
+    {
+      "name": "iAODE",
+      "year": 2026,
+      "title": "iAODE for Benchmarking and Continuum Modeling of Single-Cell Chromatin Accessibility",
+      "authors": "Fu, Z.^#,*^, Chen, C.^#^, Wang, S., Wang, J.^*^, Chen, S.^*^",
+      "journal": "Communications Biology",
+      "volume": "9, 507",
+      "doi": "10.1038/s42003-026-09768-8",
+      "also": [
+        [
+          "PubMed",
+          "https://pubmed.ncbi.nlm.nih.gov/41775921/"
+        ]
+      ],
+      "repo": "https://github.com/PeterPonyu/iAODE",
+      "pypi": "https://pypi.org/project/iaode/",
+      "pip": "iaode",
+      "line": "Neural ODE-VAE for scATAC-seq benchmarking and continuum modeling.",
+      "site": "iAODE/"
+    },
+    {
+      "name": "CODE",
+      "year": 2025,
+      "title": "Correlated Latent Space Learning for Structural Differentiation Modeling in Single Cell RNA Data",
+      "authors": "Fu, Z.^#,*^, Chen, C.^#^",
+      "journal": "Computers in Biology and Medicine",
+      "volume": "198(A), 111115",
+      "doi": "10.1016/j.compbiomed.2025.111115",
+      "also": [
+        [
+          "PubMed",
+          "https://pubmed.ncbi.nlm.nih.gov/41046682/"
+        ]
+      ],
+      "repo": "https://github.com/PeterPonyu/CODE",
+      "pypi": "https://pypi.org/project/scCODE/",
+      "pip": "scCODE",
+      "line": "Correlated latent space learning for single-cell RNA continuum modeling.",
+      "site": "CODE/"
+    },
+    {
+      "name": "GNODEVAE",
+      "year": 2025,
+      "title": "GNODEVAE: A Graph-Based ODE-VAE Enhances Clustering for Single-Cell Data",
+      "authors": "Fu, Z.^#,*^, Chen, C.^#^, Wang, S., Wang, J.^*^, Chen, S.^*^",
+      "journal": "BMC Genomics",
+      "volume": "26, 767",
+      "doi": "10.1186/s12864-025-11946-7",
+      "also": [
+        [
+          "PubMed",
+          "https://pubmed.ncbi.nlm.nih.gov/40841610/"
+        ]
+      ],
+      "repo": "https://github.com/PeterPonyu/GNODEVAE",
+      "pypi": "https://pypi.org/project/gnodevae/",
+      "pip": "gnodevae",
+      "line": "Graph ODE-VAE with GNN-enhanced clustering and dynamics.",
+      "site": ""
+    },
+    {
+      "name": "scFocus",
+      "year": 2025,
+      "title": "scFocus: Detecting Branching Probabilities in Single-cell Data with SAC",
+      "authors": "Chen, C.^#^, Fu, Z.^#,*^, Yang, J. et al., Wang, C.^*^, Hu, X.^*^",
+      "journal": "Computational and Structural Biotechnology Journal",
+      "volume": "27, 2243–2263",
+      "doi": "10.1016/j.csbj.2025.04.036",
+      "also": [
+        [
+          "PubMed",
+          "https://pubmed.ncbi.nlm.nih.gov/40520594/"
+        ]
+      ],
+      "repo": "https://github.com/PeterPonyu/scfocus",
+      "pypi": "https://pypi.org/project/scfocus-sc/",
+      "pip": "scfocus-sc",
+      "line": "SAC-based branching probability detection for lineage focusing.",
+      "site": ""
+    },
+    {
+      "name": "LiVAE",
+      "year": 2026,
+      "title": "Lorentz-Regularized Interpretable VAE for Multi-Scale Single-Cell Transcriptomic and Epigenomic Embeddings",
+      "authors": "Fu, Z.^#,*^, Fu, J.^#^, Chen, C.^#^, Zhang, K., Wang, S.^*^",
+      "journal": "Frontiers in Genetics",
+      "volume": "16, 1713727",
+      "doi": "10.3389/fgene.2025.1713727",
+      "also": [
+        [
+          "PubMed",
+          "https://pubmed.ncbi.nlm.nih.gov/41555918/"
+        ]
+      ],
+      "repo": "https://github.com/PeterPonyu/LiVAE",
+      "pypi": "https://pypi.org/project/livae-sc/",
+      "pip": "livae-sc",
+      "line": "Lorentz-regularized VAE for transcriptomic and epigenomic embeddings.",
+      "site": ""
+    },
+    {
+      "name": "scRL",
+      "year": 2025,
+      "title": "scRL: Utilizing Reinforcement Learning to Evaluate Fate Decisions in Single-Cell Data",
+      "authors": "Fu, Z.^#^, Chen, C.^#^, Wang, S., Wang, J.^*^, Chen, S.^*^",
+      "journal": "Biology",
+      "volume": "14(6), 679",
+      "doi": "10.3390/biology14060679",
+      "also": [
+        [
+          "PubMed",
+          "https://pubmed.ncbi.nlm.nih.gov/40563931/"
+        ]
+      ],
+      "repo": "https://github.com/PeterPonyu/scRL",
+      "pypi": "https://pypi.org/project/scrl-fatedecision/",
+      "pip": "scrl-fatedecision",
+      "line": "RL for evaluating cell fate decisions in single-cell data.",
+      "site": ""
+    }
+  ],
+  "sites": {
+    "scportal": "Browse the data sets, metrics and methods of all the benchmarks in one place.",
+    "iaode": "Move a slider through the simulated trajectories and watch six metrics respond.",
+    "laior": "Compare the methods of the LAIOR benchmark, metric by metric.",
+    "mccvae": "The RNA and ATAC data sets, metrics and baseline methods of the MCCVAE benchmark.",
+    "cards": "A page for each record of the scCCVGBen benchmark, 100 RNA and 100 ATAC.",
+    "atlas": "The same benchmark as a reference, with its encoders, cell graphs and metrics explained.",
+    "gahib": "How the GAHIB method works, with its data sets, metrics and code."
+  },
+  "short": {
+    "laior": "LAIOR",
+    "mccvae": "MCCVAE",
+    "cards": "scCCVGBen cards",
+    "atlas": "atlas"
+  },
+  "shared": {
+    "cards": "scCCVGBen"
+  },
+  "other": {
+    "mrna_intersection": "Browse differential expression, enrichment and intersections of mRNA sequencing results, and search for a gene."
+  },
+  "packages": [
+    {
+      "site": "mocoo",
+      "repo": "https://github.com/PeterPonyu/MoCoO",
+      "pypi": "https://pypi.org/project/mocoo/",
+      "pip": "mocoo",
+      "line": "Count VAE in PyTorch for single-cell embeddings, with optional momentum contrast and neural ODE heads."
+    },
+    {
+      "site": "panode-dpmm",
+      "repo": "https://github.com/PeterPonyu/PanODE-DPMM",
+      "line": "Research code for autoencoders regularized by a Dirichlet process mixture."
+    },
+    {
+      "site": "panode-topic",
+      "repo": "https://github.com/PeterPonyu/PanODE-Topic",
+      "line": "Topic-FM and Pure-VAE model families for single-cell representation learning."
+    },
+    {
+      "site": "scmetaintel",
+      "repo": "https://github.com/PeterPonyu/scMetaIntel-Hub",
+      "line": "Local software that fetches GEO studies, enriches and normalizes their metadata, and searches them."
+    }
+  ]
+}

@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="starfield">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zeyu Fu — AI for Science · Science for AI</title>
+  <meta name="description" content="Homepage of Zeyu Fu: AI for Science and Science for AI — methods, research systems, publications, and open software.">
+  <meta name="author" content="Zeyu Fu">
+  
+  <meta name="keywords" content="Zeyu Fu, PeterPonyu, AI for Science, Science for AI, AI scientist, machine learning, research systems, agent harness, academic homepage">
+  <link rel="canonical" href="https://peterponyu.github.io/">
+  <link rel="me" href="https://github.com/PeterPonyu">
+  <meta property="og:title" content="Zeyu Fu — AI for Science · Science for AI">
+  <meta property="og:description" content="AI for Science and Science for AI: methods, research systems, publications, and open software.">
+  <meta property="og:url" content="https://peterponyu.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zeyu Fu">
+  <meta property="og:image" content="https://peterponyu.github.io/assets/photo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zeyu Fu — AI for Science · Science for AI">
+  <meta name="twitter:description" content="AI for Science and Science for AI: methods, research systems, publications, and open software.">
+  <meta name="twitter:image" content="https://peterponyu.github.io/assets/photo.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><circle cx='64' cy='64' r='62' fill='%231e3a5f'/><circle cx='64' cy='64' r='60' fill='none' stroke='%232e5f8f' stroke-width='2.5'/><path d='M18 72C42 72 52 38 64 38C76 38 88 72 110 72' fill='none' stroke='rgba(255,255,255,0.4)' stroke-width='4.5' stroke-linecap='round'/><path d='M18 38C42 38 52 72 64 72C76 72 88 38 110 38' fill='none' stroke='rgba(255,255,255,0.4)' stroke-width='4.5' stroke-linecap='round'/><circle cx='18' cy='72' r='4' fill='%236ba3e8'/><circle cx='110' cy='72' r='4' fill='%236ba3e8'/><circle cx='18' cy='38' r='4' fill='%236ba3e8'/><circle cx='110' cy='38' r='4' fill='%236ba3e8'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','system-ui','sans-serif'],mono:['JetBrains Mono','monospace']}}}}</script>
+  <style>
+    html{scroll-behavior:smooth}
+    :root,[data-theme="starfield"]{--bg:#080c18;--bg-card:rgba(15,23,42,0.55);--text:#e2e8f0;--text-h:#f8fafc;--text-m:#94a3b8;--accent:#60a5fa;--accent2:#a78bfa;--border:rgba(148,163,184,0.12);--glass:rgba(15,23,42,0.4);--glass-b:8px;--badge-bg:rgba(96,165,250,0.12);--badge-t:#93c5fd;--hero-shadow:0 0 60px rgba(96,165,250,0.15)}
+    [data-theme="ocean"]{--bg:#031d33;--bg-card:rgba(3,29,51,0.55);--text:#e0f2fe;--text-h:#f0f9ff;--text-m:#7dd3fc;--accent:#22d3ee;--accent2:#06b6d4;--border:rgba(125,211,252,0.12);--glass:rgba(3,29,51,0.4);--glass-b:8px;--badge-bg:rgba(34,211,238,0.12);--badge-t:#67e8f9;--hero-shadow:0 0 60px rgba(34,211,238,0.15)}
+    [data-theme="mountain"]{--bg:#1a0e2e;--bg-card:rgba(26,14,46,0.55);--text:#fde68a;--text-h:#fef3c7;--text-m:#d97706;--accent:#f59e0b;--accent2:#dc6b3f;--border:rgba(217,119,6,0.12);--glass:rgba(26,14,46,0.45);--glass-b:8px;--badge-bg:rgba(245,158,11,0.12);--badge-t:#fbbf24;--hero-shadow:0 0 60px rgba(245,158,11,0.12)}
+    [data-theme="nature"]{--bg:#071a0e;--bg-card:rgba(7,26,14,0.55);--text:#d1fae5;--text-h:#ecfdf5;--text-m:#6ee7b7;--accent:#34d399;--accent2:#a3e635;--border:rgba(52,211,153,0.12);--glass:rgba(7,26,14,0.4);--glass-b:8px;--badge-bg:rgba(52,211,153,0.12);--badge-t:#6ee7b7;--hero-shadow:0 0 60px rgba(52,211,153,0.12)}
+    [data-theme="planet"]{--bg:#0a0518;--bg-card:rgba(10,5,24,0.55);--text:#ede9fe;--text-h:#f5f3ff;--text-m:#c4b5fd;--accent:#a78bfa;--accent2:#f0abfc;--border:rgba(167,139,250,0.12);--glass:rgba(10,5,24,0.4);--glass-b:8px;--badge-bg:rgba(167,139,250,0.12);--badge-t:#c4b5fd;--hero-shadow:0 0 60px rgba(167,139,250,0.15)}
+    [data-theme="light"]{--bg:#f8fafc;--bg-card:rgba(255,255,255,0.75);--text:#334155;--text-h:#0f172a;--text-m:#64748b;--accent:#3b82f6;--accent2:#6366f1;--border:rgba(148,163,184,0.25);--glass:rgba(255,255,255,0.6);--glass-b:12px;--badge-bg:rgba(59,130,246,0.08);--badge-t:#2563eb;--hero-shadow:0 4px 20px rgba(0,0,0,0.06)}
+    body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--bg);margin:0;-webkit-font-smoothing:antialiased;transition:background .6s ease,color .6s ease}
+    #bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+    .content{position:relative;z-index:1}
+    .glass{background:var(--glass);backdrop-filter:blur(var(--glass-b));-webkit-backdrop-filter:blur(var(--glass-b));border:1px solid var(--border);transition:background .4s,border-color .4s}
+    .glass:hover{border-color:var(--accent);background:var(--bg-card)}
+    .section-title{color:var(--text-h);font-weight:800;letter-spacing:-0.025em}
+    .badge{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:6px;font-size:11px;line-height:1.3;font-weight:600;background:var(--badge-bg);color:var(--badge-t);text-decoration:none;transition:opacity .2s}
+    .badge:hover{opacity:.8}
+    .fade-in{opacity:1;transform:none;transition:opacity .5s ease-out,transform .5s ease-out}
+    .fade-in.visible{opacity:1;transform:translateY(0)}
+    .theme-menu{position:relative}
+    .desktop-theme-menu{border-left:1px solid var(--border)}
+    .theme-menu-toggle{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;background:var(--glass);color:var(--text-h);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+    .theme-menu-toggle:hover{border-color:var(--accent);background:var(--bg-card);transform:translateY(-1px)}
+    .theme-preview{width:22px;height:22px;border-radius:999px;border:2px solid var(--border);box-shadow:0 0 0 1px rgba(255,255,255,0.06) inset}
+    .theme-menu-list{position:absolute;right:0;top:calc(100% + 8px);display:grid;grid-template-columns:repeat(3,44px);gap:8px;padding:10px;border-radius:16px;background:var(--glass);backdrop-filter:blur(var(--glass-b));-webkit-backdrop-filter:blur(var(--glass-b));border:1px solid var(--border);box-shadow:0 18px 45px rgba(0,0,0,.22)}
+    .theme-menu-list.hidden{display:none}
+    .theme-btn{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:999px;border:2px solid var(--border);cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+    .theme-color-starfield{background:linear-gradient(135deg,#0a0e1a,#1e3a5f)}
+    .theme-color-ocean{background:linear-gradient(135deg,#031d33,#0891b2)}
+    .theme-color-mountain{background:linear-gradient(135deg,#1a0e2e,#dc6b3f)}
+    .theme-color-nature{background:linear-gradient(135deg,#071a0e,#34d399)}
+    .theme-color-planet{background:linear-gradient(135deg,#0a0518,#a78bfa)}
+    .theme-color-light{background:linear-gradient(135deg,#e2e8f0,#ffffff)}
+    .theme-btn:hover{transform:scale(1.15);box-shadow:0 0 12px var(--accent)}
+    .theme-btn.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+    .brand-link{min-width:44px;min-height:44px;padding:0 6px;display:inline-flex;align-items:center;border-radius:10px;text-decoration:none;box-sizing:border-box}
+    .mobile-menu-button{width:44px;height:44px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--text-m);box-sizing:border-box}
+    #mob-menu .mobile-nav-link{min-height:44px;display:flex;align-items:center;border-radius:10px;padding:0 10px;color:var(--text-m)}
+    #mob-menu .mobile-nav-link:hover{background:var(--badge-bg);color:var(--accent)!important}
+    #mob-menu .theme-menu-list{position:static;grid-template-columns:repeat(6,44px);width:max-content;max-width:100%;margin-top:8px}
+    #mob-menu .theme-menu-toggle{width:auto;padding:0 12px;gap:10px}
+    .kicker{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text-m)}
+    .hero-cta{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none;box-sizing:border-box;transition:transform .2s,background .2s,border-color .2s,color .2s}
+    .hero-cta:hover{transform:translateY(-1px)}
+    .hero-cta-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+    .hero-cta-secondary{border:1px solid var(--border);background:var(--glass);color:var(--text-h)}
+    .stat-card{padding:14px 16px;border-radius:18px;border:1px solid var(--border);background:rgba(255,255,255,0.02)}
+    .stat-card strong{display:block;font-size:1.3rem;line-height:1;color:var(--text-h)}
+    .stat-card span{display:block;margin-top:6px;font-size:11px;color:var(--text-m)}
+    .step-card{padding:16px;border-radius:18px;border:1px solid var(--border);background:rgba(255,255,255,0.02)}
+    .step-index{width:28px;height:28px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:var(--badge-bg);color:var(--badge-t)}
+    .route-step{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--border)}
+    .route-step:first-child{border-top:0;padding-top:0}
+    .route-step.compact{align-items:center;padding:8px 0}
+    .route-step .step-index{width:24px;height:24px;font-size:10px;flex:0 0 auto}
+    .boundary-note{padding:12px 14px;border-radius:16px;border:1px solid var(--border);background:rgba(255,255,255,0.018)}
+    .focus-card{padding:20px;border-radius:20px;min-height:100%;border:1px solid var(--border);background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))}
+    .site-footer{color:var(--text);font-size:13px;line-height:1.55;border-top:1px solid var(--border)}
+    .site-footer p,.site-footer li span{color:var(--text)}
+    .site-footer .badge{min-width:44px;min-height:44px;padding:8px 12px}
+    .footer-link{display:inline-flex;align-items:center;min-width:44px;min-height:44px;padding:6px 0;color:var(--accent);text-decoration:none}
+    .footer-link:hover{text-decoration:underline;text-underline-offset:3px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}.fade-in{opacity:1;transform:none}.theme-btn:hover,.theme-menu-toggle:hover,.hero-cta:hover{transform:none;box-shadow:none}#bg-canvas{display:none}}
+    @media print{nav,.no-print,#bg-canvas,.theme-panel{display:none!important}body{background:#fff;color:#000}.glass{background:#fff;backdrop-filter:none}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Zeyu Fu",
+    "alternateName": ["PeterPonyu"],
+    "url": "https://peterponyu.github.io/",
+    "image": "https://peterponyu.github.io/assets/photo.png",
+    "jobTitle": "Ph.D. Candidate · methods, systems, and research tooling",
+    "description": "AI for Science and Science for AI: methods, research systems, publications, and open software.",
+    "sameAs": [
+      "https://github.com/PeterPonyu",
+      "https://orcid.org/0009-0001-8329-0108",
+      "https://www.scopus.com/authid/detail.uri?authorId=59315299200",
+      "https://www.webofscience.com/wos/author/record/NOE-8588-2025"
+    ]
+  }
+  </script>
+<meta name="robots" content="noindex"><script src="/assets/chain/earlier.js" defer></script></head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<div class="content">
+  <!-- Nav -->
+  <nav class="fixed top-0 w-full z-50 glass" style="border-top:none;border-left:none;border-right:none">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-14">
+      <a href="#top" class="brand-link flex items-center gap-2 font-bold text-base tracking-tight" style="color:var(--text-h)"><svg class="w-6 h-6" viewBox="0 0 128 128"><circle cx="64" cy="64" r="62" fill="#1e3a5f"/><circle cx="64" cy="64" r="60" fill="none" stroke="#2e5f8f" stroke-width="2.5"/><path d="M18 72C42 72 52 38 64 38C76 38 88 72 110 72" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="4.5" stroke-linecap="round"/><path d="M18 38C42 38 52 72 64 72C76 72 88 38 110 38" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="4.5" stroke-linecap="round"/><circle cx="18" cy="72" r="4" fill="#6ba3e8"/><circle cx="110" cy="72" r="4" fill="#6ba3e8"/><circle cx="18" cy="38" r="4" fill="#6ba3e8"/><circle cx="110" cy="38" r="4" fill="#6ba3e8"/></svg>ZF</a>
+      <div class="hidden md:flex items-center gap-6 text-[13px] font-medium" style="color:var(--text-m)">
+        <a href="#top" class="hover:text-[var(--accent)] transition-colors">Home</a>
+        <a href="#about" class="hover:text-[var(--accent)] transition-colors">About</a>
+        <a href="#focus" class="hover:text-[var(--accent)] transition-colors">Focus</a>
+        <a href="#pubs" class="hover:text-[var(--accent)] transition-colors">Publications</a>
+        <a href="#soft" class="hover:text-[var(--accent)] transition-colors">Software</a>
+        <a href="#edit-maps" class="hover:text-[var(--accent)] transition-colors">Maps</a>
+        <a href="#apps" class="hover:text-[var(--accent)] transition-colors">Apps</a>
+        <a href="#ai-usage" class="hover:text-[var(--accent)] transition-colors">AI Stats</a>
+        <a href="#contact" class="hover:text-[var(--accent)] transition-colors">Contact</a>
+        <div class="theme-menu desktop-theme-menu ml-2 pl-3">
+          <button type="button" class="theme-menu-toggle" aria-label="Choose color theme" aria-haspopup="menu" aria-expanded="false">
+            <span class="theme-preview theme-color-starfield" aria-hidden="true"></span>
+          </button>
+          <div class="theme-menu-list hidden" role="menu" aria-label="Color themes">
+            <button type="button" class="theme-btn theme-color-starfield active" data-theme="starfield" role="menuitemradio" aria-checked="true" aria-label="Use Starfield theme" title="Starfield"></button>
+            <button type="button" class="theme-btn theme-color-ocean" data-theme="ocean" role="menuitemradio" aria-checked="false" aria-label="Use Ocean theme" title="Ocean"></button>
+            <button type="button" class="theme-btn theme-color-mountain" data-theme="mountain" role="menuitemradio" aria-checked="false" aria-label="Use Mountain theme" title="Mountain"></button>
+            <button type="button" class="theme-btn theme-color-nature" data-theme="nature" role="menuitemradio" aria-checked="false" aria-label="Use Nature theme" title="Nature"></button>
+            <button type="button" class="theme-btn theme-color-planet" data-theme="planet" role="menuitemradio" aria-checked="false" aria-label="Use Planet theme" title="Planet"></button>
+            <button type="button" class="theme-btn theme-color-light" data-theme="light" role="menuitemradio" aria-checked="false" aria-label="Use Light theme" title="Light"></button>
+          </div>
+        </div>
+      </div>
+      <button id="mob-btn" type="button" class="mobile-menu-button md:hidden p-2 rounded-lg" aria-label="Open navigation menu" aria-controls="mob-menu" aria-expanded="false">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <div id="mob-menu" class="md:hidden hidden px-4 py-3 space-y-1 glass" style="border-top:1px solid var(--border)" aria-hidden="true">
+      <a href="#top" class="mobile-nav-link text-sm">Home</a>
+      <a href="#about" class="mobile-nav-link text-sm">About</a>
+      <a href="#focus" class="mobile-nav-link text-sm">Focus</a>
+      <a href="#pubs" class="mobile-nav-link text-sm">Publications</a>
+      <a href="#soft" class="mobile-nav-link text-sm">Software</a>
+      <a href="#edit-maps" class="mobile-nav-link text-sm">Maps</a>
+      <a href="#apps" class="mobile-nav-link text-sm">Apps</a>
+      <a href="#ai-usage" class="mobile-nav-link text-sm">AI Stats</a>
+      <a href="#contact" class="mobile-nav-link text-sm">Contact</a>
+      <div class="theme-menu pt-2">
+        <button type="button" class="theme-menu-toggle" aria-label="Choose color theme" aria-haspopup="menu" aria-expanded="false">
+          <span class="theme-preview theme-color-starfield" aria-hidden="true"></span>
+          <span aria-hidden="true">Theme</span>
+        </button>
+        <div class="theme-menu-list hidden" role="menu" aria-label="Color themes">
+          <button type="button" class="theme-btn theme-color-starfield active" data-theme="starfield" role="menuitemradio" aria-checked="true" aria-label="Use Starfield theme" title="Starfield"></button>
+          <button type="button" class="theme-btn theme-color-ocean" data-theme="ocean" role="menuitemradio" aria-checked="false" aria-label="Use Ocean theme" title="Ocean"></button>
+          <button type="button" class="theme-btn theme-color-mountain" data-theme="mountain" role="menuitemradio" aria-checked="false" aria-label="Use Mountain theme" title="Mountain"></button>
+          <button type="button" class="theme-btn theme-color-nature" data-theme="nature" role="menuitemradio" aria-checked="false" aria-label="Use Nature theme" title="Nature"></button>
+          <button type="button" class="theme-btn theme-color-planet" data-theme="planet" role="menuitemradio" aria-checked="false" aria-label="Use Planet theme" title="Planet"></button>
+          <button type="button" class="theme-btn theme-color-light" data-theme="light" role="menuitemradio" aria-checked="false" aria-label="Use Light theme" title="Light"></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+  <!-- Hero -->
+  <section id="top" class="pt-20 pb-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
+        <div class="lg:col-span-2 glass rounded-[28px] p-6 md:p-8">
+          <div class="flex flex-col md:flex-row items-start gap-6 md:gap-8">
+            <img src="/assets/photo.png" alt="Zeyu Fu" class="w-36 h-[11.5rem] md:w-40 md:h-52 rounded-2xl object-cover object-top flex-shrink-0 mx-auto md:mx-0" style="box-shadow:var(--hero-shadow);border:1px solid var(--border)">
+            <div class="text-center md:text-left min-w-0">
+              <span class="kicker">AI for Science · Science for AI</span>
+              <h1 class="mt-3 text-3xl md:text-5xl font-extrabold tracking-tight" style="color:var(--text-h)">Zeyu Fu</h1>
+              <p class="mt-2 text-base font-light" style="color:var(--text-m)">Ph.D. Candidate &middot; methods, systems, and research tooling</p>
+              <p class="mt-4 text-sm leading-relaxed max-w-2xl" style="color:var(--text)">I work on two axes: AI for Science (methods, benchmarks, and research software) and Science for AI (harnesses, orchestration, telemetry, and evaluation). Domain papers are listed as published case work.</p>
+              <div class="mt-5 flex flex-wrap justify-center md:justify-start gap-2.5">
+                <a href="https://peterponyu.github.io/scportal/" target="_blank" rel="noopener noreferrer" class="hero-cta hero-cta-primary">Open SCPortal</a>
+                <a href="#pubs" class="hero-cta hero-cta-secondary">View Publications</a>
+                <a href="#soft" class="hero-cta hero-cta-secondary">Browse Software</a>
+              </div>
+              <div class="mt-5 flex flex-wrap justify-center md:justify-start gap-2">
+                <a href="https://orcid.org/0009-0001-8329-0108" target="_blank" rel="noopener noreferrer" class="badge"><svg class="w-3 h-3" viewBox="0 0 256 256"><path fill="#A6CE39" d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zm35.1 0h-15.2V79.1h15.2v107.1zm8.4-127.7c0 5.5-4.5 9.9-10 9.9s-10-4.4-10-9.9 4.5-9.9 10-9.9 10 4.4 10 9.9zm76.4 20.6c-24.2 0-38.1 12.8-38.1 36.2v71h15.3v-68.8c0-15.2 9.4-23.5 23.6-23.5 14.5 0 22.3 8.4 22.3 23.5v68.8h15.3v-71c0-23.4-14.4-36.2-38.4-36.2z"/></svg>ORCID</a>
+                <a href="https://github.com/PeterPonyu" target="_blank" rel="me noopener noreferrer" class="badge"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>GitHub Profile</a>
+                <a href="https://github.com/PeterPonyu/PeterPonyu" target="_blank" rel="noopener noreferrer" class="badge">Profile README</a>
+                <a href="https://www.scopus.com/authid/detail.uri?authorId=59315299200" target="_blank" rel="noopener noreferrer" class="badge">Scopus</a>
+                <a href="https://www.webofscience.com/wos/author/record/NOE-8588-2025" target="_blank" rel="noopener noreferrer" class="badge">WoS</a>
+                <a href="mailto:fuzeyu99@126.com" class="badge">fuzeyu99@126.com</a>
+              </div>
+              <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+                <div class="stat-card">
+                  <strong><!-- HOMEPAGE_PUBLICATION_COUNT_START -->13<!-- HOMEPAGE_PUBLICATION_COUNT_END --></strong>
+                  <span>peer-reviewed papers highlighted on this homepage</span>
+                </div>
+                <div class="stat-card">
+                  <strong><!-- HOMEPAGE_SOFTWARE_COUNT_START -->13<!-- HOMEPAGE_SOFTWARE_COUNT_END --></strong>
+                  <span>published software projects with code or package distribution</span>
+                </div>
+                <div class="stat-card">
+                  <strong><!-- HOMEPAGE_ROUTE_COUNT_START -->8<!-- HOMEPAGE_ROUTE_COUNT_END --></strong>
+                  <span>public sites and tools linked from this homepage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="glass rounded-[28px] p-6">
+          <span class="kicker">At a glance</span>
+          <h2 class="mt-3 text-2xl font-bold" style="color:var(--text-h)">AI for Science. Science for AI.</h2>
+          <p class="mt-3 text-sm leading-relaxed" style="color:var(--text-m)">Two axes. Papers and code are listed below.</p>
+          <div class="mt-5 space-y-3">
+            <div class="step-card">
+              <div class="flex items-center gap-3">
+                <span class="step-index">01</span>
+                <div>
+                  <div class="text-sm font-semibold" style="color:var(--text-h)">AI for Science</div>
+                  <div class="text-xs mt-1" style="color:var(--text-m)">Methods, benchmarks, packages, and public tools.</div>
+                </div>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="flex items-center gap-3">
+                <span class="step-index">02</span>
+                <div>
+                  <div class="text-sm font-semibold" style="color:var(--text-h)">Science for AI</div>
+                  <div class="text-xs mt-1" style="color:var(--text-m)">Agent harnesses, orchestration, telemetry, and evaluation.</div>
+                </div>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="flex items-center gap-3">
+                <span class="step-index">03</span>
+                <div>
+                  <div class="text-sm font-semibold" style="color:var(--text-h)">Published case work</div>
+                  <div class="text-xs mt-1" style="color:var(--text-m)">Single-cell papers are listed in the publication section.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <a href="#pubs" class="badge">Publications</a>
+            <a href="#soft" class="badge">Software &amp; tools</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Routes -->
+  <section id="routes" class="py-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 fade-in">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-5">
+        <div>
+          <span class="kicker">Start here</span>
+          <h2 class="section-title text-2xl mt-2 mb-2">Linked pages</h2>
+          <p class="text-sm max-w-2xl" style="color:var(--text-m)">Use SCPortal for broad browsing, benchmark pages for detailed comparisons, and project pages for methods, datasets, or companion materials.</p>
+        </div>
+        <a href="#apps" class="badge">See all tools</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+        <!-- PUBLIC_GRAPH_ROUTE_STRIP_START -->
+        <a href="https://peterponyu.github.io/scportal/" target="_blank" rel="noopener noreferrer" class="glass rounded-2xl p-4 block transition-all group">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.16em]" style="color:var(--text-m)">Hub</span>
+            <span class="badge">Primary Route</span>
+          </div>
+          <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">SCPortal</h3>
+          <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Canonical public discovery hub for datasets, benchmarks, models, and related tools.</p>
+          <span class="mt-3 inline-flex text-xs font-medium" style="color:var(--accent)">Open SCPortal &rarr;</span>
+        </a>
+        <a href="https://peterponyu.github.io/mrnapp-intersection/" target="_blank" rel="noopener noreferrer" class="glass rounded-2xl p-4 block transition-all group">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.16em]" style="color:var(--text-m)">Utility</span>
+            <span class="badge">Primary Route</span>
+          </div>
+          <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">mRNA Intersection</h3>
+          <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Interactive mRNA intersection analysis and visualization tool.</p>
+          <span class="mt-3 inline-flex text-xs font-medium" style="color:var(--accent)">Launch &rarr;</span>
+        </a>
+        <a href="https://peterponyu.github.io/liora-ui/" target="_blank" rel="noopener noreferrer" class="glass rounded-2xl p-4 block transition-all group">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.16em]" style="color:var(--text-m)">Microsite</span>
+            <span class="badge">Secondary Route</span>
+          </div>
+          <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">LAIOR Benchmarks</h3>
+          <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Focused benchmark destination for model summaries, datasets, and metric detail pages.</p>
+          <span class="mt-3 inline-flex text-xs font-medium" style="color:var(--accent)">Open LAIOR Benchmarks &rarr;</span>
+        </a>
+        <a href="https://peterponyu.github.io/iAODE/" target="_blank" rel="noopener noreferrer" class="glass rounded-2xl p-4 block transition-all group">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.16em]" style="color:var(--text-m)">Public Surface</span>
+            <span class="badge">Secondary Route</span>
+          </div>
+          <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">iAODE Pages</h3>
+          <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Simulated trajectories in the Continuity Explorer, 113 public studies in the dataset browser, and their statistics.</p>
+          <span class="mt-3 inline-flex text-xs font-medium" style="color:var(--accent)">Open iAODE Pages &rarr;</span>
+        </a>
+        <a href="https://peterponyu.github.io/scccvgben-next/" target="_blank" rel="noopener noreferrer" class="glass rounded-2xl p-4 block transition-all group">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.16em]" style="color:var(--text-m)">Benchmark</span>
+            <span class="badge">Secondary Route</span>
+          </div>
+          <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">scCCVGBen</h3>
+          <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Centroid-coupled VAE benchmark across 200 single-cell datasets (100 scRNA + 100 scATAC) with per-dataset metadata cards.</p>
+          <span class="mt-3 inline-flex text-xs font-medium" style="color:var(--accent)">Open scCCVGBen &rarr;</span>
+        </a>
+        <a href="https://peterponyu.github.io/gahib-site/" target="_blank" rel="noopener noreferrer" class="glass rounded-2xl p-4 block transition-all group">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.16em]" style="color:var(--text-m)">Microsite</span>
+            <span class="badge">Secondary Route</span>
+          </div>
+          <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">GAHIB Companion Site</h3>
+          <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Companion site for GAHIB, the graph-attention information-bottleneck framework, with method overview and online figures.</p>
+          <span class="mt-3 inline-flex text-xs font-medium" style="color:var(--accent)">Open GAHIB Companion Site &rarr;</span>
+        </a>
+        <a href="https://peterponyu.github.io/scCCVGBen/" target="_blank" rel="noopener noreferrer" class="glass rounded-2xl p-4 block transition-all group">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.16em]" style="color:var(--text-m)">Documentation Atlas</span>
+            <span class="badge">Secondary Route</span>
+          </div>
+          <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">scCCVGBen Atlas</h3>
+          <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Reference atlas for scCCVGBen datasets, methods, metrics, and the companion application.</p>
+          <span class="mt-3 inline-flex text-xs font-medium" style="color:var(--accent)">Open scCCVGBen Atlas &rarr;</span>
+        </a>
+        <a href="https://peterponyu.github.io/MCCVAE/" target="_blank" rel="noopener noreferrer" class="glass rounded-2xl p-4 block transition-all group">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.16em]" style="color:var(--text-m)">Microsite</span>
+            <span class="badge">Secondary Route</span>
+          </div>
+          <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">MCCVAE</h3>
+          <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Portal of the MCCVAE benchmark: public scRNA-seq and scATAC-seq studies, 13 metrics and 29 baseline models.</p>
+          <span class="mt-3 inline-flex text-xs font-medium" style="color:var(--accent)">Open MCCVAE &rarr;</span>
+        </a>
+              <!-- PUBLIC_GRAPH_ROUTE_STRIP_END -->
+      </div>
+    </div>
+  </section>
+
+
+  <!-- How the public sites connect: the steps come from assets/chain/chain.json, by scripts/sync_public_graph.mjs -->
+  <section id="journey" class="py-8" data-public-chain>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 fade-in">
+      <div class="glass rounded-[28px] p-6 md:p-7">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-5">
+          <div>
+            <span class="kicker">How the sites connect</span>
+            <h2 class="section-title text-2xl mt-2 mb-2">From the data to the code in six steps</h2>
+            <p class="text-sm max-w-3xl" style="color:var(--text-m)">The same public data sets, metrics and methods run through the single-cell sites, from the data to the package that runs a method.</p>
+          </div>
+          <a href="/earlier/resources/" class="badge">Search all data sets, metrics and methods</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- PUBLIC_CHAIN_START -->
+          <div class="step-card">
+            <div class="flex items-center justify-between gap-3">
+              <span class="step-index">01</span>
+              <strong class="text-lg" style="color:var(--text-h)">214</strong>
+            </div>
+            <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">Data sets</h3>
+            <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Public studies, by GEO series.</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <a href="https://peterponyu.github.io/scportal/datasets/" target="_blank" rel="noopener noreferrer" class="badge">SCPortal</a>
+              <a href="https://peterponyu.github.io/iAODE/datasets/" target="_blank" rel="noopener noreferrer" class="badge">iAODE</a>
+              <a href="https://peterponyu.github.io/liora-ui/datasets/" target="_blank" rel="noopener noreferrer" class="badge">LAIOR Benchmarks</a>
+              <a href="https://peterponyu.github.io/MCCVAE/datasets/" target="_blank" rel="noopener noreferrer" class="badge">MCCVAE portal</a>
+              <a href="https://peterponyu.github.io/scccvgben-next/datasets/" target="_blank" rel="noopener noreferrer" class="badge">scCCVGBen cards</a>
+              <a href="https://peterponyu.github.io/scCCVGBen/datasets/" target="_blank" rel="noopener noreferrer" class="badge">scCCVGBen atlas</a>
+              <a href="https://peterponyu.github.io/gahib-site/data/" target="_blank" rel="noopener noreferrer" class="badge">GAHIB</a>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="flex items-center justify-between gap-3">
+              <span class="step-index">02</span>
+              <strong class="text-lg" style="color:var(--text-h)">320</strong>
+            </div>
+            <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">Simulated trajectories</h3>
+            <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Runs with known continuity; they show how each latent-space metric reacts.</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <a href="https://peterponyu.github.io/scportal/explorer/" target="_blank" rel="noopener noreferrer" class="badge">SCPortal</a>
+              <a href="https://peterponyu.github.io/iAODE/explorer/explorer/" target="_blank" rel="noopener noreferrer" class="badge">iAODE explorer</a>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="flex items-center justify-between gap-3">
+              <span class="step-index">03</span>
+              <strong class="text-lg" style="color:var(--text-h)">26</strong>
+            </div>
+            <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">Metrics</h3>
+            <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Clusters, 2-D view, latent space, run time.</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <a href="https://peterponyu.github.io/scportal/benchmarks/" target="_blank" rel="noopener noreferrer" class="badge">SCPortal</a>
+              <a href="https://peterponyu.github.io/liora-ui/metrics/" target="_blank" rel="noopener noreferrer" class="badge">LAIOR Benchmarks</a>
+              <a href="https://peterponyu.github.io/MCCVAE/metrics/" target="_blank" rel="noopener noreferrer" class="badge">MCCVAE portal</a>
+              <a href="https://peterponyu.github.io/scccvgben-next/metrics/" target="_blank" rel="noopener noreferrer" class="badge">scCCVGBen cards</a>
+              <a href="https://peterponyu.github.io/scCCVGBen/metrics/" target="_blank" rel="noopener noreferrer" class="badge">scCCVGBen atlas</a>
+              <a href="https://peterponyu.github.io/gahib-site/metrics/" target="_blank" rel="noopener noreferrer" class="badge">GAHIB</a>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="flex items-center justify-between gap-3">
+              <span class="step-index">04</span>
+              <strong class="text-lg" style="color:var(--text-h)">67</strong>
+            </div>
+            <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">Methods</h3>
+            <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Methods, graph encoders and cell graphs that the papers compare.</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <a href="https://peterponyu.github.io/scportal/models/" target="_blank" rel="noopener noreferrer" class="badge">SCPortal</a>
+              <a href="https://peterponyu.github.io/liora-ui/models/" target="_blank" rel="noopener noreferrer" class="badge">LAIOR Benchmarks</a>
+              <a href="https://peterponyu.github.io/MCCVAE/models/" target="_blank" rel="noopener noreferrer" class="badge">MCCVAE portal</a>
+              <a href="https://peterponyu.github.io/scccvgben-next/methods/" target="_blank" rel="noopener noreferrer" class="badge">scCCVGBen cards</a>
+              <a href="https://peterponyu.github.io/scCCVGBen/methods/" target="_blank" rel="noopener noreferrer" class="badge">scCCVGBen atlas</a>
+              <a href="https://peterponyu.github.io/gahib-site/methods/" target="_blank" rel="noopener noreferrer" class="badge">GAHIB</a>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="flex items-center justify-between gap-3">
+              <span class="step-index">05</span>
+            </div>
+            <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">Choosing a method</h3>
+            <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">SCPortal AutoSelect goes from a question about the data to a method; its scores are examples.</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <a href="https://peterponyu.github.io/scportal/autoselect/" target="_blank" rel="noopener noreferrer" class="badge">SCPortal AutoSelect</a>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="flex items-center justify-between gap-3">
+              <span class="step-index">06</span>
+            </div>
+            <h3 class="mt-3 text-base font-semibold" style="color:var(--text-h)">Papers and code</h3>
+            <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">The results are in the papers, and each of the 13 methods is a package.</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <a href="#pubs" class="badge">Publications</a>
+              <a href="#soft" class="badge">Software</a>
+              <a href="https://peterponyu.github.io/CODE/" target="_blank" rel="noopener noreferrer" class="badge">CODE</a>
+              <a href="https://peterponyu.github.io/gahib-site/code/" target="_blank" rel="noopener noreferrer" class="badge">GAHIB code</a>
+            </div>
+          </div>
+              <!-- PUBLIC_CHAIN_END -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 fade-in">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
+        <div>
+          <h2 class="section-title text-2xl mb-2">About</h2>
+          <p class="text-sm max-w-2xl" style="color:var(--text-m)">Direct statement of work: AI for Science and Science for AI.</p>
+        </div>
+        <a href="#apps" class="badge">See public tools</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="glass rounded-2xl p-5">
+          <p class="text-sm leading-relaxed mb-4" style="color:var(--text)">I work on two axes. <strong style="color:var(--text-h)">AI for Science</strong>: machine learning methods, benchmarks, and open software. <strong style="color:var(--text-h)">Science for AI</strong>: harnesses, orchestration, telemetry, and evaluation. Single-cell and other domain papers are published case work, not the full scope of the page.</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="badge">AI for Science</span><span class="badge">Science for AI</span><span class="badge">Methods</span><span class="badge">Benchmarks</span><span class="badge">Agent Harnesses</span><span class="badge">Orchestration</span><span class="badge">Telemetry</span><span class="badge">Open Releases</span>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <h3 class="text-base font-semibold" style="color:var(--text-h)">On this site</h3>
+          <div class="mt-4 space-y-4">
+            <div>
+              <div class="text-sm font-medium" style="color:var(--text-h)">AI for Science</div>
+              <p class="mt-1 text-xs leading-relaxed" style="color:var(--text-m)">Published methods, benchmarks, packages, and companion sites.</p>
+            </div>
+            <div>
+              <div class="text-sm font-medium" style="color:var(--text-h)">Science for AI</div>
+              <p class="mt-1 text-xs leading-relaxed" style="color:var(--text-m)">Agent harness work across Claude Code, Codex, Grok Build, Antigravity, OpenCode, and the oh-my-* series: skills, plugins, runtime loops, telemetry. Upstream contributor to <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">oh-my-openagent</a> (33 merged PRs on team mode, tmux subagent runtime, and runtime fallback; ranked 11th of 313 contributors by commits as of Sep 2026).</p>
+            </div>
+            <div>
+              <div class="text-sm font-medium" style="color:var(--text-h)">Published case work</div>
+              <p class="mt-1 text-xs leading-relaxed" style="color:var(--text-m)">Earlier single-cell papers remain listed as published case work.</p>
+            </div>
+            <div>
+              <div class="text-sm font-medium" style="color:var(--text-h)">Profiles</div>
+              <p class="mt-1 text-xs leading-relaxed" style="color:var(--text-m)">GitHub, ORCID, Scopus, and Web of Science for code, citations, and authorship tracking.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Focus -->
+  <section id="focus" class="py-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 fade-in">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
+        <div>
+          <span class="kicker">Research focus</span>
+          <h2 class="section-title text-2xl mt-2 mb-2">Three direct lines</h2>
+          <p class="text-sm max-w-2xl" style="color:var(--text-m)">Methods work, agent-harness work, and published domain papers.</p>
+        </div>
+        <a href="#soft" class="badge">Match focus to software</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="focus-card">
+          <span class="kicker">01</span>
+          <h3 class="mt-3 text-lg font-semibold" style="color:var(--text-h)">AI for Science</h3>
+          <p class="mt-3 text-sm leading-relaxed" style="color:var(--text-m)">Methods, benchmarks, and reproducible software releases.</p>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <span class="badge">Methods</span>
+            <span class="badge">Benchmarks</span>
+            <span class="badge">Packages</span>
+          </div>
+        </article>
+        <article class="focus-card">
+          <span class="kicker">02</span>
+          <h3 class="mt-3 text-lg font-semibold" style="color:var(--text-h)">Science for AI</h3>
+          <p class="mt-3 text-sm leading-relaxed" style="color:var(--text-m)">Harnesses, orchestration, telemetry, and evaluation for research and engineering agents.</p>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <span class="badge">Harness</span>
+            <span class="badge">Orchestration</span>
+            <span class="badge">Telemetry</span>
+          </div>
+        </article>
+        <article class="focus-card">
+          <span class="kicker">03</span>
+          <h3 class="mt-3 text-lg font-semibold" style="color:var(--text-h)">Published case work</h3>
+          <p class="mt-3 text-sm leading-relaxed" style="color:var(--text-m)">Single-cell and other domain papers are listed as published case work.</p>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <span class="badge">Case work</span>
+            <span class="badge">Domain papers</span>
+            <span class="badge">13 papers</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Publications -->
+  <section id="pubs" class="py-10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 fade-in">
+      <h2 class="section-title text-2xl mb-1">Publications</h2>
+      <p class="text-xs mb-6" style="color:var(--text-m)"><sup>#</sup> Equal contribution &ensp; * Corresponding author &ensp; 13 peer-reviewed papers</p>
+      <div class="space-y-3" id="pub-list">
+        <!-- PUBLICATION_LIST_START -->
+
+        <article class="glass rounded-xl p-4 transition-all">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold" style="background:var(--badge-bg);color:var(--badge-t)">1</span>
+            <div class="min-w-0">
+              <h3 class="text-sm font-semibold leading-snug" style="color:var(--text-h)">Islands and bridges: Momentum contrastive coupling unifies discrete and continuous structure in single-cell omics</h3>
+              <p class="mt-1 text-xs" style="color:var(--text-m)"><strong style="color:var(--accent)">Fu, Z.</strong><sup>#,*</sup>, Chen, C.<sup>#</sup>, Zhang, K. &middot; <em style="color:var(--accent2)">Biomedical Signal Processing and Control</em> 122, 110376 &middot; 2026</p>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                <a href="https://doi.org/10.1016/j.bspc.2026.110376" target="_blank" rel="noopener noreferrer" class="badge">DOI</a>
+                <a href="https://www.sciencedirect.com/science/article/pii/S1746809426009304" target="_blank" rel="noopener noreferrer" class="badge">ScienceDirect</a>
+                <a href="https://github.com/PeterPonyu/MCCVAE" target="_blank" rel="noopener noreferrer" class="badge">Code</a>
+                <a href="https://pypi.org/project/mccvae/" target="_blank" rel="noopener noreferrer" class="badge">PyPI</a>
+                <a href="https://peterponyu.github.io/MCCVAE/" target="_blank" rel="noopener noreferrer" class="badge">Site</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass rounded-xl p-4 transition-all">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold" style="background:var(--badge-bg);color:var(--badge-t)">2</span>
+            <div class="min-w-0">
+              <h3 class="text-sm font-semibold leading-snug" style="color:var(--text-h)">CCVGAE: A centroid-coupled variational graph attention autoencoder for stable and interpretable single-cell representation learning</h3>
+              <p class="mt-1 text-xs" style="color:var(--text-m)"><strong style="color:var(--accent)">Fu, Z.</strong><sup>#,*</sup>, Liu, Y.<sup>#</sup>, Wang, J., Wang, S. &middot; <em style="color:var(--accent2)">Array</em> 30, 100808 &middot; 2026</p>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                <a href="https://doi.org/10.1016/j.array.2026.100808" target="_blank" rel="noopener noreferrer" class="badge">DOI</a>
+                <a href="https://www.sciencedirect.com/science/article/pii/S2590005626001311" target="_blank" rel="noopener noreferrer" class="badge">ScienceDirect</a>
+                <a href="https://github.com/PeterPonyu/CCVGAE" target="_blank" rel="noopener noreferrer" class="badge">Code</a>
+                <a href="https://pypi.org/project/ccvgae/" target="_blank" rel="noopener noreferrer" class="badge">PyPI</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass rounded-xl p-4 transition-all">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold" style="background:var(--badge-bg);color:var(--badge-t)">3</span>
+            <div class="min-w-0">
+              <h3 class="text-sm font-semibold leading-snug" style="color:var(--text-h)">CLOP-DiT: Structured-metadata-conditioned single-cell latent generation via contrastive language-omics pretraining and Diffusion Transformers</h3>
+              <p class="mt-1 text-xs" style="color:var(--text-m)"><strong style="color:var(--accent)">Fu, Z.</strong><sup>#,*</sup>, Liu, Y.<sup>#</sup>, Wang, J.<sup>*</sup>, Wang, S.<sup>*</sup> &middot; <em style="color:var(--accent2)">Array</em> 30, 100934 &middot; 2026</p>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                <a href="https://doi.org/10.1016/j.array.2026.100934" target="_blank" rel="noopener noreferrer" class="badge">DOI</a>
+                <a href="https://www.sciencedirect.com/science/article/pii/S2590005626002572" target="_blank" rel="noopener noreferrer" class="badge">ScienceDirect</a>
+                <a href="https://github.com/PeterPonyu/CLOP-DiT" target="_blank" rel="noopener noreferrer" class="badge">Code</a>
+                <a href="https://pypi.org/project/clop-dit/" target="_blank" rel="noopener noreferrer" class="badge">PyPI</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass rounded-xl p-4 transition-all">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold" style="background:var(--badge-bg);color:var(--badge-t)">4</span>
+            <div class="min-w-0">
+              <h3 class="text-sm font-semibold leading-snug" style="color:var(--text-h)">GAHIB: Graph Attention VAE with a Hyperbolic Information Bottleneck for Biologically Structured Single-Cell Representations</h3>
+              <p class="mt-1 text-xs" style="color:var(--text-m)"><strong style="color:var(--accent)">Fu, Z.</strong><sup>#,*</sup>, Fu, J.<sup>#</sup>, Wang, X.<sup>#</sup>, Liu, Y.<sup>*</sup>, Ran, T.<sup>*</sup> &middot; <em style="color:var(--accent2)">Frontiers in Genetics</em> 17, 1863100 &middot; 2026</p>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                <a href="https://doi.org/10.3389/fgene.2026.1863100" target="_blank" rel="noopener noreferrer" class="badge">DOI</a>
+                <a href="https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2026.1863100/full" target="_blank" rel="noopener noreferrer" class="badge">Frontiers</a>
+                <a href="https://github.com/PeterPonyu/GAHIB" target="_blank" rel="noopener noreferrer" class="badge">Code</a>
+                <a href="https://pypi.org/project/gahib/" target="_blank" rel="noopener noreferrer" class="badge">PyPI</a>
+                <a href="https://peterponyu.github.io/gahib-site/" target="_blank" rel="noopener noreferrer" class="badge">Site</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass rounded-xl p-4 transition-all">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold" style="background:var(--badge-bg);color:var(--badge-t)">5</span>
+            <div class="min-w-0">
+              <h3 class="text-sm font-semibold leading-snug" style="color:var(--text-h)">scCCVGBen for Benchmarking of Single-Cell Representation Learning Anchored on a Centroid-Coupled Variational Graph Attention Autoencoder across scRNA-seq and scATAC-seq</h3>
+              <p class="mt-1 text-xs" style="color:var(--text-m)"><strong style="color:var(--accent)">Fu, Z.</strong><sup>#</sup>, Fu, J.<sup>#</sup>, Chen, C.<sup>#</sup>, Zhang, K., Wang, J.<sup>*</sup>, Ran, T.<sup>*</sup>, Wang, S.<sup>*</sup> &middot; <em style="color:var(--accent2)">Frontiers in Genetics</em> 17, 1822168 &middot; 2026</p>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                <a href="https://doi.org/10.3389/fgene.2026.1822168" target="_blank" rel="noopener noreferrer" class="badge">DOI</a>
+                <a href="https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2026.1822168/full" target="_blank" rel="noopener noreferrer" class="badge">Frontiers</a>
+                <a href="https://github.com/PeterPonyu/scCCVGBen" target="_blank" rel="noopener noreferrer" class="badge">Code</a>
+                <a href="https://pypi.org/project/scccvgben/" target="_blank" rel="noopener noreferrer" class="badge">PyPI</a>
+                <a href="https://peterponyu.github.io/scccvgben-next/" target="_blank" rel="noopener noreferrer" class="badge">Site</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass rounded-xl p-4 transition-all">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold" style="background:var(--badge-bg);color:var(--badge-t)">6</span>
+            <div class="min-w-0">
+              <h3 class="text-sm font-semibold leading-snug" style="color:var(--text-h)">LAIOR: A Hyperbolic Neural ODE Variational Framework for Interpretable Single-Cell Manifold Learning and Trajectory Inference</h3>
+              <p class="mt-1 text-xs" style="color:var(--text-m)"><strong style="color:var(--accent)">Fu, Z.</strong><sup>#,*</sup>, Fu, J.<sup>#</sup>, Zhang, K., Ran, T.<sup>*</sup>, Chen, C.<sup>*</sup> &middot; <em style="color:var(--accent2)">Frontiers in Genetics</em> 17, 1838613 &middot; 2026</p>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                <a href="https://doi.org/10.3389/fgene.2026.1838613" target="_blank" rel="noopener noreferrer" class="badge">DOI</a>
+                <a href="https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2026.1838613/full" target="_blank" rel="noopener noreferrer" class="badge">Frontiers</a>
+                <a href="https://github.com/PeterPonyu/Liora" target="_blank" rel="noopener noreferrer" class="badge">Code</a>
+                <a href="https://pypi.org/project/laior/" target="_blank" rel="noopener noreferrer" class="badge">PyPI</a>
+                <a href="https://peterponyu.github.io/liora-ui/" target="_blank" rel="noopener noreferrer" class="badge">Site</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass rounded-xl p-4 transition-all">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold" style="background:var(--badge-bg);color:var(--badge-t)">7</span>
+            <div class="min-w-0">
+              <h3 class="text-sm font-semibold leading-snug" style="color:var(--text-h)">iVAE: An Interpretable Representation Learning Framework Enhancing Clustering Performance for Single-Cell Data</h3>
+              <p class="mt-1 text-xs" style="color:var(--text-m)"><strong style="color:var(--accent)">Fu, Z.</strong><sup>#,*</sup>, Chen, C.<sup>#</sup>, Wang, S., Wang, J.<sup>*</sup>, Chen, S.<sup>*</sup> &middot; <em style="color:var(--accent2)">BMC Biology</em> 23, 213 &middot; 2025</p>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                <a href="https://doi.org/10.1186/s12915-025-02315-7" target="_blank" rel="noopener noreferrer" class="badge">DOI</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/40660220/" target="_blank" rel="noopener noreferrer" class="badge">PubMed</a>
+                <a href="https://github.com/PeterPonyu/iVAE" target="_blank" rel="noopener noreferrer" class="badge">Code</a>
+                <a href="https://pypi.org/project/ivae-sc/" target="_blank" rel="noopener noreferrer" class="badge">PyPI</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass rounded-xl p-4 transition-all">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold" style="background:var(--badge-bg);color:var(--badge-t)">8</span>
+            <div class="min-w-0">
+              <h3 class="text-sm font-semibold leading-snug" style="color:var(--text-h)">iAODE for Benchmarking and Continuum Modeling of Single-Cell Chromatin Accessibility</h3>
+              <p class="mt-1 text-xs" style="color:var(--text-m)"><strong style="color:var(--accent)">Fu, Z.</strong><sup>#,*</sup>, Chen, C.<sup>#</sup>, Wang, S., Wang, J.<sup>*</sup>, Chen, S.<sup>*</sup> &middot; <em style="color:var(--accent2)">Communications Biology</em> &middot; 2026</p>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                <a href="https://doi.org/10.1038/s42003-026-09768-8" target="_blank" rel="noopener noreferrer" class="badge">DOI</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/41775921/" target="_blank" rel="noopener noreferrer" class="badge">PubMed</a>
+                <a href="https://github.com/PeterPonyu/iAODE" target="_blank" rel="noopener noreferrer" class="badge">Code</a>
+                <a href="https://pypi.org/project/iaode/" target="_blank" rel="noopener noreferrer" class="badge">PyPI</a>
+                <a href="https://peterponyu.github.io/iAODE/" target="_blank" rel="noopener noreferrer" class="badge">Site</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass rounded-xl p-4 transition-all">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold" style="background:var(--badge-bg);color:var(--badge-t)">9</span>
+            <div class="min-w-0">
+              <h3 class="text-sm font-semibold leading-snug" style="color:var(--text-h)">Correlated Latent Space Learning for Structural Differentiation Modeling in Single Cell RNA Data</h3>
+              <p class="mt-1 text-xs" style="color:var(--text-m)"><strong style="color:var(--accent)">Fu, Z.</strong><sup>#,*</sup>, Chen, C.<sup>#</sup> &middot; <em style="color:var(--accent2)">Computers in Biology and Medicine</em> 198(A), 111115 &middot; 2025</p>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                <a href="https://doi.org/10.1016/j.compbiomed.2025.111115" target="_blank" rel="noopener noreferrer" class="badge">DOI</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/41046682/" target="_blank" rel="noopener noreferrer" class="badge">PubMed</a>
+                <a href="https://github.com/PeterPonyu/CODE" target="_blank" rel="noopener noreferrer" class="badge">Code</a>
+                <a href="https://pypi.org/project/scCODE/" target="_blank" rel="noopener noreferrer" class="badge">PyPI</a>
+                <a href="https://peterponyu.github.io/CODE/" target="_blank" rel="noopener noreferrer" class="badge">Site</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass rounded-xl p-4 transition-all">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold" style="background:var(--badge-bg);color:var(--badge-t)">10</span>
+            <div class="min-w-0">
+              <h3 class="text-sm font-semibold leading-snug" style="color:var(--text-h)">GNODEVAE: A Graph-Based ODE-VAE Enhances Clustering for Single-Cell Data</h3>
+              <p class="mt-1 text-xs" style="color:var(--text-m)"><strong style="color:var(--accent)">Fu, Z.</strong><sup>#,*</sup>, Chen, C.<sup>#</sup>, Wang, S., Wang, J.<sup>*</sup>, Chen, S.<sup>*</sup> &middot; <em style="color:var(--accent2)">BMC Genomics</em> 26, 767 &middot; 2025</p>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                <a href="https://doi.org/10.1186/s12864-025-11946-7" target="_blank" rel="noopener noreferrer" class="badge">DOI</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/40841610/" target="_blank" rel="noopener noreferrer" class="badge">PubMed</a>
+                <a href="https://github.com/PeterPonyu/GNODEVAE" target="_blank" rel="noopener noreferrer" class="badge">Code</a>
+                <a href="https://pypi.org/project/gnodevae/" target="_blank" rel="noopener noreferrer" class="badge">PyPI</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass rounded-xl p-4 transition-all">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold" style="background:var(--badge-bg);color:var(--badge-t)">11</span>
+            <div class="min-w-0">
+              <h3 class="text-sm font-semibold leading-snug" style="color:var(--text-h)">scFocus: Detecting Branching Probabilities in Single-cell Data with SAC</h3>
+              <p class="mt-1 text-xs" style="color:var(--text-m)">Chen, C.<sup>#</sup>, <strong style="color:var(--accent)">Fu, Z.</strong><sup>#,*</sup>, Yang, J. et al., Wang, C.<sup>*</sup>, Hu, X.<sup>*</sup> &middot; <em style="color:var(--accent2)">Computational and Structural Biotechnology Journal</em> 27, 2243–2263 &middot; 2025</p>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                <a href="https://doi.org/10.1016/j.csbj.2025.04.036" target="_blank" rel="noopener noreferrer" class="badge">DOI</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/40520594/" target="_blank" rel="noopener noreferrer" class="badge">PubMed</a>
+                <a href="https://github.com/PeterPonyu/scfocus" target="_blank" rel="noopener noreferrer" class="badge">Code</a>
+                <a href="https://pypi.org/project/scfocus-sc/" target="_blank" rel="noopener noreferrer" class="badge">PyPI</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass rounded-xl p-4 transition-all">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold" style="background:var(--badge-bg);color:var(--badge-t)">12</span>
+            <div class="min-w-0">
+              <h3 class="text-sm font-semibold leading-snug" style="color:var(--text-h)">Lorentz-Regularized Interpretable VAE for Multi-Scale Single-Cell Transcriptomic and Epigenomic Embeddings</h3>
+              <p class="mt-1 text-xs" style="color:var(--text-m)"><strong style="color:var(--accent)">Fu, Z.</strong><sup>#,*</sup>, Fu, J.<sup>#</sup>, Chen, C.<sup>#</sup>, Zhang, K., Wang, S.<sup>*</sup> &middot; <em style="color:var(--accent2)">Frontiers in Genetics</em> 16, 1713727 &middot; 2026</p>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                <a href="https://doi.org/10.3389/fgene.2025.1713727" target="_blank" rel="noopener noreferrer" class="badge">DOI</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/41555918/" target="_blank" rel="noopener noreferrer" class="badge">PubMed</a>
+                <a href="https://github.com/PeterPonyu/LiVAE" target="_blank" rel="noopener noreferrer" class="badge">Code</a>
+                <a href="https://pypi.org/project/livae-sc/" target="_blank" rel="noopener noreferrer" class="badge">PyPI</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass rounded-xl p-4 transition-all">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold" style="background:var(--badge-bg);color:var(--badge-t)">13</span>
+            <div class="min-w-0">
+              <h3 class="text-sm font-semibold leading-snug" style="color:var(--text-h)">scRL: Utilizing Reinforcement Learning to Evaluate Fate Decisions in Single-Cell Data</h3>
+              <p class="mt-1 text-xs" style="color:var(--text-m)"><strong style="color:var(--accent)">Fu, Z.</strong><sup>#</sup>, Chen, C.<sup>#</sup>, Wang, S., Wang, J.<sup>*</sup>, Chen, S.<sup>*</sup> et al. &middot; <em style="color:var(--accent2)">Biology</em> 14(6), 679 &middot; 2025</p>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                <a href="https://doi.org/10.3390/biology14060679" target="_blank" rel="noopener noreferrer" class="badge">DOI</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/40563931/" target="_blank" rel="noopener noreferrer" class="badge">PubMed</a>
+                <a href="https://github.com/PeterPonyu/scRL" target="_blank" rel="noopener noreferrer" class="badge">Code</a>
+                <a href="https://pypi.org/project/scrl-fatedecision/" target="_blank" rel="noopener noreferrer" class="badge">PyPI</a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <!-- PUBLICATION_LIST_END -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Software -->
+  <section id="soft" class="py-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 fade-in">
+      <h2 class="section-title text-2xl mb-1">Open-Source Software</h2>
+      <p class="text-xs mb-6" style="color:var(--text-m)">13 published tools and code releases (13 on PyPI)</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <!-- SOFTWARE_CARD_LIST_START -->
+
+        <a href="https://github.com/PeterPonyu/MCCVAE" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+          <div class="flex items-center gap-2.5 mb-2">
+            <svg class="w-8 h-8 flex-shrink-0" viewBox="0 0 128 128"><circle cx="64" cy="64" r="62" fill="#1e3a5f"/><circle cx="64" cy="64" r="60" fill="none" stroke="#2e5f8f" stroke-width="2.5"/><path d="M18 46C38 46 50 22 64 22C78 22 92 46 110 46" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><path d="M18 22C38 22 50 46 64 46C78 46 92 22 110 22" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><circle cx="18" cy="46" r="3" fill="#6ba3e8"/><circle cx="110" cy="46" r="3" fill="#6ba3e8"/><circle cx="18" cy="22" r="3" fill="#6ba3e8"/><circle cx="110" cy="22" r="3" fill="#6ba3e8"/><text x="64" y="82" font-family="JetBrains Mono,monospace" font-size="44" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">MC</text></svg>
+            <div><h3 class="text-sm font-semibold" style="color:var(--text-h)">MCCVAE</h3><p class="text-[10px] font-mono" style="color:var(--text-m)">pip install mccvae</p></div>
+          </div>
+          <p class="text-xs leading-relaxed" style="color:var(--text-m)">Momentum contrastive coupling for discrete and continuous structure in single-cell omics.</p>
+        </a>
+
+        <a href="https://github.com/PeterPonyu/CCVGAE" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+          <div class="flex items-center gap-2.5 mb-2">
+            <svg class="w-8 h-8 flex-shrink-0" viewBox="0 0 128 128"><circle cx="64" cy="64" r="62" fill="#1e3a5f"/><circle cx="64" cy="64" r="60" fill="none" stroke="#2e5f8f" stroke-width="2.5"/><path d="M18 46C38 46 50 22 64 22C78 22 92 46 110 46" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><path d="M18 22C38 22 50 46 64 46C78 46 92 22 110 22" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><circle cx="18" cy="46" r="3" fill="#6ba3e8"/><circle cx="110" cy="46" r="3" fill="#6ba3e8"/><circle cx="18" cy="22" r="3" fill="#6ba3e8"/><circle cx="110" cy="22" r="3" fill="#6ba3e8"/><text x="64" y="82" font-family="JetBrains Mono,monospace" font-size="44" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">CC</text></svg>
+            <div><h3 class="text-sm font-semibold" style="color:var(--text-h)">CCVGAE</h3><p class="text-[10px] font-mono" style="color:var(--text-m)">pip install ccvgae</p></div>
+          </div>
+          <p class="text-xs leading-relaxed" style="color:var(--text-m)">Centroid-coupled graph attention VAE for stable, interpretable single-cell embeddings.</p>
+        </a>
+
+        <a href="https://github.com/PeterPonyu/CLOP-DiT" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+          <div class="flex items-center gap-2.5 mb-2">
+            <svg class="w-8 h-8 flex-shrink-0" viewBox="0 0 128 128"><circle cx="64" cy="64" r="62" fill="#1e3a5f"/><circle cx="64" cy="64" r="60" fill="none" stroke="#2e5f8f" stroke-width="2.5"/><path d="M18 46C38 46 50 22 64 22C78 22 92 46 110 46" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><path d="M18 22C38 22 50 46 64 46C78 46 92 22 110 22" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><circle cx="18" cy="46" r="3" fill="#6ba3e8"/><circle cx="110" cy="46" r="3" fill="#6ba3e8"/><circle cx="18" cy="22" r="3" fill="#6ba3e8"/><circle cx="110" cy="22" r="3" fill="#6ba3e8"/><text x="64" y="82" font-family="JetBrains Mono,monospace" font-size="44" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">CD</text></svg>
+            <div><h3 class="text-sm font-semibold" style="color:var(--text-h)">CLOP-DiT</h3><p class="text-[10px] font-mono" style="color:var(--text-m)">pip install clop-dit</p></div>
+          </div>
+          <p class="text-xs leading-relaxed" style="color:var(--text-m)">Structured metadata-conditioned latent generation via language-omics pretraining and DiT.</p>
+        </a>
+
+        <a href="https://github.com/PeterPonyu/iAODE" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+          <div class="flex items-center gap-2.5 mb-2">
+            <svg class="w-8 h-8 flex-shrink-0" viewBox="0 0 128 128"><circle cx="64" cy="64" r="62" fill="#1e3a5f"/><circle cx="64" cy="64" r="60" fill="none" stroke="#2e5f8f" stroke-width="2.5"/><path d="M18 46C38 46 50 22 64 22C78 22 92 46 110 46" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><path d="M18 22C38 22 50 46 64 46C78 46 92 22 110 22" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><circle cx="18" cy="46" r="3" fill="#6ba3e8"/><circle cx="110" cy="46" r="3" fill="#6ba3e8"/><circle cx="18" cy="22" r="3" fill="#6ba3e8"/><circle cx="110" cy="22" r="3" fill="#6ba3e8"/><text x="64" y="82" font-family="JetBrains Mono,monospace" font-size="44" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">iA</text></svg>
+            <div><h3 class="text-sm font-semibold" style="color:var(--text-h)">iAODE</h3><p class="text-[10px] font-mono" style="color:var(--text-m)">pip install iaode</p></div>
+          </div>
+          <p class="text-xs leading-relaxed" style="color:var(--text-m)">Neural ODE-VAE for scATAC-seq benchmarking and continuum modeling.</p>
+        </a>
+        <a href="https://github.com/PeterPonyu/iVAE" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+          <div class="flex items-center gap-2.5 mb-2">
+            <svg class="w-8 h-8 flex-shrink-0" viewBox="0 0 128 128"><circle cx="64" cy="64" r="62" fill="#1e3a5f"/><circle cx="64" cy="64" r="60" fill="none" stroke="#2e5f8f" stroke-width="2.5"/><path d="M18 46C38 46 50 22 64 22C78 22 92 46 110 46" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><path d="M18 22C38 22 50 46 64 46C78 46 92 22 110 22" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><circle cx="18" cy="46" r="3" fill="#6ba3e8"/><circle cx="110" cy="46" r="3" fill="#6ba3e8"/><circle cx="18" cy="22" r="3" fill="#6ba3e8"/><circle cx="110" cy="22" r="3" fill="#6ba3e8"/><text x="64" y="82" font-family="JetBrains Mono,monospace" font-size="44" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">iV</text></svg>
+            <div><h3 class="text-sm font-semibold" style="color:var(--text-h)">iVAE</h3><p class="text-[10px] font-mono" style="color:var(--text-m)">pip install ivae-sc</p></div>
+          </div>
+          <p class="text-xs leading-relaxed" style="color:var(--text-m)">Interpretable VAE enhancing clustering for single-cell data.</p>
+        </a>
+        <a href="https://github.com/PeterPonyu/LiVAE" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+          <div class="flex items-center gap-2.5 mb-2">
+            <svg class="w-8 h-8 flex-shrink-0" viewBox="0 0 128 128"><circle cx="64" cy="64" r="62" fill="#1e3a5f"/><circle cx="64" cy="64" r="60" fill="none" stroke="#2e5f8f" stroke-width="2.5"/><path d="M18 46C38 46 50 22 64 22C78 22 92 46 110 46" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><path d="M18 22C38 22 50 46 64 46C78 46 92 22 110 22" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><circle cx="18" cy="46" r="3" fill="#6ba3e8"/><circle cx="110" cy="46" r="3" fill="#6ba3e8"/><circle cx="18" cy="22" r="3" fill="#6ba3e8"/><circle cx="110" cy="22" r="3" fill="#6ba3e8"/><text x="64" y="82" font-family="JetBrains Mono,monospace" font-size="44" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">Li</text></svg>
+            <div><h3 class="text-sm font-semibold" style="color:var(--text-h)">LiVAE</h3><p class="text-[10px] font-mono" style="color:var(--text-m)">pip install livae-sc</p></div>
+          </div>
+          <p class="text-xs leading-relaxed" style="color:var(--text-m)">Lorentz-regularized VAE for transcriptomic and epigenomic embeddings.</p>
+        </a>
+        <a href="https://github.com/PeterPonyu/GNODEVAE" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+          <div class="flex items-center gap-2.5 mb-2">
+            <svg class="w-8 h-8 flex-shrink-0" viewBox="0 0 128 128"><circle cx="64" cy="64" r="62" fill="#1e3a5f"/><circle cx="64" cy="64" r="60" fill="none" stroke="#2e5f8f" stroke-width="2.5"/><path d="M18 46C38 46 50 22 64 22C78 22 92 46 110 46" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><path d="M18 22C38 22 50 46 64 46C78 46 92 22 110 22" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><circle cx="18" cy="46" r="3" fill="#6ba3e8"/><circle cx="110" cy="46" r="3" fill="#6ba3e8"/><circle cx="18" cy="22" r="3" fill="#6ba3e8"/><circle cx="110" cy="22" r="3" fill="#6ba3e8"/><text x="64" y="82" font-family="JetBrains Mono,monospace" font-size="44" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">GN</text></svg>
+            <div><h3 class="text-sm font-semibold" style="color:var(--text-h)">GNODEVAE</h3><p class="text-[10px] font-mono" style="color:var(--text-m)">pip install gnodevae</p></div>
+          </div>
+          <p class="text-xs leading-relaxed" style="color:var(--text-m)">Graph ODE-VAE with GNN-enhanced clustering and dynamics.</p>
+        </a>
+        <a href="https://github.com/PeterPonyu/scRL" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+          <div class="flex items-center gap-2.5 mb-2">
+            <svg class="w-8 h-8 flex-shrink-0" viewBox="0 0 128 128"><circle cx="64" cy="64" r="62" fill="#1e3a5f"/><circle cx="64" cy="64" r="60" fill="none" stroke="#2e5f8f" stroke-width="2.5"/><path d="M18 46C38 46 50 22 64 22C78 22 92 46 110 46" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><path d="M18 22C38 22 50 46 64 46C78 46 92 22 110 22" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><circle cx="18" cy="46" r="3" fill="#6ba3e8"/><circle cx="110" cy="46" r="3" fill="#6ba3e8"/><circle cx="18" cy="22" r="3" fill="#6ba3e8"/><circle cx="110" cy="22" r="3" fill="#6ba3e8"/><text x="64" y="82" font-family="JetBrains Mono,monospace" font-size="44" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">RL</text></svg>
+            <div><h3 class="text-sm font-semibold" style="color:var(--text-h)">scRL</h3><p class="text-[10px] font-mono" style="color:var(--text-m)">pip install scrl-fatedecision</p></div>
+          </div>
+          <p class="text-xs leading-relaxed" style="color:var(--text-m)">RL for evaluating cell fate decisions in single-cell data.</p>
+        </a>
+        <a href="https://github.com/PeterPonyu/scfocus" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+          <div class="flex items-center gap-2.5 mb-2">
+            <svg class="w-8 h-8 flex-shrink-0" viewBox="0 0 128 128"><circle cx="64" cy="64" r="62" fill="#1e3a5f"/><circle cx="64" cy="64" r="60" fill="none" stroke="#2e5f8f" stroke-width="2.5"/><path d="M18 46C38 46 50 22 64 22C78 22 92 46 110 46" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><path d="M18 22C38 22 50 46 64 46C78 46 92 22 110 22" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><circle cx="18" cy="46" r="3" fill="#6ba3e8"/><circle cx="110" cy="46" r="3" fill="#6ba3e8"/><circle cx="18" cy="22" r="3" fill="#6ba3e8"/><circle cx="110" cy="22" r="3" fill="#6ba3e8"/><text x="64" y="82" font-family="JetBrains Mono,monospace" font-size="44" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">sF</text></svg>
+            <div><h3 class="text-sm font-semibold" style="color:var(--text-h)">scFocus</h3><p class="text-[10px] font-mono" style="color:var(--text-m)">pip install scfocus-sc</p></div>
+          </div>
+          <p class="text-xs leading-relaxed" style="color:var(--text-m)">SAC-based branching probability detection for lineage focusing.</p>
+        </a>
+        <a href="https://github.com/PeterPonyu/CODE" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+          <div class="flex items-center gap-2.5 mb-2">
+            <svg class="w-8 h-8 flex-shrink-0" viewBox="0 0 128 128"><circle cx="64" cy="64" r="62" fill="#1e3a5f"/><circle cx="64" cy="64" r="60" fill="none" stroke="#2e5f8f" stroke-width="2.5"/><path d="M18 46C38 46 50 22 64 22C78 22 92 46 110 46" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><path d="M18 22C38 22 50 46 64 46C78 46 92 22 110 22" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><circle cx="18" cy="46" r="3" fill="#6ba3e8"/><circle cx="110" cy="46" r="3" fill="#6ba3e8"/><circle cx="18" cy="22" r="3" fill="#6ba3e8"/><circle cx="110" cy="22" r="3" fill="#6ba3e8"/><text x="64" y="82" font-family="JetBrains Mono,monospace" font-size="44" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">CO</text></svg>
+            <div><h3 class="text-sm font-semibold" style="color:var(--text-h)">CODE</h3><p class="text-[10px] font-mono" style="color:var(--text-m)">pip install scCODE</p></div>
+          </div>
+          <p class="text-xs leading-relaxed" style="color:var(--text-m)">Correlated latent space learning for single-cell RNA continuum modeling.</p>
+        </a>
+        <a href="https://github.com/PeterPonyu/GAHIB" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+          <div class="flex items-center gap-2.5 mb-2">
+            <svg class="w-8 h-8 flex-shrink-0" viewBox="0 0 128 128"><circle cx="64" cy="64" r="62" fill="#1e3a5f"/><circle cx="64" cy="64" r="60" fill="none" stroke="#2e5f8f" stroke-width="2.5"/><path d="M18 46C38 46 50 22 64 22C78 22 92 46 110 46" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><path d="M18 22C38 22 50 46 64 46C78 46 92 22 110 22" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><circle cx="18" cy="46" r="3" fill="#6ba3e8"/><circle cx="110" cy="46" r="3" fill="#6ba3e8"/><circle cx="18" cy="22" r="3" fill="#6ba3e8"/><circle cx="110" cy="22" r="3" fill="#6ba3e8"/><text x="64" y="82" font-family="JetBrains Mono,monospace" font-size="44" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">GH</text></svg>
+            <div><h3 class="text-sm font-semibold" style="color:var(--text-h)">GAHIB</h3><p class="text-[10px] font-mono" style="color:var(--text-m)">pip install gahib</p></div>
+          </div>
+          <p class="text-xs leading-relaxed" style="color:var(--text-m)">Graph attention VAE with a hyperbolic information bottleneck.</p>
+        </a>
+        <a href="https://github.com/PeterPonyu/scCCVGBen" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+          <div class="flex items-center gap-2.5 mb-2">
+            <svg class="w-8 h-8 flex-shrink-0" viewBox="0 0 128 128"><circle cx="64" cy="64" r="62" fill="#1e3a5f"/><circle cx="64" cy="64" r="60" fill="none" stroke="#2e5f8f" stroke-width="2.5"/><path d="M18 46C38 46 50 22 64 22C78 22 92 46 110 46" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><path d="M18 22C38 22 50 46 64 46C78 46 92 22 110 22" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><circle cx="18" cy="46" r="3" fill="#6ba3e8"/><circle cx="110" cy="46" r="3" fill="#6ba3e8"/><circle cx="18" cy="22" r="3" fill="#6ba3e8"/><circle cx="110" cy="22" r="3" fill="#6ba3e8"/><text x="64" y="82" font-family="JetBrains Mono,monospace" font-size="44" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">SB</text></svg>
+            <div><h3 class="text-sm font-semibold" style="color:var(--text-h)">scCCVGBen</h3><p class="text-[10px] font-mono" style="color:var(--text-m)">pip install scccvgben</p></div>
+          </div>
+          <p class="text-xs leading-relaxed" style="color:var(--text-m)">Benchmark of graph encoders, cell graphs and baselines on 200 single-cell data sets.</p>
+        </a>
+        <a href="https://github.com/PeterPonyu/Liora" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+          <div class="flex items-center gap-2.5 mb-2">
+            <svg class="w-8 h-8 flex-shrink-0" viewBox="0 0 128 128"><circle cx="64" cy="64" r="62" fill="#1e3a5f"/><circle cx="64" cy="64" r="60" fill="none" stroke="#2e5f8f" stroke-width="2.5"/><path d="M18 46C38 46 50 22 64 22C78 22 92 46 110 46" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><path d="M18 22C38 22 50 46 64 46C78 46 92 22 110 22" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round"/><circle cx="18" cy="46" r="3" fill="#6ba3e8"/><circle cx="110" cy="46" r="3" fill="#6ba3e8"/><circle cx="18" cy="22" r="3" fill="#6ba3e8"/><circle cx="110" cy="22" r="3" fill="#6ba3e8"/><text x="64" y="82" font-family="JetBrains Mono,monospace" font-size="44" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">LA</text></svg>
+            <div><h3 class="text-sm font-semibold" style="color:var(--text-h)">LAIOR</h3><p class="text-[10px] font-mono" style="color:var(--text-m)">pip install laior</p></div>
+          </div>
+          <p class="text-xs leading-relaxed" style="color:var(--text-m)">Hyperbolic neural ODE VAE for manifold learning and trajectory inference.</p>
+        </a>
+        <!-- SOFTWARE_CARD_LIST_END -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Locate-then-edit maps -->
+  <section id="edit-maps" class="py-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 fade-in">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
+        <div>
+          <span class="kicker">Model editing</span>
+          <h2 class="section-title text-2xl mt-2 mb-2">Edit federation map</h2>
+          <p class="text-sm max-w-2xl" style="color:var(--text-m)">How strongly rank-one edits to a language model disturb each other when they are merged.</p>
+        </div>
+        <a href="https://peterponyu.github.io/edit-federation-map/" class="badge">Open the map</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <a href="https://peterponyu.github.io/edit-federation-map/" class="glass rounded-xl p-4 block transition-all group">
+          <h3 class="text-sm font-semibold mb-1" style="color:var(--text-h)">Edit federation map</h3>
+          <p class="text-xs leading-relaxed" style="color:var(--text-m)">Gain-screened two-regime map of rank-one merge interference.</p>
+          <span class="mt-2 inline-flex text-xs font-medium" style="color:var(--accent)">Map &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apps -->
+  <section id="apps" class="py-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 fade-in">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
+        <div>
+          <span class="kicker">Released tools</span>
+          <h2 class="section-title text-2xl mt-2 mb-2">Public tools</h2>
+          <p class="text-sm max-w-2xl" style="color:var(--text-m)">Public pages for browsing datasets, checking benchmarks, reading companion materials, and using focused utilities.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="badge">Browse</span>
+          <span class="badge">Benchmarks</span>
+          <span class="badge">Utilities</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+        <div class="lg:col-span-2 space-y-4">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-[0.16em] mb-2" style="color:var(--text-m)">Start here</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- PUBLIC_GRAPH_PRIMARY_START -->
+              <a href="https://peterponyu.github.io/scportal/" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="text-sm font-semibold mb-1" style="color:var(--text-h)">SCPortal <span class="text-[10px] font-normal" style="color:var(--text-m)">Hub</span></h3>
+                  <span class="badge">Primary Entry</span>
+                </div>
+                <p class="text-xs mb-2" style="color:var(--text-m)">Canonical public discovery hub for datasets, benchmarks, models, and related tools.</p>
+                <span class="text-xs font-medium" style="color:var(--accent)">Open SCPortal &rarr;</span>
+              </a>
+              <a href="https://peterponyu.github.io/mrnapp-intersection/" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="text-sm font-semibold mb-1" style="color:var(--text-h)">mRNA Intersection <span class="text-[10px] font-normal" style="color:var(--text-m)">Utility</span></h3>
+                  <span class="badge">Entry</span>
+                </div>
+                <p class="text-xs mb-2" style="color:var(--text-m)">Interactive mRNA intersection analysis and visualization tool.</p>
+                <span class="text-xs font-medium" style="color:var(--accent)">Launch &rarr;</span>
+              </a>
+              <!-- PUBLIC_GRAPH_PRIMARY_END -->
+            </div>
+          </div>
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-[0.16em] mb-2" style="color:var(--text-m)">Benchmark and companion pages</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- PUBLIC_GRAPH_SECONDARY_CARDS_START -->
+              <a href="https://peterponyu.github.io/liora-ui/" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="text-sm font-semibold mb-1" style="color:var(--text-h)">LAIOR Benchmarks</h3>
+                  <span class="badge">Secondary</span>
+                </div>
+                <p class="text-[10px] uppercase tracking-[0.16em] mb-2" style="color:var(--text-m)">Microsite</p>
+                <p class="text-xs mb-2" style="color:var(--text-m)">Focused benchmark destination for model summaries, datasets, and metric detail pages.</p>
+                <span class="text-xs font-medium" style="color:var(--accent)">Open LAIOR Benchmarks &rarr;</span>
+              </a>
+              <a href="https://peterponyu.github.io/iAODE/" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="text-sm font-semibold mb-1" style="color:var(--text-h)">iAODE Pages</h3>
+                  <span class="badge">Secondary</span>
+                </div>
+                <p class="text-[10px] uppercase tracking-[0.16em] mb-2" style="color:var(--text-m)">Public Surface</p>
+                <p class="text-xs mb-2" style="color:var(--text-m)">Simulated trajectories in the Continuity Explorer, 113 public studies in the dataset browser, and their statistics.</p>
+                <span class="text-xs font-medium" style="color:var(--accent)">Open iAODE Pages &rarr;</span>
+              </a>
+              <a href="https://peterponyu.github.io/scccvgben-next/" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="text-sm font-semibold mb-1" style="color:var(--text-h)">scCCVGBen</h3>
+                  <span class="badge">Secondary</span>
+                </div>
+                <p class="text-[10px] uppercase tracking-[0.16em] mb-2" style="color:var(--text-m)">Benchmark</p>
+                <p class="text-xs mb-2" style="color:var(--text-m)">Centroid-coupled VAE benchmark across 200 single-cell datasets (100 scRNA + 100 scATAC) with per-dataset metadata cards.</p>
+                <span class="text-xs font-medium" style="color:var(--accent)">Open scCCVGBen &rarr;</span>
+              </a>
+              <a href="https://peterponyu.github.io/gahib-site/" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="text-sm font-semibold mb-1" style="color:var(--text-h)">GAHIB Companion Site</h3>
+                  <span class="badge">Secondary</span>
+                </div>
+                <p class="text-[10px] uppercase tracking-[0.16em] mb-2" style="color:var(--text-m)">Microsite</p>
+                <p class="text-xs mb-2" style="color:var(--text-m)">Companion site for GAHIB, the graph-attention information-bottleneck framework, with method overview and online figures.</p>
+                <span class="text-xs font-medium" style="color:var(--accent)">Open GAHIB Companion Site &rarr;</span>
+              </a>
+              <a href="https://peterponyu.github.io/scCCVGBen/" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="text-sm font-semibold mb-1" style="color:var(--text-h)">scCCVGBen Atlas</h3>
+                  <span class="badge">Secondary</span>
+                </div>
+                <p class="text-[10px] uppercase tracking-[0.16em] mb-2" style="color:var(--text-m)">Documentation Atlas</p>
+                <p class="text-xs mb-2" style="color:var(--text-m)">Reference atlas for scCCVGBen datasets, methods, metrics, and the companion application.</p>
+                <span class="text-xs font-medium" style="color:var(--accent)">Open scCCVGBen Atlas &rarr;</span>
+              </a>
+              <a href="https://peterponyu.github.io/MCCVAE/" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 block transition-all group">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="text-sm font-semibold mb-1" style="color:var(--text-h)">MCCVAE</h3>
+                  <span class="badge">Secondary</span>
+                </div>
+                <p class="text-[10px] uppercase tracking-[0.16em] mb-2" style="color:var(--text-m)">Microsite</p>
+                <p class="text-xs mb-2" style="color:var(--text-m)">Portal of the MCCVAE benchmark: public scRNA-seq and scATAC-seq studies, 13 metrics and 29 baseline models.</p>
+                <span class="text-xs font-medium" style="color:var(--accent)">Open MCCVAE &rarr;</span>
+              </a>
+              <!-- PUBLIC_GRAPH_SECONDARY_CARDS_END -->
+            </div>
+          </div>
+        </div>
+        <aside class="glass rounded-2xl p-4 self-start">
+          <span class="kicker">Quick guide</span>
+          <h3 class="mt-2 text-base font-semibold" style="color:var(--text-h)">Linked pages</h3>
+          <p class="mt-2 text-xs leading-relaxed" style="color:var(--text-m)">Use SCPortal for broad browsing, a utility for focused analysis, and companion pages for methods, datasets, and benchmark detail.</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="badge">Browse</span>
+            <span class="badge">Analyze</span>
+            <span class="badge">Compare</span>
+            <span class="badge">Read</span>
+          </div>
+        </aside>
+        <div class="lg:col-span-3 grid grid-cols-1 gap-3">
+          <div class="glass rounded-2xl p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-[0.16em] mb-3" style="color:var(--text-m)">More linked pages</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- PUBLIC_GRAPH_SECONDARY_START -->
+              <a href="https://peterponyu.github.io/liora-ui/" target="_blank" rel="noopener noreferrer" class="badge">LAIOR Benchmarks</a>
+              <a href="https://peterponyu.github.io/iAODE/" target="_blank" rel="noopener noreferrer" class="badge">iAODE Pages</a>
+              <a href="https://peterponyu.github.io/scccvgben-next/" target="_blank" rel="noopener noreferrer" class="badge">scCCVGBen</a>
+              <a href="https://peterponyu.github.io/gahib-site/" target="_blank" rel="noopener noreferrer" class="badge">GAHIB Companion Site</a>
+              <a href="https://peterponyu.github.io/scCCVGBen/" target="_blank" rel="noopener noreferrer" class="badge">scCCVGBen Atlas</a>
+              <a href="https://peterponyu.github.io/MCCVAE/" target="_blank" rel="noopener noreferrer" class="badge">MCCVAE</a>
+              <!-- PUBLIC_GRAPH_SECONDARY_END -->
+            </div>
+          </div>
+          <div class="lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- PUBLIC_GRAPH_RESOURCES_START -->
+
+              <!-- PUBLIC_GRAPH_RESOURCES_END -->
+            <!-- PUBLIC_GRAPH_BOUNDARY_NOTES_START -->
+
+              <!-- PUBLIC_GRAPH_BOUNDARY_NOTES_END -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Usage -->
+  <section id="ai-usage" class="py-10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 fade-in">
+      <h2 class="section-title text-2xl mb-4">AI Usage & Stats</h2>
+      <p class="text-xs mb-6" style="color:var(--text-m)">Live AI interaction statistics for the Science for AI harness loop behind methods, benchmarks, and pages.</p>
+      <div class="glass rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex-1">
+          <h3 class="text-base font-semibold" style="color:var(--text-h)">Tokscale AI Profile</h3>
+          <p class="mt-1 text-xs leading-relaxed" style="color:var(--text-m)">Track the AI-assisted build loop across Claude Code, Codex, Grok Build, Antigravity, and OpenCode, coordinated by the oh-my-* harness series.</p>
+          <a href="https://tokscale.ai/u/PeterPonyu" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center hero-cta hero-cta-secondary" style="min-height:32px; padding: 6px 12px;">View Full Stats &rarr;</a>
+        </div>
+        <div class="flex-shrink-0 w-full sm:w-auto">
+          <a href="https://tokscale.ai/u/PeterPonyu" target="_blank" rel="noopener noreferrer" class="block">
+            <img src="https://tokscale.ai/api/embed/PeterPonyu/svg?sort=cost&compact=1" alt="Tokscale AI usage stats for PeterPonyu" class="max-w-full rounded-xl" style="height: auto; max-height: 200px;">
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 fade-in">
+      <h2 class="section-title text-2xl mb-4">Contact</h2>
+      <p class="text-xs mb-6" style="color:var(--text-m)">For collaborations, code, profiles, and public research references.</p>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <a href="https://github.com/PeterPonyu" target="_blank" rel="me noopener noreferrer" class="glass rounded-xl p-3 text-center block transition-all">
+          <div class="text-xs font-semibold mb-0.5" style="color:var(--text-h)">GitHub</div>
+          <div class="text-[10px]" style="color:var(--text-m)">@PeterPonyu</div>
+        </a>
+        <a href="https://orcid.org/0009-0001-8329-0108" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-3 text-center block transition-all">
+          <div class="text-xs font-semibold mb-0.5" style="color:var(--text-h)">ORCID</div>
+          <div class="text-[10px]" style="color:var(--text-m)">0009-0001-8329-0108</div>
+        </a>
+        <a href="https://www.webofscience.com/wos/author/record/NOE-8588-2025" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-3 text-center block transition-all">
+          <div class="text-xs font-semibold mb-0.5" style="color:var(--text-h)">Web of Science</div>
+          <div class="text-[10px]" style="color:var(--text-m)">NOE-8588-2025</div>
+        </a>
+        <a href="https://www.scopus.com/authid/detail.uri?authorId=59315299200" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-3 text-center block transition-all">
+          <div class="text-xs font-semibold mb-0.5" style="color:var(--text-h)">Scopus</div>
+          <div class="text-[10px]" style="color:var(--text-m)">59315299200</div>
+        </a>
+        <a href="mailto:fuzeyu99@126.com" class="glass rounded-xl p-3 text-center block transition-all">
+          <div class="text-xs font-semibold mb-0.5" style="color:var(--text-h)">Email</div>
+          <div class="text-[10px]" style="color:var(--text-m)">fuzeyu99@126.com</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="site-footer py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+        <div>
+          <div class="text-xs font-semibold" style="color:var(--text-h)">Zeyu Fu</div>
+          <p class="mt-2 leading-relaxed max-w-sm">Homepage for AI for Science and Science for AI — publications, software, profiles, and linked project pages.</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a href="#top" class="badge">Home</a>
+            <a href="#about" class="badge">About</a>
+            <a href="#focus" class="badge">Focus</a>
+            <a href="#pubs" class="badge">Publications</a>
+            <a href="#soft" class="badge">Software</a>
+            <a href="#edit-maps" class="badge">Maps</a>
+            <a href="#apps" class="badge">Tools</a>
+            <a href="#ai-usage" class="badge">AI Stats</a>
+            <a href="#contact" class="badge">Contact</a>
+          </div>
+        </div>
+        <div>
+          <div class="text-xs font-semibold" style="color:var(--text-h)">Selected Sites</div>
+          <ul class="mt-2 space-y-2 leading-relaxed">
+            <li><a href="https://peterponyu.github.io/scportal/" target="_blank" rel="noopener noreferrer" class="footer-link font-medium">SCPortal</a><span> - compare datasets, benchmarks, models, and linked tools.</span></li>
+            <li><a href="https://peterponyu.github.io/liora-ui/" target="_blank" rel="noopener noreferrer" class="footer-link font-medium">LAIOR Benchmarks</a><span> - compare benchmark models, datasets, and metrics.</span></li>
+            <li><a href="https://peterponyu.github.io/iAODE/" target="_blank" rel="noopener noreferrer" class="footer-link font-medium">iAODE Pages</a><span> - simulated trajectories, dataset browser, and statistics.</span></li>
+            <li><a href="https://peterponyu.github.io/MCCVAE/" target="_blank" rel="noopener noreferrer" class="footer-link font-medium">MCCVAE</a><span> - data sets, metrics, and baseline models of its benchmark.</span></li>
+            <li><a href="https://peterponyu.github.io/mrnapp-intersection/" target="_blank" rel="noopener noreferrer" class="footer-link font-medium">mRNA Intersection</a><span> - interactively compare overlapping gene lists.</span></li>
+            <li><a href="https://peterponyu.github.io/gahib-site/" target="_blank" rel="noopener noreferrer" class="footer-link font-medium">GAHIB</a><span> - review method notes and benchmark setup.</span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-xs font-semibold" style="color:var(--text-h)">Profiles</div>
+          <ul class="mt-2 space-y-2 leading-relaxed">
+            <li><a href="https://github.com/PeterPonyu" target="_blank" rel="me noopener noreferrer" class="footer-link font-medium">GitHub</a><span> - code, packages, and project repositories.</span></li>
+            <li><a href="https://orcid.org/0009-0001-8329-0108" target="_blank" rel="noopener noreferrer" class="footer-link font-medium">ORCID</a><span> - researcher identifier 0009-0001-8329-0108.</span></li>
+            <li><a href="https://www.scopus.com/authid/detail.uri?authorId=59315299200" target="_blank" rel="noopener noreferrer" class="footer-link font-medium">Scopus</a><span> - author record 59315299200.</span></li>
+            <li><a href="https://www.webofscience.com/wos/author/record/NOE-8588-2025" target="_blank" rel="noopener noreferrer" class="footer-link font-medium">Web of Science</a><span> - author record NOE-8588-2025.</span></li>
+            <li><a href="mailto:fuzeyu99@126.com" class="footer-link font-medium">Email</a><span> - collaboration and correspondence.</span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-xs font-semibold" style="color:var(--text-h)">Resources</div>
+          <ul class="mt-2 space-y-2 leading-relaxed">
+            <li><a href="https://github.com/PeterPonyu/PeterPonyu.github.io" target="_blank" rel="noopener noreferrer" class="footer-link font-medium">Source code</a><span> - homepage code and update script for the linked sites.</span></li>
+            <li><a href="/earlier/resources/" class="footer-link font-medium">Public resources</a><span> - every page of a data set, a metric, or a method.</span></li>
+            <li><a href="/sitemap.xml" class="footer-link font-medium">All pages</a><span> - complete list of available pages.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var C=document.getElementById('bg-canvas'),X=C.getContext('2d'),W,H,anim,cur='starfield';
+  var reduceMotion=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+  function resize(){W=C.width=window.innerWidth;H=C.height=window.innerHeight;if(T[cur].init)T[cur].init()}
+  window.addEventListener('resize',resize);
+
+  function R(a,b){return Math.random()*(b-a)+a}
+
+  var T={};
+
+  // Starfield
+  T.starfield={s:[],sh:[],init:function(){
+    this.s=[];for(var i=0;i<250;i++)this.s.push({x:R(0,W),y:R(0,H),r:R(.3,2.2),p:R(0,6.28),sp:R(.008,.04)});
+    this.sh=[];
+  },render:function(t){
+    X.fillStyle='#080c18';X.fillRect(0,0,W,H);
+    for(var i=0;i<this.s.length;i++){var s=this.s[i],a=.3+.7*Math.sin(t*s.sp+s.p);
+      X.beginPath();X.arc(s.x,s.y,s.r,0,6.28);X.fillStyle='rgba(180,200,255,'+a+')';X.fill()}
+    if(Math.random()<.005){this.sh.push({x:R(0,W),y:R(0,H*.3),l:R(60,150),a:R(.2,.5),sp:R(4,8),life:0})}
+    for(i=this.sh.length-1;i>=0;i--){var h=this.sh[i];h.life+=1;var al=Math.max(0,h.a*(1-h.life/30));
+      X.beginPath();X.moveTo(h.x,h.y);X.lineTo(h.x+h.l,h.y+h.l*.4);X.strokeStyle='rgba(180,200,255,'+al+')';X.lineWidth=1.5;X.stroke();
+      h.x+=h.sp;h.y+=h.sp*.4;if(h.life>30)this.sh.splice(i,1)}
+  }};
+
+  // Ocean
+  T.ocean={render:function(t){
+    var g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,'#031d33');g.addColorStop(.5,'#053f5e');g.addColorStop(1,'#0a5c7a');
+    X.fillStyle=g;X.fillRect(0,0,W,H);
+    var layers=[{y:.5,a:35,f:.006,s:.0012,c:'rgba(6,182,212,.25)'},{y:.55,a:28,f:.009,s:.0018,c:'rgba(14,165,233,.2)'},{y:.6,a:22,f:.013,s:.0022,c:'rgba(56,189,248,.18)'},{y:.68,a:15,f:.018,s:.003,c:'rgba(125,211,252,.12)'}];
+    for(var l=0;l<layers.length;l++){var L=layers[l];X.beginPath();X.moveTo(0,H);
+      for(var x=0;x<=W;x+=3)X.lineTo(x,H*L.y+Math.sin(x*L.f+t*L.s)*L.a+Math.sin(x*L.f*2.3+t*L.s*1.5)*L.a*.3);
+      X.lineTo(W,H);X.closePath();X.fillStyle=L.c;X.fill()}
+    for(var i=0;i<8;i++){var rx=((t*.0003+i*.125)%1)*W,ry=H*.45+Math.sin(t*.001+i)*20,ra=.15+.1*Math.sin(t*.002+i*2);
+      X.beginPath();X.arc(rx,ry,3,0,6.28);X.fillStyle='rgba(186,230,253,'+ra+')';X.fill()}
+  }};
+
+  // Mountain
+  T.mountain={render:function(t){
+    var g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0f0520');g.addColorStop(.3,'#3b1261');g.addColorStop(.55,'#9d3c5c');g.addColorStop(.75,'#dc6b3f');g.addColorStop(1,'#fbbf24');
+    X.fillStyle=g;X.fillRect(0,0,W,H);
+    for(var i=0;i<60;i++){var sx=R(0,W),sy=R(0,H*.35),sa=.3+.5*Math.sin(t*.01+i);
+      X.beginPath();X.arc(sx,sy,.8,0,6.28);X.fillStyle='rgba(255,255,220,'+sa+')';X.fill()}
+    var ml=[{b:.42,a:140,f:.0025,c:'#2d1048'},{b:.55,a:90,f:.004,c:'#1a0830'},{b:.68,a:55,f:.007,c:'#0f0520'}];
+    for(var m=0;m<ml.length;m++){var M=ml[m];X.beginPath();X.moveTo(0,H);
+      for(var x=0;x<=W;x+=2){var y=H*M.b-Math.abs(Math.sin(x*M.f+m+1))*M.a-Math.abs(Math.sin(x*M.f*2.7+m*3+2))*M.a*.35;X.lineTo(x,y)}
+      X.lineTo(W,H);X.closePath();X.fillStyle=M.c;X.fill()}
+    for(i=0;i<3;i++){var cx=((t*.00004+i*.33)%1.2-.1)*W,cy=H*.15+i*25;
+      X.beginPath();X.ellipse(cx,cy,80+i*20,15+i*5,0,0,6.28);X.fillStyle='rgba(255,255,255,.03)';X.fill()}
+  }};
+
+  // Nature
+  T.nature={fl:[],lv:[],init:function(){
+    this.fl=[];for(var i=0;i<40;i++)this.fl.push({x:R(0,W),y:R(0,H),p:R(0,6.28),s:R(.002,.005)});
+    this.lv=[];for(i=0;i<20;i++)this.lv.push({x:R(0,W),y:R(-H,0),sz:R(4,9),rot:R(0,6.28),rs:R(-.02,.02),fs:R(.15,.5),sw:R(20,50),ss:R(.001,.003)});
+  },render:function(t){
+    var g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,'#071a0e');g.addColorStop(.5,'#0a2e14');g.addColorStop(1,'#0d3b1a');
+    X.fillStyle=g;X.fillRect(0,0,W,H);
+    for(var i=0;i<this.fl.length;i++){var f=this.fl[i],a=.15+.6*Math.sin(t*f.s+f.p),fx=f.x+Math.sin(t*.0008+f.p)*25,fy=f.y+Math.cos(t*.0006+f.p)*18;
+      X.beginPath();X.arc(fx,fy,2.5,0,6.28);X.fillStyle='rgba(250,240,100,'+a+')';X.fill();
+      X.beginPath();X.arc(fx,fy,6,0,6.28);X.fillStyle='rgba(250,240,100,'+(a*.15)+')';X.fill()}
+    for(i=0;i<this.lv.length;i++){var l=this.lv[i];l.y+=l.fs;l.rot+=l.rs;
+      if(l.y>H+20){l.y=-20;l.x=R(0,W)}
+      var sx=l.x+Math.sin(t*l.ss)*l.sw;X.save();X.translate(sx,l.y);X.rotate(l.rot);
+      X.beginPath();X.ellipse(0,0,l.sz,l.sz*.45,0,0,6.28);X.fillStyle='rgba(34,197,94,.35)';X.fill();X.restore()}
+  }};
+
+  // Planet
+  T.planet={d:[],orb:[],init:function(){
+    this.d=[];for(var i=0;i<180;i++)this.d.push({x:R(0,W),y:R(0,H),r:R(.3,1.5),p:R(0,6.28),s:R(.005,.02)});
+    this.orb=[{dist:120,sz:10,sp:.0006,c:'#c4b5fd',ph:0},{dist:200,sz:7,sp:.0004,c:'#f0abfc',ph:2},{dist:290,sz:5,sp:.00025,c:'#67e8f9',ph:4}];
+  },render:function(t){
+    X.fillStyle='#0a0518';X.fillRect(0,0,W,H);
+    for(var i=0;i<this.d.length;i++){var d=this.d[i],a=.15+.5*Math.sin(t*d.s+d.p);
+      X.beginPath();X.arc(d.x,d.y,d.r,0,6.28);X.fillStyle='rgba(196,181,253,'+a+')';X.fill()}
+    var cx=W/2,cy=H/2;
+    for(i=0;i<this.orb.length;i++){var o=this.orb[i];
+      X.beginPath();X.ellipse(cx,cy,o.dist,o.dist*.3,0,0,6.28);X.strokeStyle='rgba(167,139,250,.06)';X.lineWidth=1;X.stroke();
+      var ang=t*o.sp+o.ph,ox=cx+Math.cos(ang)*o.dist,oy=cy+Math.sin(ang)*o.dist*.3;
+      X.beginPath();X.arc(ox,oy,o.sz,0,6.28);X.fillStyle=o.c;X.fill()}
+    var pg=X.createRadialGradient(cx-10,cy-10,5,cx,cy,40);pg.addColorStop(0,'#a78bfa');pg.addColorStop(1,'#3b0764');
+    X.beginPath();X.arc(cx,cy,40,0,6.28);X.fillStyle=pg;X.fill();
+    X.beginPath();X.ellipse(cx,cy,70,8,.3,0,6.28);X.strokeStyle='rgba(196,181,253,.15)';X.lineWidth=2;X.stroke();
+  }};
+
+  // Light
+  T.light={pts:[],init:function(){
+    this.pts=[];for(var i=0;i<45;i++)this.pts.push({x:R(0,W),y:R(0,H),vx:(R(0,1)-.5)*.15,vy:(R(0,1)-.5)*.15,r:R(1.5,3)});
+  },render:function(t){
+    X.fillStyle='#f8fafc';X.fillRect(0,0,W,H);
+    var p=this.pts;
+    for(var i=0;i<p.length;i++){p[i].x+=p[i].vx;p[i].y+=p[i].vy;
+      if(p[i].x<0||p[i].x>W)p[i].vx*=-1;if(p[i].y<0||p[i].y>H)p[i].vy*=-1;
+      X.beginPath();X.arc(p[i].x,p[i].y,p[i].r,0,6.28);X.fillStyle='rgba(59,130,246,.06)';X.fill()}
+    for(i=0;i<p.length;i++)for(var j=i+1;j<p.length;j++){
+      var dx=p[i].x-p[j].x,dy=p[i].y-p[j].y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<140){X.beginPath();X.moveTo(p[i].x,p[i].y);X.lineTo(p[j].x,p[j].y);X.strokeStyle='rgba(59,130,246,'+(0.04*(1-d/140))+')';X.lineWidth=1;X.stroke()}}
+  }};
+
+  function loop(t){if(reduceMotion.matches)return;X.clearRect(0,0,W,H);T[cur].render(t);anim=requestAnimationFrame(loop)}
+  function startLoop(){cancelAnimationFrame(anim);if(!reduceMotion.matches)anim=requestAnimationFrame(loop)}
+  function handleMotionChange(){if(reduceMotion.matches){cancelAnimationFrame(anim);X.clearRect(0,0,W,H)}else{resize();startLoop()}}
+  if(reduceMotion.addEventListener)reduceMotion.addEventListener('change',handleMotionChange);
+  else if(reduceMotion.addListener)reduceMotion.addListener(handleMotionChange);
+  function closeThemeMenus(except){
+    document.querySelectorAll('.theme-menu').forEach(function(menu){
+      if(except&&menu===except)return;
+      var toggle=menu.querySelector('.theme-menu-toggle'),list=menu.querySelector('.theme-menu-list');
+      if(toggle)toggle.setAttribute('aria-expanded','false');
+      if(list)list.classList.add('hidden');
+    })
+  }
+  function setThemeMenuExpanded(menu,expanded){
+    var toggle=menu.querySelector('.theme-menu-toggle'),list=menu.querySelector('.theme-menu-list');
+    if(!toggle||!list)return;
+    toggle.setAttribute('aria-expanded',expanded?'true':'false');
+    list.classList.toggle('hidden',!expanded);
+  }
+  var themeColorClasses=['theme-color-starfield','theme-color-ocean','theme-color-mountain','theme-color-nature','theme-color-planet','theme-color-light'];
+  function setThemeColorClass(el,name){
+    themeColorClasses.forEach(function(className){el.classList.remove(className)});
+    el.classList.add('theme-color-'+name);
+  }
+  function syncThemeControls(name){
+    document.querySelectorAll('.theme-btn').forEach(function(b){
+      var active=b.dataset.theme===name;
+      b.classList.toggle('active',active);
+      b.setAttribute('aria-checked',active?'true':'false');
+    });
+    document.querySelectorAll('.theme-preview').forEach(function(preview){
+      setThemeColorClass(preview,name);
+    });
+  }
+  function setTheme(name){
+    document.documentElement.dataset.theme=name;
+    syncThemeControls(name);
+    cur=name;if(T[name].init)T[name].init();
+    try{localStorage.setItem('theme',name)}catch(e){}
+  }
+  document.querySelectorAll('.theme-menu-toggle').forEach(function(toggle){
+    toggle.addEventListener('click',function(event){
+      event.stopPropagation();
+      var menu=this.closest('.theme-menu'),expanded=this.getAttribute('aria-expanded')==='true';
+      closeThemeMenus(menu);
+      setThemeMenuExpanded(menu,!expanded);
+      if(!expanded){
+        var active=menu.querySelector('.theme-btn.active'),first=menu.querySelector('.theme-btn');
+        (active||first).focus();
+      }
+    })
+  });
+  document.querySelectorAll('.theme-btn').forEach(function(b){b.addEventListener('click',function(event){
+    event.stopPropagation();
+    setTheme(this.dataset.theme);
+    var menu=this.closest('.theme-menu'),toggle=menu?menu.querySelector('.theme-menu-toggle'):null;
+    if(menu)setThemeMenuExpanded(menu,false);
+    if(toggle)toggle.focus();
+  })});
+  document.addEventListener('click',function(){closeThemeMenus()});
+  document.addEventListener('keydown',function(event){if(event.key==='Escape')closeThemeMenus()});
+
+  var saved;try{saved=localStorage.getItem('theme')}catch(e){}
+  if(saved&&T[saved])cur=saved;
+  resize();setTheme(cur);startLoop();
+
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){cancelAnimationFrame(anim)}else{startLoop()}});
+
+  var mobBtn=document.getElementById('mob-btn'),mobMenu=document.getElementById('mob-menu');
+  function setMobileMenu(open){
+    mobMenu.classList.toggle('hidden',!open);
+    mobMenu.setAttribute('aria-hidden',open?'false':'true');
+    mobBtn.setAttribute('aria-expanded',open?'true':'false');
+    mobBtn.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+  }
+  mobBtn.addEventListener('click',function(){setMobileMenu(mobMenu.classList.contains('hidden'))});
+  document.querySelectorAll('#mob-menu a').forEach(function(a){a.addEventListener('click',function(){setMobileMenu(false)})});
+
+  var obs=new IntersectionObserver(function(e){e.forEach(function(en){if(en.isIntersecting)en.target.classList.add('visible')})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.fade-in').forEach(function(el){obs.observe(el)});
+})();
+</script>
+</body>
+</html>
