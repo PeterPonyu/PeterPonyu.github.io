@@ -1,5 +1,5 @@
 /* The parts of index.html, resources/index.html and 404.html that are written from data:
-   assets/chain/chain.json (data sets, metrics, methods, sites, steps) and content/home.json (papers, packages, aims).
+   assets/chain/chain.json (data sets, metrics, methods, sites, steps) and content/home.json (areas, papers, packages, aims).
    scripts/sync_public_graph.mjs puts each part between its two markers. */
 
 const SITE = 'https://peterponyu.github.io/';
@@ -17,9 +17,33 @@ export function studies(chain) {
 
 const question = { Clusters: 'Are the groups of cells clear?', '2-D view': 'Do neighbours stay neighbours, on UMAP and on t-SNE?', 'Latent space': 'What shape do the cells take in it?', 'Run time': 'How long does it take?' };
 
-/* ---- the six drawings of the opening */
+const byName = (content) => Object.fromEntries(content.papers.map((p) => [p.name, p]));
+
+/* ---- the opening: the areas of work, and every publication in the row of its theme at the day on which it went online */
+const themes = (content) => content.areas.flatMap((a) => a.themes.map((t) => ({ ...t, kind: a.kind, area: a.id, id: `theme-${slug(t.name)}` })));
+
+export function areas(content) {
+  return content.areas.map((a) => {
+    const n = a.themes.reduce((k, t) => k + t.papers.length, 0);
+    return `<li data-kind="${a.kind}" data-area="${a.id}"><i class="f-well"></i><a href="#theme-${slug(a.themes[0].name)}">${esc(a.name)}</a><b>${n} ${n === 1 ? 'paper' : 'papers'}</b><span>${esc(a.about)}</span></li>`;
+  }).join('\n');
+}
+
+export function map(content) {
+  const paper = byName(content), all = content.papers.map((p) => Date.parse(p.online)), first = Math.min(...all), last = Math.max(...all);
+  const at = (t) => +((t - first) / (last - first)).toFixed(4), years = [];
+  for (let y = new Date(first).getUTCFullYear() + 1; Date.UTC(y, 0, 1) < last; y++) years.push([y, at(Date.UTC(y, 0, 1))]);
+  const well = (p) => { const x = at(Date.parse(p.online)); return `<li style="--x:${x}"${x > .52 ? ' class="back"' : ''}><a href="#${slug(p.name)}"><i class="f-well${p.status || p.role ? ' is-open' : ''}"></i>${esc(p.name)}</a></li>`; };
+  const lane = (t) => `<li class="lane" data-kind="${t.kind}" data-area="${t.area}"><a href="#${t.id}">${esc(t.name)}</a><ul>${t.papers.map((n) => well(paper[n])).join('')}</ul></li>`;
+  return `<ol class="lanes" style="${years.map(([, x], i) => `--y${i + 1}:${x}`).join(';')}">
+<li class="years" aria-hidden="true"><span></span><div>${years.map(([y, x]) => `<b style="--x:${x}">${y}</b>`).join('')}</div></li>
+${themes(content).map(lane).join('\n')}
+</ol>`;
+}
+
+/* ---- the six drawings of the records */
 export function stage(chain, content) {
-  const S = studies(chain), own = content.aims.flatMap((a) => a.methods), paper = Object.fromEntries(content.papers.map((p) => [p.name, p]));
+  const S = studies(chain), own = content.aims.flatMap((a) => a.methods), paper = byName(content);
   const others = Object.entries(chain.methods).filter(([, m]) => !m.own), rna = S.filter((s) => !s.atac).length;
   const next = ['data', 'simulated', 'metrics', 'methods', 'choice', 'code'];
   const label = Object.fromEntries(chain.steps.map((s) => [s.id, s.name]));
@@ -53,10 +77,10 @@ export function stage(chain, content) {
 
   const mark = (href, text) => href ? `<td><a href="${esc(href)}" aria-label="${esc(text)}"><i class="w"></i></a></td>` : '<td></td>';
   const code = `<table class="marks"><thead><tr><td></td><th scope="col">Paper</th><th scope="col">Code</th><th scope="col">Package</th><th scope="col">Site</th></tr></thead><tbody>${own.map((m) => { const p = paper[m]; return `<tr data-m="${esc(m)}"><th scope="row"><a href="#${slug(m)}">${esc(m)}</a></th>${mark(`https://doi.org/${p.doi}`, `${m}, paper`)}${mark(p.repo, `${m}, code`)}${mark(p.pypi, `${m}, package`)}${mark(p.site && SITE + p.site, `${m}, site`)}</tr>`; }).join('')}</tbody></table>`;
-  const sites = content.papers.filter((p) => p.site).length, word = ['no', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+  const sites = own.filter((m) => paper[m].site).length, word = ['no', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
 
   return [
-    panel('data', `${S.length} public data sets`, 'One well is one study from GEO: round for RNA, square for ATAC. The darker the well, the more sites show the study.',
+    panel('data', `${S.length} public data sets`, 'One well is one study from GEO: round for RNA, square for ATAC. The stronger its colour, the more sites show the study.',
       wells + '<p class="read" aria-live="polite">Pick a well to read the study.</p>', a('resources/?step=data', `Search all ${S.length}`)),
     panel('simulated', `${chain.simulated} simulated runs`, 'Each run is 500 cells with a known continuity, from separate groups (0) to one path (1).<span> Drawn here: a linear, a branching and a cyclic series, every seventh cell.</span>',
       '<div class="runs" role="img" aria-label="Cells of three simulated series: a line, a branching path and a ring"></div><div class="dial"><label for="c">Continuity</label><output for="c">0.00</output><input id="c" class="f-slider" type="range" min="0" max="19" value="0"></div>',
@@ -67,37 +91,31 @@ export function stage(chain, content) {
       compared + mine(true) + '<p class="read" aria-live="polite">Pick a well to read its name.</p>', a('resources/?step=methods', 'All methods')),
     panel('choice', 'Choosing a method', `Five aims lead to the ${own.length} methods. AutoSelect on SCPortal shows, with made-up scores, how the question changes the order.`,
       aims + mine(true), a(`${SITE}scportal/autoselect/`, 'Open SCPortal AutoSelect')),
-    panel('code', `${content.papers.length} papers, with code and packages`, `Every mark is a link. ${word[sites] || sites} of the methods have a site of their own.`,
+    panel('code', `${own.length} methods, each with paper, code and package`, `Every mark is a link. ${word[sites] || sites} of the methods have a site of their own.`,
       code, a('#pubs', 'Titles, journals and authors')),
   ].join('\n');
 }
 
-/* ---- papers and packages: one row per method, by year; then the packages without an article */
+/* ---- papers and packages: one row per paper, by theme; then the packages without an article */
 const STEPS = ['data', 'simulated', 'metrics', 'methods', 'choice', 'code'];
 const authors = (s) => esc(s).replace(/\p{Lu}[\p{L}-]*, \p{Lu}\.(?:\^.*?\^)?/gu, '<span>$&</span>').replace(/Fu, Z\./, '<b>Fu, Z.</b>').replace(/\^(.*?)\^/g, '<sup>$1</sup>');
 const pip = (name) => `<span class="pip"><code>pip install ${esc(name)}</code></span>`;
 const plainLink = (href, text, label) => `<a href="${esc(href)}"${label ? ` aria-label="${esc(label)}"` : ''}>${esc(text)}</a>`;
+const month = (day) => new Date(day).toLocaleDateString('en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const doiLink = (doi) => plainLink(`https://doi.org/${doi}`, `doi:${doi}`);
 
-/* the steps to which the sites of a method add records */
-export function stepsOf(chain, name) {
-  const sites = Object.keys(chain.sites).filter((s) => chain.methods[name]?.[s]);
-  return STEPS.filter((id) => id === 'methods' || id === 'code' || sites.some((s) => chain.held[id]?.[s] || chain.steps.find((x) => x.id === id).pages.some(([w]) => w === s)));
-}
-
-export function papers(chain, content) {
-  const name = Object.fromEntries(chain.steps.map((s) => [s.id, s.name.toLowerCase()]));
+export function papers(content) {
+  const paper = byName(content);
   const row = (p) => {
-    const adds = stepsOf(chain, p.name);
-    return `<article class="paper" id="${slug(p.name)}">
-  <div class="what"><h4>${esc(p.name)}</h4><p class="adds">${STEPS.map((id) => `<i data-kind="${id}" class="f-well${adds.includes(id) ? '' : ' is-open'}"></i>`).join('')}<span class="hide">Adds to: ${adds.map((id) => name[id]).join(', ')}</span></p></div>
-  <div class="work"><p class="title">${plainLink(`https://doi.org/${p.doi}`, p.title).replace(/sc\w+-seq/g, '<span>$&</span>')}</p><p class="by">${authors(p.authors)}</p></div>
-  <div class="in"><p><b>${esc(p.journal)}</b>${p.volume ? ` ${esc(p.volume)}` : ''}</p><p class="ids">${plainLink(`https://doi.org/${p.doi}`, `doi:${p.doi}`)}${p.also.map(([t, h]) => ' ' + plainLink(h, t, `${t}, ${p.name}`)).join('')}</p></div>
-  <div class="run">${pip(p.pip)}<p>${plainLink(p.repo, 'Code', `Code of ${p.name}`)}${plainLink(p.pypi, 'PyPI', `${p.name} on PyPI`)}${p.site ? plainLink(SITE + p.site, 'Site', `Site of ${p.name}`) : ''}</p></div>
+    const title = esc(p.title).replace(/sc\w+-seq/g, '<span>$&</span>'), n = p.name;
+    const links = [[p.repo, 'Code', `Code of ${n}`], [p.pypi, 'PyPI', `${n} on PyPI`], [p.site && SITE + p.site, 'Site', `Site of ${n}`], [p.archive, 'Archive', `Archive of ${n} on Zenodo`]].filter(([href]) => href);
+    return `<article class="paper" id="${slug(n)}">
+  <div class="work"><h4>${esc(n)}</h4><p class="title">${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">${title}</a>` : title}</p><p class="by">${authors(p.authors)}</p></div>
+  <div class="in"><p><b>${esc(p.journal)}</b>${p.volume ? ` <span class="vol">${esc(p.volume)}</span>` : ''}</p><p class="ids">${p.doi ? `<span>${month(p.online)}</span>` : '<span>Accepted, not online yet</span>'}${p.also.map(([t, h]) => ' ' + plainLink(h, t, `${t}, ${n}`)).join('')}${p.doi ? ' ' + doiLink(p.doi) : ''}</p></div>
+  <div class="run">${p.pip ? pip(p.pip) : ''}${links.length ? `<p>${links.map((l) => plainLink(...l)).join('')}</p>` : ''}</div>
 </article>`;
   };
-  const years = [...new Set(content.papers.map((p) => p.year))].sort((a, b) => b - a);
-  const group = (title, rows) => `<div class="group"><h3>${title}</h3><div>\n${rows.join('\n')}\n</div></div>`;
-  return years.map((y) => group(y, content.papers.filter((p) => p.year === y).map(row))).join('\n');
+  return themes(content).map((t) => `<section class="group" id="${t.id}" data-kind="${t.kind}"><div class="theme"><h3>${esc(t.name)}</h3><p>${esc(t.question)}</p></div><div>\n${t.papers.map((n) => row(paper[n])).join('\n')}\n</div></section>`).join('\n');
 }
 
 /* the packages without an article are read from the list of sites; one that has no text in content/home.json shows with its name and link */
@@ -106,11 +124,12 @@ export function packages(chain, content) {
   const rows = Object.entries(chain.sites).filter(([s]) => isPackage(chain, s)).map(([s, [name, path]]) => {
     const p = text[s] || {};
     return `<div class="paper more" id="${slug(name)}">
-  <h4>${esc(name)}</h4><p>${esc(p.line || '')}</p>
+  <div class="work"><h4>${esc(name)}</h4><p>${esc(p.line || '')}</p></div>
+  <div class="in">${p.preprint ? `<p><b>bioRxiv</b> preprint</p><p class="ids">${doiLink(p.preprint)}</p>` : ''}</div>
   <div class="run">${p.pip ? pip(p.pip) : ''}<p>${p.repo ? plainLink(p.repo, 'Code', `Code of ${name}`) : ''}${p.pypi ? plainLink(p.pypi, 'PyPI', `${name} on PyPI`) : ''}${plainLink(SITE + path, 'Site', `Site of ${name}`)}</p></div>
 </div>`;
   });
-  return `<div class="group"><h3>More<small>packages without an article</small></h3><div>\n${rows.join('\n')}\n</div></div>`;
+  return `<section class="group" id="more-software" data-kind="data"><div class="theme"><h3>More software</h3><p>Packages without a journal article.</p></div><div>\n${rows.join('\n')}\n</div></section>`;
 }
 const stepsWith = (chain, s) => chain.steps.filter((x) => x.pages.some(([w]) => w === s)).length;
 const recordsOn = (chain, s) => ['data', 'metrics', 'methods'].flatMap((k) => Object.values(chain[k])).filter((e) => e[s]).length;
@@ -161,22 +180,23 @@ export function index(chain, content) {
   const at = chain.steps.find((x) => x.id === 'simulated').pages;
   const runs = content.simulated.map((r) => `<tr data-s="${at.map(([s]) => s).join(' ')}" data-n="${r.runs}">${told(r.name, r.about)}<td class="sort">${r.runs} runs</td><td colspan="${n}">${out(at.map(([s, path]) => [site(s), up + path]))}</td></tr>`);
   const metrics = Object.values(chain.metrics).map((m) => `<tr data-s="${on(m)}">${wide(m.name)}<td class="sort">${esc(m.family)}</td>${wells(m, m.name)}</tr>`);
-  const own = [...content.papers].sort((a, b) => by(a.name, b.name)).map((p) => {
+  const own = content.papers.filter((p) => chain.methods[p.name]).sort((a, b) => by(a.name, b.name)).map((p) => {
     const m = chain.methods[p.name], page = Object.keys(chain.sites).find((s) => m[s] && !cols.includes(s));
     return `<tr data-s="${on(m)}" data-own data-t="${esc(`${p.title} ${p.journal} ${p.doi}`)}" id="${slug(p.name)}">${told(p.name, p.line, out([['Paper', m.own.paper], ['Code', m.own.repo], ['Package', m.own.package], ['Manual', m.own.docs], ['Site', page && up + m[page]]]))}<td class="sort">Zeyu Fu, ${p.year}</td>${wells(m, p.name)}</tr>`;
   });
+  const written = content.papers.filter((p) => !chain.methods[p.name]).sort((a, b) => by(a.name, b.name)).map((p) => `<tr data-s="" data-t="${esc(`${p.title} ${p.journal} ${p.doi}`)}" id="${slug(p.name)}">${told(p.name, p.line, out([['Paper', p.doi && `https://doi.org/${p.doi}`], ['Code', p.repo], ['Site', p.site && up + p.site], ['Archive', p.archive]]))}<td class="sort">${esc(p.journal)}, ${p.status || p.year}</td><td colspan="${n}"></td></tr>`);
   const others = Object.entries(chain.methods).filter(([, m]) => !m.own).sort(([a], [b]) => by(a, b)).map(([name, m]) => `<tr data-s="${on(m)}">${wide(name)}<td class="sort">${esc(m.group)}</td>${wells(m, name)}</tr>`);
   const more = Object.entries(chain.sites).filter(([s]) => isPackage(chain, s)).map(([s, [name, path]]) => { const p = content.packages.find((x) => x.site === s) || {}; return `<tr data-s="">${told(name, p.line || '', out([['Code', p.repo], ['Package', p.pypi], ['Site', up + path]]))}<td class="sort">Package</td><td colspan="${n}"></td></tr>`; });
 
   const sum = content.simulated.reduce((k, r) => k + r.runs, 0); if (sum !== chain.simulated) throw new Error(`content/home.json lists ${sum} simulated runs, chain.json ${chain.simulated}.`);
-  const part = (id, name, count, rows) => `<tbody data-step="${id}" data-kind="${id === 'packages' ? 'code' : id}"><tr class="part"><th scope="rowgroup" colspan="${3 + n}"><h2>${name} <b>${count}</b></h2></th></tr>\n${rows.join('\n')}\n</tbody>`;
+  const part = (id, name, count, rows) => `<tbody data-step="${id}" data-kind="${id === 'packages' || id === 'written' ? 'code' : id}"><tr class="part"><th scope="rowgroup" colspan="${3 + n}"><h2>${name} <b>${count}</b></h2></th></tr>\n${rows.join('\n')}\n</tbody>`;
   const organisms = [...S.reduce((m, s) => m.set(s.organism, (m.get(s.organism) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1]);
   /* two sites with the same studies count as one here */
   const both = (a, b) => S.filter((s) => s[a] && s[b]).length, one = cols.filter((a, i) => !cols.slice(0, i).some((b) => both(a, b) === both(a, a) && both(a, b) === both(b, b)));
   const name = (s) => esc(content.shared?.[s] || head(s)), most = Math.max(...one.map((a) => both(a, a))), some = S.filter((s) => one.filter((a) => s[a]).length > 1).length;
   return {
     INDEX_TABLE: `<table class="all"><thead><tr><th scope="col">Record</th><th scope="col">Title</th><th scope="col">Kind</th>${cols.map((s) => `<th scope="col"><a href="${up}${chain.sites[s][1]}">${head(s)}</a></th>`).join('')}</tr></thead>
-${[part('data', 'Data sets', S.length, data), part('simulated', 'Simulated trajectories', chain.simulated, runs), part('metrics', 'Metrics', metrics.length, metrics), part('methods', 'Methods', own.length + others.length, [...own, ...others]), part('packages', 'Further packages', more.length, more)].join('\n')}
+${[part('data', 'Data sets', S.length, data), part('simulated', 'Simulated trajectories', chain.simulated, runs), part('metrics', 'Metrics', metrics.length, metrics), part('methods', 'Methods', own.length + others.length, [...own, ...others]), part('written', 'Other publications', written.length, written), part('packages', 'Further packages', more.length, more)].join('\n')}
 </table>`,
     INDEX_ORGANISMS: organisms.map(([o, k]) => `<option value="${esc(o)}">${esc(o)} (${k})</option>`).join(''),
     INDEX_SITES: cols.map((s) => `<option value="${s}">${esc(site(s))}</option>`).join(''),

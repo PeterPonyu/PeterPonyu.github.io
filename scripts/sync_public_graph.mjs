@@ -134,11 +134,16 @@ const fill = (html, name, body, inline = false) => {
 const { papers } = content;
 const software = papers.filter((paper) => paper.pip && paper.pypi);
 let homepage = fs.readFileSync(homepagePath, 'utf8');
+const placed = content.areas.flatMap((area) => area.themes.flatMap((theme) => theme.papers));
+assert(placed.length === papers.length && papers.every((paper) => placed.includes(paper.name)), 'Every paper of content/home.json stands in one theme.');
 homepage = fill(homepage, 'HOMEPAGE_PUBLICATION_COUNT', papers.length, true);
+homepage = fill(homepage, 'HOMEPAGE_MAP_COUNT', papers.length, true);
 homepage = fill(homepage, 'HOMEPAGE_SOFTWARE_COUNT', software.length, true);
 homepage = fill(homepage, 'HOMEPAGE_SITE_COUNT', pages.recordSites(chain).length, true);
+homepage = fill(homepage, 'RESEARCH_AREAS', pages.areas(content));
+homepage = fill(homepage, 'PUBLICATION_MAP', pages.map(content));
 homepage = fill(homepage, 'STAGE', pages.stage(chain, content));
-homepage = fill(homepage, 'PUBLICATION_LIST', pages.papers(chain, content));
+homepage = fill(homepage, 'PUBLICATION_LIST', pages.papers(content));
 homepage = fill(homepage, 'PACKAGE_LIST', pages.packages(chain, content));
 homepage = fill(homepage, 'PUBLIC_GRAPH_SITES', pages.sites(chain, content, manifest));
 homepage = fill(homepage, 'PUBLIC_GRAPH_OTHER', pages.otherSites(chain, content, manifest));

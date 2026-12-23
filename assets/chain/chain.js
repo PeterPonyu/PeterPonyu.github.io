@@ -74,7 +74,7 @@
       const more = kind === 'data' ? link('https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=' + key, 'GEO') : '';
       if (others.length) also = `<div class="also" style="--k:var(--${kind})"><b>${esc(e.name || key)}</b><span>This ${kinds[kind]} is also shown here:</span>${others.map((s) => link(e[s], c.sites[s][0])).join('')}${more}</div>`;
     }
-    const total = {data: Object.keys(c.data).length, simulated: c.simulated, metrics: Object.keys(c.metrics).length, methods: Object.keys(c.methods).length, code: Object.values(c.methods).filter((m) => m.own).length};
+    const total = {data: Object.keys(c.data).length, simulated: c.simulated, metrics: Object.keys(c.metrics).length, methods: Object.keys(c.methods).length, code: c.publications};
     box.innerHTML = `<style>${css}</style><nav class="${dark() ? 'dark' : ''}" aria-label="How the public sites connect"><div class="in">
       <div class="top"><h2>From the data to the code: one set of public records on every site</h2>${link('resources/', 'Search all data sets, metrics and methods')}</div>${also}
       <ol>${c.steps.map((s) => `<li style="--k:var(--${s.id})"${s.id === step ? ' class="on"' : ''}><strong>${total[s.id] || '?'}</strong><b>${esc(s.name)}</b><span>${esc(s.about || s.note)}</span>${s.pages.map(([w, path, name, note]) =>

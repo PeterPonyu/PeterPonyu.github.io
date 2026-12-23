@@ -72,12 +72,22 @@ const paperRows = marked(homepage, 'PUBLICATION_LIST').split('<article class="pa
 assert(number('HOMEPAGE_PUBLICATION_COUNT') === content.papers.length && paperRows.length === content.papers.length, 'The number of papers and the rows of the list differ.');
 assert(number('HOMEPAGE_SOFTWARE_COUNT') === paperRows.filter((html) => html.includes('<code>pip install ')).length, 'The number of packages and the install commands differ.');
 assert(number('HOMEPAGE_SITE_COUNT') === count(marked(homepage, 'PUBLIC_GRAPH_SITES'), /<tr data-site=/g), 'The number of sites and the rows of the table differ.');
-for (const [place, paper] of content.papers.entries()) {
-  const own = chain.methods[paper.name]?.own ?? {};
-  assert(own.paper === `https://doi.org/${paper.doi}` && own.repo === paper.repo && own.package === paper.pypi, `content/home.json and chain.json differ for ${paper.name}.`);
-  const html = paperRows.find((text) => text.includes(`https://doi.org/${paper.doi}"`)) ?? '';
-  for (const url of [paper.repo, paper.pypi, ...(paper.site ? [`https://peterponyu.github.io/${paper.site}`] : [])]) assert(hasExactHref(html, url), `The row of paper ${place + 1} (${paper.name}) must link to ${url}.`);
+const themes = content.areas.flatMap((area) => area.themes), placed = themes.flatMap((theme) => theme.papers), map = marked(homepage, 'PUBLICATION_MAP');
+assert(number('HOMEPAGE_MAP_COUNT') === content.papers.length, 'The number of papers above the map and the rows of the list differ.');
+assert(chain.publications === content.papers.length, 'chain.json states another number of publications; the strip on the other sites shows it.');
+assert(placed.length === content.papers.length && new Set(placed).size === placed.length, 'Every paper must stand in one theme.');
+assert(count(map, /<li class="lane"/g) === themes.length && count(marked(homepage, 'PUBLICATION_LIST'), /<section class="group"/g) === themes.length, 'The map and the list must show every theme.');
+for (const [place, name] of placed.entries()) {
+  const paper = content.papers.find((entry) => entry.name === name), own = chain.methods[name]?.own;
+  assert(paper, `The themes name an unknown paper: ${name}.`);
+  assert(paper.doi || paper.status === 'accepted', `${name} needs its DOI, or the status accepted.`);
+  if (own) assert(own.paper === `https://doi.org/${paper.doi}` && own.repo === paper.repo && own.package === paper.pypi, `content/home.json and chain.json differ for ${name}.`);
+  const html = paperRows[place] ?? '', id = html.match(/^ id="([^"]+)"/)?.[1];
+  assert(html.includes(`<h4>${name}</h4>`) && map.includes(`href="#${id}"`), `The map and the list must show ${name} in the same order.`);
+  const links = [paper.doi && `https://doi.org/${paper.doi}`, paper.repo, paper.pypi, paper.archive, paper.site && `https://peterponyu.github.io/${paper.site}`];
+  for (const url of links.filter(Boolean)) assert(hasExactHref(html, url), `The row of ${name} must link to ${url}.`);
 }
+for (const [name, method] of Object.entries(chain.methods)) if (method.own) assert(placed.includes(name), `The list of papers must show the method ${name}.`);
 
 // the index shows every record of chain.json with every address of it
 const rows = marked(index, 'INDEX_TABLE');
@@ -117,7 +127,7 @@ for (const [name, html] of Object.entries({ ...pages, 'sitemap.xml': sitemap }))
 }
 
 // addresses inside the home page that other pages and bookmarks use
-for (const id of ['pubs', 'soft', 'apps', 'about', 'contact', 'journey', 'focus', 'routes', 'edit-maps', 'ai-usage']) {
+for (const id of ['pubs', 'soft', 'records', 'apps', 'about', 'contact', 'journey', 'focus', 'routes', 'edit-maps', 'ai-usage']) {
   assert(count(homepage, new RegExp(`\\bid="${id}"`, 'g')) === 1, `Homepage must keep the address #${id}.`);
 }
 

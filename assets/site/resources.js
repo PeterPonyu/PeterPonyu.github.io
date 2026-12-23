@@ -7,7 +7,7 @@
   const parts = $$('tbody', table).map((body) => ({ step: body.dataset.step, body, rows: $$('tr:not(.part)', body).map((tr) => ({ tr, step: body.dataset.step, own: 'own' in tr.dataset, n: +tr.dataset.n || 1, text: plain([...tr.cells].filter((c) => !c.matches('td:nth-child(n+3):not(.sort)')).map((c) => c.textContent).join(' ') + ' ' + (tr.dataset.t || '')) })) }));
   const rows = parts.flatMap((p) => p.rows), studies = parts.find((p) => p.step === 'data').rows, full = new Set(), state = { q: '', step: '', assay: '', organism: '', site: '' };
   const first = { data: 12, methods: 13 };                                  // so many rows until something is asked for
-  const inStep = (r, s) => !s || (s === 'papers' ? r.own || r.step === 'packages' : r.step === s), size = (list) => list.reduce((n, r) => n + r.n, 0);
+  const inStep = (r, s) => !s || (s === 'papers' ? r.own || r.step === 'written' || r.step === 'packages' : r.step === s), size = (list) => list.reduce((n, r) => n + r.n, 0);
   const el = (tag, props) => Object.assign(document.createElement(tag), props);
 
   function draw() {
@@ -26,7 +26,7 @@
     for (const b of steps) { const s = b.dataset.step, n = size(fits.filter((r) => inStep(r, s))); if (s) { $('b', b).textContent = n; b.disabled = !n && s !== state.step; } b.setAttribute('aria-pressed', String(s === state.step)); }
     const asked = narrowed || !!state.step, gse = state.q.trim().match(/^gse\d+$/i)?.[0].toUpperCase();
     document.documentElement.classList.toggle('asked', asked); clear.hidden = !asked; $('.try').hidden = asked; said.parentElement.hidden = !asked; table.hidden = !shown.size;
-    const text = Object.entries({ data: ['data set', 'data sets'], simulated: ['simulated run', 'simulated runs'], metrics: ['metric', 'metrics'], methods: ['method', 'methods'], packages: ['package', 'packages'] }).map(([s, w]) => [size([...shown].filter((r) => r.step === s)), w]).filter(([n]) => n).map(([n, w]) => `${n} ${w[+(n !== 1)]}`).join(', ');
+    const text = Object.entries({ data: ['data set', 'data sets'], simulated: ['simulated run', 'simulated runs'], metrics: ['metric', 'metrics'], methods: ['method', 'methods'], written: ['other publication', 'other publications'], packages: ['package', 'packages'] }).map(([s, w]) => [size([...shown].filter((r) => r.step === s)), w]).filter(([n]) => n).map(([n, w]) => `${n} ${w[+(n !== 1)]}`).join(', ');
     said.replaceChildren(...(shown.size ? [asked ? text : ''] : gse ? [`${gse} is not among the ${studies.length} studies. `, el('a', { href: 'https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=' + gse, textContent: 'Open it on GEO' })] : [words.length > 1 ? `No record contains all these words (${words.map((w) => `${w} ${rows.filter((r) => r.text.includes(w)).length}`).join(', ')}).` : 'No record matches.']));
     mark(words, [...shown].filter((r) => !r.tr.hidden).slice(0, 80));
     const keys = [...shown].filter((r) => r.step === 'data').map((r) => r.tr.id); wells(keys.length === studies.length ? undefined : keys, asked);

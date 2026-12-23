@@ -1,4 +1,18 @@
-/* The opening of the home page. Six words of the sentence are six steps; each has a drawing in the stage.
+/* The opening: a paper under the pointer or in focus tells its title, an area lights its lanes. */
+(() => {
+  const $$ = (s, e = document) => [...e.querySelectorAll(s)], map = document.querySelector('.map'); if (!map) return;
+  const read = map.querySelector('.read'), hint = read.textContent, lanes = $$('.lane', map);
+  const tell = (a) => {
+    const row = a && document.querySelector(a.hash); if (!row) { read.textContent = hint; return; }
+    const b = document.createElement('b'), t = document.createElement('span'); b.textContent = row.querySelector('.in b').textContent; t.append(b, `, ${row.querySelector('.ids span').textContent.replace('Accepted', 'accepted')}. ${row.querySelector('.title').textContent}.`); read.replaceChildren(t);
+  };
+  $$('.lane li a', map).forEach((a) => { a.addEventListener('pointerenter', () => tell(a)); a.addEventListener('focus', () => tell(a)); });
+  map.addEventListener('pointerleave', () => tell()); map.addEventListener('focusout', (e) => { if (!map.contains(e.relatedTarget)) tell(); });
+  const light = (area) => { map.classList.toggle('lit', !!area); lanes.forEach((l) => l.classList.toggle('on', l.dataset.area === area)); };
+  $$('.areas li[data-area]').forEach((li) => { for (const [on, off] of [['pointerenter', 'pointerleave'], ['focusin', 'focusout']]) { li.addEventListener(on, () => light(li.dataset.area)); li.addEventListener(off, () => light()); } });
+})();
+
+/* The records. Six words of the sentence are six steps; each has a drawing in the stage.
    Every drawing is ordinary HTML that keeps the places of its wells (class w). One canvas draws 214 wells, one for each public study,
    and moves them from the places of one drawing to the places of the next. Without this script all six drawings stand below each other. */
 (() => {
@@ -75,10 +89,9 @@
   }
   const copy = (a, b) => { for (const k of ['x', 'y', 'r', 'q', 'c', 'dup']) b[k].set(a[k]); b.of = a.of && [...a.of]; };
 
-  function fly(done, first) {
+  function fly(done) {
     cancelAnimationFrame(raf); copy(now, from);
-    const T = 640, S = first ? 420 : 230, t0 = performance.now();
-    if (first) for (let i = 0; i < N; i++) { from.x[i] = to.x[i]; from.y[i] = to.y[i]; from.r[i] = 0; from.q[i] = to.q[i]; from.c.set(to.c.subarray(i * 3, i * 3 + 3), i * 3); wait[i] = (to.x[i] / stage.clientWidth + to.y[i] / stage.clientHeight) / 2; }
+    const T = 640, S = 230, t0 = performance.now();
     const end = () => { copy(to, now); paint(now, true); done?.(); };
     if (still.matches) return end();
     const tick = (t) => {
@@ -118,7 +131,7 @@
       fade.forEach((e) => e.animate([{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: 1 }], 460));
     }
     if (step === 'data') plateColumns();
-    const s = spots(step); if (s.length) { if (first) { s.forEach((v, i) => put(to, i, v, 0)); } else aim(s); fly(step === 'simulated' ? play : null, first); }
+    const s = spots(step), done = step === 'simulated' ? play : null; if (s.length) { if (first) { s.forEach((v, i) => put(to, i, v, 0)); copy(to, now); paint(now, true); done?.(); } else { aim(s); fly(done); } }
     if (focus) $('#h-' + step).focus({ preventScroll: true });
   }
 

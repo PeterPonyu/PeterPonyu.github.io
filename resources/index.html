@@ -28,8 +28,8 @@
 <header class="f-head"><div class="f-wrap">
   <a class="f-brand" href="../"><img src="../assets/family/marks/home.svg" alt="" width="30" height="30">Zeyu Fu</a>
   <nav class="f-nav" aria-label="Site">
-    <a href="../#pubs">Papers<span> and packages</span></a>
-    <a href="../#apps">Sites</a>
+    <a href="../#pubs"><span>Publications</span><b>Papers</b></a>
+    <a href="../#records">Data<span> and sites</span></a>
     <a href="./" aria-current="page">Index<span> of all records</span></a>
     <a href="../#focus">Science for AI</a>
     <a href="../#contact">Contact</a>
@@ -41,7 +41,7 @@
 <h1>Find a data set, a metric or a method</h1>
 <div class="tool">
   <div class="ask">
-    <p class="f-lead">All records of the public single-cell sites in one list. A well opens the record on the site named above it; a GSE number opens GEO.</p>
+    <p class="f-lead">All records of the public single-cell sites and all publications in one list. A well opens the record on the site named above it; a GSE number opens GEO.</p>
     <div class="place"><search class="seek"><div class="f-wrap">
       <div class="f-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="q" type="search" placeholder="GSE number, metric, method, word" aria-label="Search all records" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><kbd aria-hidden="true">/</kbd></div>
       <p class="try">Try <a href="?q=GSE115571">GSE115571</a> <a href="?q=microglia">microglia</a> <a href="?q=zebrafish">zebrafish</a> <a href="?q=silhouette">silhouette</a> <a href="?q=scVI">scVI</a></p>
@@ -53,7 +53,7 @@
       <button type="button" data-step="simulated" data-kind="simulated" aria-pressed="false"><i class="f-well"></i>Simulated <b></b></button>
       <button type="button" data-step="metrics" data-kind="metrics" aria-pressed="false"><i class="f-well"></i>Metrics <b></b></button>
       <button type="button" data-step="methods" data-kind="methods" aria-pressed="false"><i class="f-well"></i>Methods <b></b></button>
-      <button type="button" data-step="papers" data-kind="code" aria-pressed="false"><i class="f-well"></i>Packages<span> and papers</span> <b></b></button>
+      <button type="button" data-step="papers" data-kind="code" aria-pressed="false"><i class="f-well"></i>Papers<span> and packages</span> <b></b></button>
     </div>
     <div class="picks">
       <select id="assay" class="f-select" aria-label="Assay"><option value="">RNA and ATAC</option><option value="rna">RNA</option><option value="atac">ATAC</option></select>
@@ -383,6 +383,14 @@
 <tr data-s="cards atlas gahib"><th scope="row" colspan="2">TAG</th><td class="sort">Graph encoder</td><td></td><td></td><td></td><td><a href="../scccvgben-next/methods/TAG/" aria-label="TAG on scCCVGBen cards"><i class="f-well"></i><span>scCCVGBen cards</span></a></td><td><a href="../scCCVGBen/methods/tag/" aria-label="TAG on scCCVGBen atlas"><i class="f-well"></i><span>atlas</span></a></td><td><a href="../gahib-site/methods/" aria-label="TAG on GAHIB"><i class="f-well"></i><span>GAHIB</span></a></td></tr>
 <tr data-s="laior mccvae cards atlas gahib"><th scope="row" colspan="2">TC-VAE</th><td class="sort">Regularized VAE</td><td></td><td><a href="../liora-ui/models/tcvae/" aria-label="TC-VAE on LAIOR Benchmarks"><i class="f-well"></i><span>LAIOR</span></a></td><td><a href="../MCCVAE/models/" aria-label="TC-VAE on MCCVAE portal"><i class="f-well"></i><span>MCCVAE</span></a></td><td><a href="../scccvgben-next/methods/TC/" aria-label="TC-VAE on scCCVGBen cards"><i class="f-well"></i><span>scCCVGBen cards</span></a></td><td><a href="../scCCVGBen/methods/tc/" aria-label="TC-VAE on scCCVGBen atlas"><i class="f-well"></i><span>atlas</span></a></td><td><a href="../gahib-site/methods/" aria-label="TC-VAE on GAHIB"><i class="f-well"></i><span>GAHIB</span></a></td></tr>
 <tr data-s="mccvae cards atlas gahib"><th scope="row" colspan="2">Truncated SVD</th><td class="sort">Classical</td><td></td><td></td><td><a href="../MCCVAE/models/" aria-label="Truncated SVD on MCCVAE portal"><i class="f-well"></i><span>MCCVAE</span></a></td><td><a href="../scccvgben-next/methods/TSVD/" aria-label="Truncated SVD on scCCVGBen cards"><i class="f-well"></i><span>scCCVGBen cards</span></a></td><td><a href="../scCCVGBen/methods/tsvd/" aria-label="Truncated SVD on scCCVGBen atlas"><i class="f-well"></i><span>atlas</span></a></td><td><a href="../gahib-site/methods/" aria-label="Truncated SVD on GAHIB"><i class="f-well"></i><span>GAHIB</span></a></td></tr>
+</tbody>
+<tbody data-step="written" data-kind="code"><tr class="part"><th scope="rowgroup" colspan="9"><h2>Other publications <b>6</b></h2></th></tr>
+<tr data-s="" data-t="Calibration gains from added dispersion need not carry over to marker recovery in single-cell count decoders PeerJ Computer Science " id="count-decoders"><th scope="row">Count decoders</th><td>Compares the dispersion of count decoders at fixed means: calibration, energy distance and marker recall.<p class="out"><a href="https://github.com/PeterPonyu/HetCLOP-site">Code</a><a href="../HetCLOP-site/">Site</a><a href="https://doi.org/10.5281/zenodo.21524011">Archive</a></p></td><td class="sort">PeerJ Computer Science, accepted</td><td colspan="6"></td></tr>
+<tr data-s="" data-t="A fixed-panel audit of motif-accessibility alignment in single-cell RNA foundation-model gene graphs Array 10.1016/j.array.2026.101566" id="gene-graph-audit"><th scope="row">Gene-graph audit</th><td>Tests whether gene graphs from RNA foundation models agree with open chromatin and sequence motifs.<p class="out"><a href="https://doi.org/10.1016/j.array.2026.101566">Paper</a><a href="https://github.com/PeterPonyu/scfm-reg-audit">Code</a><a href="https://doi.org/10.5281/zenodo.21724336">Archive</a></p></td><td class="sort">Array, 2026</td><td colspan="6"></td></tr>
+<tr data-s="" data-t="A reliability contract for zero-shot novel-cell-type scoring across single-cell atlases Array 10.1016/j.array.2026.101521" id="novel-cell-type-scores"><th scope="row">Novel-cell-type scores</th><td>What has to be reported together with a score that calls a cell type new.<p class="out"><a href="https://doi.org/10.1016/j.array.2026.101521">Paper</a><a href="https://github.com/PeterPonyu/sc-novelty-reliability">Code</a><a href="https://doi.org/10.5281/zenodo.22224023">Archive</a></p></td><td class="sort">Array, 2026</td><td colspan="6"></td></tr>
+<tr data-s="" data-t="Angle-aware conformal certification for oriented object detection in optical aerial imagery Pattern Recognition 10.1016/j.patcog.2026.115454" id="rotcert"><th scope="row">RotCert</th><td>Guaranteed error bounds for rotated boxes around ships, vehicles and tanks in aerial images.<p class="out"><a href="https://doi.org/10.1016/j.patcog.2026.115454">Paper</a><a href="https://github.com/PeterPonyu/rotcert">Code</a><a href="../rotcert/">Site</a><a href="https://doi.org/10.5281/zenodo.21392292">Archive</a></p></td><td class="sort">Pattern Recognition, 2026</td><td colspan="6"></td></tr>
+<tr data-s="" data-t="Mitochondrial serine catabolism safeguards maintenance of the hematopoietic stem cell pool in homeostasis and injury Cell Stem Cell 10.1016/j.stem.2024.07.009" id="serine-metabolism"><th scope="row">Serine metabolism</th><td>Serine from the diet protects blood stem cells from ferroptosis, at rest and after irradiation.<p class="out"><a href="https://doi.org/10.1016/j.stem.2024.07.009">Paper</a></p></td><td class="sort">Cell Stem Cell, 2024</td><td colspan="6"></td></tr>
+<tr data-s="" data-t="Two locked operators report mixed-spot TME composition on CosMx carcinomas Frontiers in Genetics 10.3389/fgene.2026.1981011" id="spgd-tme"><th scope="row">SPGD-TME</th><td>Estimates which cell types share a patch of tumour tissue, and says when the answer can be reported.<p class="out"><a href="https://doi.org/10.3389/fgene.2026.1981011">Paper</a><a href="../SPGD-TME-site/">Site</a><a href="https://doi.org/10.5281/zenodo.22759792">Archive</a></p></td><td class="sort">Frontiers in Genetics, 2026</td><td colspan="6"></td></tr>
 </tbody>
 <tbody data-step="packages" data-kind="code"><tr class="part"><th scope="rowgroup" colspan="9"><h2>Further packages <b>4</b></h2></th></tr>
 <tr data-s=""><th scope="row">MoCoO</th><td>Count VAE in PyTorch for single-cell embeddings, with optional momentum contrast and neural ODE heads.<p class="out"><a href="https://github.com/PeterPonyu/MoCoO">Code</a><a href="https://pypi.org/project/mocoo/">Package</a><a href="../MoCoO/">Site</a></p></td><td class="sort">Package</td><td colspan="6"></td></tr>
