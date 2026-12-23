@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public resources: data sets, metrics and methods</title>
+<meta name="description" content="One index of the public single-cell sites: every data set, metric and method, and each page that shows it.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://peterponyu.github.io/resources/">
+<meta property="og:title" content="Public resources: data sets, metrics and methods">
+<meta property="og:description" content="One index of the public single-cell sites: every data set, metric and method, and each page that shows it.">
+<meta property="og:url" content="https://peterponyu.github.io/resources/">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../assets/badges/favicon.svg">
+<style>
+:root{--ink:#1f2937;--soft:#5b6675;--faint:#8b95a5;--line:#dfe4ea;--back:#fff;--panel:#f6f7f9;--on:#0f766e;--tint:#e6f3f1;--c1:#dcefec;--c2:#7fc4ba;--c3:#0f766e}
+html.dark{--ink:#e5e9f0;--soft:#a3adbd;--faint:#6f7b8d;--line:#2a3444;--back:#0c121c;--panel:#131b28;--on:#5ed0c0;--tint:#14302f;--c1:#173734;--c2:#2f8478;--c3:#5ed0c0}
+*{box-sizing:border-box}
+body{margin:0;font:400 15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--back)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+a:hover{color:var(--on);text-decoration-color:var(--on)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--on);outline-offset:2px;border-radius:3px}
+header{padding:28px 0 6px}
+.back{font-size:13px;color:var(--soft)}
+h1{font-size:28px;line-height:1.2;font-weight:680;letter-spacing:-.01em;margin:10px 0 8px}
+h2{font-size:18px;font-weight:650;margin:44px 0 4px}
+.lead{max-width:82ch;text-wrap:pretty;margin:0;color:var(--soft)}
+.sub{margin:0 0 14px;color:var(--soft);font-size:14px;max-width:80ch}
+/* chain */
+.chain{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 16px}
+.chain li{position:relative;border-top:2px solid var(--c2);padding:14px 0 0}
+.chain li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--c3)}
+.chain strong{display:block;font-size:26px;line-height:1.1;font-weight:660;font-variant-numeric:tabular-nums}
+.chain b{display:block;font-weight:640;margin:3px 0 2px}
+.chain span{display:block;color:var(--soft);font-size:13px;line-height:1.4}
+/* sites by steps */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+.map th,.map td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.map thead th{color:var(--soft);font-weight:500;font-size:13px}
+.map tbody th{font-weight:620}
+.map td{font-variant-numeric:tabular-nums}
+.map td.no{color:var(--faint)}
+.map td i{font-style:normal;color:var(--soft);font-size:12.5px;margin-left:4px}
+.two{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0 44px}
+.over{width:auto}
+.over td{width:58px;height:40px;text-align:center;font-size:13.5px;font-variant-numeric:tabular-nums;border:2px solid var(--back)}
+.over th{font-weight:500;font-size:13px;color:var(--soft);padding:0 8px 6px 0;text-align:right;white-space:nowrap}
+.over thead th{text-align:center;padding:0 2px 6px}
+/* index */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 12px;position:sticky;top:0;background:var(--back);padding:10px 0;z-index:3}
+input[type=search]{flex:1 1 280px;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.tabs{display:flex;gap:4px;background:var(--panel);border-radius:8px;padding:4px}
+.tabs button{font:inherit;font-size:14px;color:var(--soft);background:none;border:0;border-radius:6px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--back);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.tabs button span{color:var(--faint);margin-left:5px;font-variant-numeric:tabular-nums}
+.idx th,.idx td{border-bottom:1px solid var(--line);padding:3px 8px;text-align:center;vertical-align:middle}
+.idx thead th{font-weight:500;font-size:13px;color:var(--soft);vertical-align:bottom}
+.idx th:first-child,.idx td:first-child{text-align:left;padding-left:0;min-width:300px}
+.idx tbody tr:hover{background:var(--panel)}
+.idx b{font-weight:620}
+.idx small{color:var(--soft);font-size:12.5px;margin-left:9px}
+.idx td:first-child{max-width:0;width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.more{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 16px;margin:14px 0 0;cursor:pointer}
+.more:hover{border-color:var(--on);color:var(--on)}
+.dot{display:inline-flex;width:28px;height:26px;align-items:center;justify-content:center;border-radius:50%;text-decoration:none}
+.dot::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--c3);transition:transform .12s}
+.dot:hover{background:var(--tint)}.dot:hover::before{transform:scale(1.25)}
+.none{color:var(--line)}
+.idx .grp td{color:var(--soft);font-size:13px;padding-top:16px;max-width:none;border-bottom:1px solid var(--line)}
+.empty{padding:26px 0;color:var(--soft)}
+footer{margin:50px 0 40px;color:var(--soft);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:900px){.chain{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.chain{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:24px}.idx th:first-child,.idx td:first-child{min-width:210px}.idx td:first-child{white-space:normal;max-width:210px}.idx small{display:block;margin:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>try{var t=localStorage.getItem('theme');document.documentElement.className=(t?t!=='light':true)?'dark':''}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="back" href="../">Zeyu Fu, homepage</a>
+  <h1>Public resources: data sets, metrics and methods</h1>
+  <p class="lead">Six public sites grew out of the single-cell method papers. They describe the same data sets, score with the same metrics and compare many of the same methods. This page links them: pick a data set, a metric or a method and open any page that shows it.</p>
+  <ol class="chain" id="chain"></ol>
+</header>
+<main>
+  <div class="two">
+    <section>
+      <h2>What each site holds</h2>
+      <p class="sub">As each site lists them.</p>
+      <div class="scroll"><table class="map" id="map"></table></div>
+    </section>
+    <section>
+      <h2>Studies shared between sites</h2>
+      <p class="sub" id="shared"></p>
+      <div class="scroll"><table class="over" id="over"></table></div>
+    </section>
+  </div>
+  <h2>Index</h2>
+  <p class="sub">Each dot opens the page of that site.</p>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Accession, title, metric or method" aria-label="Search the index">
+    <div class="tabs" role="tablist" id="tabs"></div>
+  </div>
+  <div class="scroll"><table class="idx" id="idx"></table></div>
+  <button class="more" id="more" hidden></button>
+</main>
+<footer>The index is one file, <a href="../assets/chain/chain.json">chain.json</a>, built from the lists that the sites publish.</footer>
+</div>
+<noscript><div class="wrap">This index needs JavaScript. The sites: <a href="../scportal/">SCPortal</a>, <a href="../iAODE/">iAODE</a>, <a href="../liora-ui/">LAIOR Benchmarks</a>, <a href="../MCCVAE/">MCCVAE</a>, <a href="../scccvgben-next/">scCCVGBen cards</a>, <a href="../scCCVGBen/">scCCVGBen atlas</a>, <a href="../gahib-site/">GAHIB</a>.</div></noscript>
+<script>
+(async () => {
+  const $ = (id) => document.getElementById(id), c = await (await fetch('../assets/chain/chain.json')).json();
+  const esc = (s) => String(s).replace(/[&<>"]/g, (x) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[x]));
+  const to = (p) => /^https?:/.test(p) ? p : '/' + p, S = ['iaode', 'laior', 'mccvae', 'cards', 'atlas', 'gahib'];
+  const size = (k) => Object.keys(c[k]).length;
+  const big = {data: size('data'), simulated: c.simulated, metrics: size('metrics'), methods: size('methods')};
+  $('chain').innerHTML = c.steps.map((s) => `<li>${big[s.id] ? `<strong>${big[s.id]}</strong>` : ''}<b>${esc(s.name)}</b><span>${esc(s.about)}</span></li>`).join('');
+
+  // index of one kind, filtered by the search box
+  const tabs = [['data', 'Data sets'], ['metrics', 'Metrics'], ['methods', 'Methods']];
+  const order = ['Own method', 'Classical', 'Regularized VAE', 'Geometric VAE', 'Deep model', 'For ATAC', 'Graph encoder', 'Cell graph'];
+  const title = {'Own method': 'Methods of these papers, each with a paper and a package', 'For ATAC': 'Methods for chromatin accessibility', 'Deep model': 'Deep models', 'Graph encoder': 'Graph encoders', 'Cell graph': 'Ways to build the cell graph', 'Geometric VAE': 'Geometric VAEs', 'Regularized VAE': 'Regularized VAEs', 'Classical': 'Classical methods'};
+  let kind = 'data', all = false;
+  const rows = (k, q) => Object.entries(c[k]).filter(([n, e]) => (n + ' ' + (e.name || '') + ' ' + (e.title || '') + ' ' + (e.organism || '') + ' ' + (e.kind || '') + ' ' + (e.group || '') + ' ' + (e.family || '')).toLowerCase().includes(q));
+  function draw() {
+    const q = $('q').value.trim().toLowerCase();
+    $('tabs').innerHTML = tabs.map(([k, n]) => `<button role="tab" data-k="${k}" aria-selected="${k === kind}">${n}<span>${rows(k, q).length}</span></button>`).join('');
+    const own = kind === 'methods', found = rows(kind, q);
+    const group = (e) => own ? e.group : kind === 'metrics' ? e.family : '';
+    if (own) found.sort((a, b) => order.indexOf(a[1].group) - order.indexOf(b[1].group));
+    // long lists open with the entries that most sites share
+    if (kind === 'data') found.sort((a, b) => S.filter((s) => b[1][s]).length - S.filter((s) => a[1][s]).length);
+    const list = all || found.length < 36 ? found : found.slice(0, 30);
+    $('more').hidden = list.length === found.length; $('more').textContent = `Show all ${found.length}`;
+    let last = '';
+    const cell = (p, label) => p ? `<td><a class="dot" href="${esc(to(p))}" title="${esc(label)}" aria-label="${esc(label)}"></a></td>` : '<td class="none">·</td>';
+    $('idx').innerHTML = `<thead><tr><th>${tabs.find((t) => t[0] === kind)[1]}</th>${S.map((s) => `<th>${esc(c.sites[s][0])}</th>`).join('')}${own ? '<th>Paper</th><th>Code</th>' : kind === 'data' ? '<th>GEO</th>' : ''}</tr></thead><tbody>` + list.map(([n, e]) => {
+      const g = group(e), head = g !== last ? `<tr class="grp"><td colspan="9">${esc(title[g] || g)}</td></tr>` : ''; last = g;
+      const name = e.name || n, note = kind === 'data' ? `${e.title || ''}${e.organism ? ` (${e.organism}, ${e.kind})` : ''}` : '';
+      return head + `<tr><td title="${esc(note)}"><b>${esc(name)}</b>${note ? `<small>${esc(note)}</small>` : ''}</td>${S.map((s) => cell(e[s], `${name} on ${c.sites[s][0]}`)).join('')}${
+        own ? cell(e.own && e.own.paper, `${name}, paper`) + cell(e.own && e.own.repo, `${name}, code`) : kind === 'data' ? cell('https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=' + n, `${n} in GEO`) : ''}</tr>`;
+    }).join('') + '</tbody>' + (list.length ? '' : '<tbody><tr><td colspan="9" class="empty">Nothing here with that text. Try another tab.</td></tr></tbody>');
+  }
+  $('tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) { kind = b.dataset.k; all = false; draw(); } };
+  $('more').onclick = () => { all = true; draw(); };
+  $('q').oninput = () => { const q = $('q').value.trim().toLowerCase(); if (q && !rows(kind, q).length) { const t = tabs.find(([k]) => rows(k, q).length); if (t) kind = t[0]; } draw(); };
+  const ask = new URLSearchParams(location.search).get('q'); if (ask) { $('q').value = ask; $('q').oninput(); } else draw();
+
+  // sites by steps
+  const step = Object.fromEntries(c.steps.map((s) => [s.id, s])), page = (id, s) => (step[id].pages.find((p) => p[0] === s) || [])[1];
+  $('map').innerHTML = `<thead><tr><th></th><th>Data sets</th><th>Simulated</th><th>Metrics</th><th>Methods</th></tr></thead><tbody>` + S.map((s) => `<tr><th><a href="/${esc(c.sites[s][1])}">${esc(c.sites[s][0])}</a></th>${['data', 'simulated', 'metrics', 'methods'].map((k) => {
+    const p = page(k, s) || (k === 'metrics' && page('simulated', s)), [n, unit] = k === 'simulated' ? [c.simulated, 'runs'] : c.held[k][s] || [];
+    return p && n ? `<td><a href="${esc(to(p))}">${n}</a>${unit ? `<i>${unit}</i>` : ''}</td>` : '<td class="no">–</td>';
+  }).join('')}</tr>`).join('') + '</tbody>';
+
+  // overlap of studies
+  const O = ['iaode', 'laior', 'mccvae', 'cards', 'gahib'], D = Object.values(c.data), both = (a, b) => D.filter((e) => e[a] && e[b]).length;
+  const short = {iaode: 'iAODE', laior: 'LAIOR', mccvae: 'MCCVAE', cards: 'scCCVGBen', gahib: 'GAHIB'};
+  const many = D.filter((e) => O.filter((s) => e[s]).length > 1).length;
+  $('shared').textContent = `${many} of ${D.length} studies are on two or more sites. Studies are counted by GEO series.`;
+  const most = Math.max(...O.flatMap((a) => O.map((b) => a === b ? 0 : both(a, b))));
+  $('over').innerHTML = `<thead><tr><th></th>${O.map((s) => `<th>${short[s]}</th>`).join('')}</tr></thead><tbody>` + O.map((a) => `<tr><th>${short[a]}</th>${O.map((b) => {
+    const n = both(a, b), w = Math.round(n / most * 78);
+    return a === b ? `<td style="background:var(--panel);font-weight:620">${n}</td>` : `<td style="background:color-mix(in srgb,var(--c2) ${w}%,var(--back))">${n}</td>`;
+  }).join('')}</tr>`).join('') + '</tbody>';
+})();
+</script>
+</body>
+</html>
