@@ -38,7 +38,7 @@
     li a.mine::before{background:var(--k)}
     li a[aria-current]{text-decoration-color:var(--k)}
     i{font-style:normal;color:var(--soft);font-weight:400;font-size:14.5px}
-    li a i{margin-left:.45em;white-space:nowrap}li a i::before{content:"("}li a i::after{content:")"}
+    li a i{margin-left:.35em}li a i::before{content:"("}li a i::after{content:")"}
     @media(max-width:1000px){ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media(max-width:620px){ol{grid-template-columns:repeat(2,minmax(0,1fr))}li a{--p:9px}}
     @media print{:host{display:none}}`;
