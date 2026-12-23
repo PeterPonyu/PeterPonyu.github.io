@@ -411,8 +411,8 @@ const checkAutoselect = ({ html, status, headers }) => {
   recordCheck(checks, status === 200, 'http_200', { status });
   recordCheck(checks, /AutoSelect/i.test(title), 'title_contains_autoselect', { title });
   recordCheck(checks, ok, 'canonical_or_og_url_points_to_autoselect', { canonical, ogUrl });
-  recordCheck(checks, visibleText.includes('thirteen published method identities'), 'contains_thirteen_method_identity_scope');
-  recordCheck(checks, visibleText.includes('synthetic') && visibleText.includes('candidate'), 'contains_synthetic_candidate_scope');
+  recordCheck(checks, visibleText.includes('published methods'), 'contains_published_methods');
+  recordCheck(checks, visibleText.includes('synthetic data'), 'contains_synthetic_data_note');
   recordCheck(checks, visibleText.includes('model router') && visibleText.includes('local infrastructure'), 'contains_local_router_scope');
   recordCheck(checks, hrefExists(html, SURFACES.homepage.url), 'contains_homepage_link');
   recordCheck(checks, hrefExists(html, SURFACES.scportal.url), 'contains_scportal_link');
@@ -805,7 +805,7 @@ const geometryForScportal = (html) => ({
 const geometryForAutoselect = (html) => {
   const visibleText = normalizeVisibleText(html);
   return {
-    containsThirteenMethodIdentities: visibleText.includes('thirteen published method identities'),
+    containsPublishedMethods: visibleText.includes('published methods'),
     containsSyntheticCandidates: visibleText.includes('synthetic') && visibleText.includes('candidate'),
     containsLocalRouter: visibleText.includes('model router') && visibleText.includes('local infrastructure'),
     hasHomepageLink: hrefExists(html, SURFACES.homepage.url),

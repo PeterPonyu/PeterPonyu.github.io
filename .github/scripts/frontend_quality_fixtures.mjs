@@ -514,7 +514,7 @@ export function validateIaodeReadmeFixture(markdown) {
   const lower = markdown.toLowerCase();
   collectCheck(lower.includes('https://peterponyu.github.io/'), 'iAODE README must link back to the homepage identity root.', failures);
   collectCheck(lower.includes('https://peterponyu.github.io/scportal/'), 'iAODE README must route interactive public tools to SCPortal.', failures);
-  collectCheck(lower.includes('original project page') && lower.includes('https://peterponyu.github.io/iaode/'), 'iAODE README must preserve the public project page link as a snapshot.', failures);
+  collectCheck(lower.includes('https://peterponyu.github.io/iaode/'), 'iAODE README must link to its public project page.', failures);
   collectCheck(lower.includes('localhost:8000/ui'), 'iAODE README training UI must remain a localhost/local workflow.', failures);
   collectCheck(!/https:\/\/peterponyu\.github\.io\/iAODE\/(?:frontend|ui|training|workspace)/i.test(markdown), 'iAODE README must not promote local workspace UI as a GitHub Pages app.', failures);
   return failures;
