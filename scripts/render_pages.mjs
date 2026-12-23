@@ -60,7 +60,7 @@ export function stage(chain, content) {
       wells + '<p class="read" aria-live="polite">Pick a well to read the study.</p>', a('resources/?step=data', `Search all ${S.length}`)),
     panel('simulated', `${chain.simulated} simulated runs`, 'Each run is 500 cells with a known continuity, from separate groups (0) to one path (1).<span> Drawn here: a linear, a branching and a cyclic series, every seventh cell.</span>',
       '<div class="runs" role="img" aria-label="Cells of three simulated series: a line, a branching path and a ring"></div><div class="dial"><label for="c">Continuity</label><output for="c">0.00</output><input id="c" class="f-slider" type="range" min="0" max="19" value="0"></div>',
-      a(`${SITE}iAODE/explorer/explorer/`, 'Open the explorer on iAODE')),
+      a(`${SITE}iAODE/explorer/`, 'Open the explorer on iAODE')),
     panel('metrics', `${names.length} metrics`, 'Four families of scores, each with its own question. Pick one to see the sites that explain it.',
       families, a('resources/?step=metrics', 'All metrics')),
     panel('methods', `${names.length && Object.keys(chain.methods).length} methods, ${own.length} of them mine`, `The other ${others.length} are the methods, graph encoders and cell graphs that the papers compare.`,
