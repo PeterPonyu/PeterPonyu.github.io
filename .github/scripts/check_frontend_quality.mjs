@@ -1066,7 +1066,7 @@ const main = async () => {
   writeText(path.join(reportDir, 'summary.md'), buildSummaryMarkdown({ timestamp, reportDir, chrome, publicGraphAudit, surfaces, v2aSurfaces, screenshots, failures }));
 
   if (failures.length > 0) {
-    console.error(`Frontend quality gate failed with ${failures.length} failure(s).`);
+    console.error(`Frontend quality gate failed with ${failures.length} failure(s): ${failures.join('; ')}`);
     process.exit(1);
   }
 
