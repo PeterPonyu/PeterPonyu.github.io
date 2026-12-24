@@ -88,7 +88,7 @@ export function stage(chain, content) {
       families, a('resources/?step=metrics', 'All metrics')),
     panel('methods', `${names.length && Object.keys(chain.methods).length} methods`, `The ${own.length} methods of the papers, with the ${others.length} baselines, graph encoders and cell graphs they are compared with.`,
       compared + mine(true) + '<p class="read" aria-live="polite">Select a mark to see its name.</p>', a('resources/?step=methods', 'All methods')),
-    panel('choice', 'Choosing a method', 'Methods by analysis goal. The AutoSelect demo on SCPortal shows how selection criteria change a ranking.',
+    panel('choice', 'Selection criteria', 'Methods by analysis goal, and an interactive ranking demo on SCPortal.',
       aims + mine(true), a(`${SITE}scportal/autoselect/`, 'Open SCPortal AutoSelect')),
     panel('code', 'Papers, code and packages', 'Paper, code, package and site of every method.',
       code, a('#pubs', 'Titles, journals and authors')),
