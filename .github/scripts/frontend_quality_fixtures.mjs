@@ -148,7 +148,7 @@ Islands and bridges: Momentum contrastive coupling unifies discrete and continuo
 
 [ORCID](https://orcid.org/0009-0001-8329-0108) [Scopus](https://www.scopus.com/authid/detail.uri?authorId=59315299200)
 `,
-  mrnaReadme: `# mRNA Intersection
+  mrnaReadme: `# Mouse mRNA overlap
 
 Browse precomputed mRNA-seq analysis results.
 

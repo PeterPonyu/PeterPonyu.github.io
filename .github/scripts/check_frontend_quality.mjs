@@ -93,7 +93,7 @@ const V2A_SURFACES = {
     },
   },
   mrna: {
-    label: 'mRNA Intersection',
+    label: 'Mouse mRNA overlap',
     sources: {
       readme: {
         label: 'README',
