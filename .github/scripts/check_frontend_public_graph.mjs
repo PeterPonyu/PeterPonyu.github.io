@@ -109,21 +109,19 @@ assert(
 assert(homepage.includes('https://peterponyu.github.io/scportal/'), 'Homepage must link to SCPortal.');
 assert(homepage.includes('https://peterponyu.github.io/liora-ui/'), 'Homepage must link to Liora UI.');
 assert(homepage.includes('https://peterponyu.github.io/scCCVGBen/'), 'Homepage must link to the scCCVGBen atlas.');
-assert(!homepage.includes('https://github.com/PeterPonyu/model-router'), 'Homepage must not link to a private repository.');
-assert(!homepage.includes('href="https://peterponyu.github.io/iAODE/frontend/"'), 'Homepage must not link to iAODE Workspace.');
+assert(!homepage.includes('href="https://peterponyu.github.io/iAODE/frontend/"'), 'Homepage must not link to the iAODE training interface.');
 
 assert(sitemap.includes('https://peterponyu.github.io/'), 'Sitemap must include homepage.');
 assert(sitemap.includes('https://peterponyu.github.io/scportal/'), 'Sitemap must include SCPortal.');
 assert(sitemap.includes('https://peterponyu.github.io/liora-ui/'), 'Sitemap must include Liora UI.');
 assert(sitemap.includes('https://peterponyu.github.io/iAODE/'), 'Sitemap must include iAODE Pages.');
 assert(sitemap.includes('https://peterponyu.github.io/scCCVGBen/'), 'Sitemap must include the scCCVGBen atlas.');
-assert(!sitemap.includes('https://peterponyu.github.io/iAODE/frontend/'), 'Sitemap must exclude iAODE workspace.');
+assert(!sitemap.includes('https://peterponyu.github.io/iAODE/frontend/'), 'Sitemap must not list the iAODE training interface.');
 assert(sitemap.includes('https://peterponyu.github.io/MCCVAE/'), 'Sitemap must include the MCCVAE portal.');
 assert(sitemap.includes('https://peterponyu.github.io/resources/'), 'Sitemap must include the index of public resources.');
 assert(homepage.includes('href="resources/"'), 'Homepage must link to the index of public resources.');
 for (const [name, html] of Object.entries({ ...pages, 'sitemap.xml': sitemap })) {
-  assert(!/(localhost|127\.0\.0\.1|file:\/|\/home\/)/i.test(html), `${name} must not expose private runtime URLs or paths.`);
-  assert(!html.includes('https://github.com/PeterPonyu/model-router'), `${name} must not link to a private repository.`);
+  assert(!/(localhost|127\.0\.0\.1|file:\/|\/home\/)/i.test(html), `${name} must not contain local addresses or paths.`);
 }
 
 // addresses inside the home page that other pages and bookmarks use

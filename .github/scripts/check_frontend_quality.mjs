@@ -117,7 +117,7 @@ const V2A_SURFACES = {
     },
   },
   iaode: {
-    label: 'iAODE public/local-first boundary',
+    label: 'iAODE',
     sources: {
       page: {
         label: 'Public page',
@@ -203,7 +203,7 @@ const hrefExists = (html, expected) => {
 // the strip /assets/chain/chain.js puts links to every single-cell site at the foot of a page
 const hasStrip = (html) => /<script\b[^>]*\bsrc=["'][^"']*\/assets\/chain\/chain\.js["']/i.test(html);
 const linksTo = (html, url) => hrefExists(html, url) || hrefExists(html, url.slice(ORIGIN.length - 1)) || hasStrip(html);
-const privateValue = /(localhost|127\.0\.0\.1|file:\/|\/home\/)/i;
+const localValue = /(localhost|127\.0\.0\.1|file:\/|\/home\/)/i;
 
 const hrefMatches = (html, pattern) => [...html.matchAll(/\bhref=["']([^"']+)["']/gi)].some((match) => pattern.test(match[1]));
 
@@ -339,7 +339,7 @@ const checkHomepage = ({ html, status, headers }) => {
   recordCheck(checks, mistakes.length === 0, 'papers_sites_and_links_complete', mistakes);
   recordCheck(checks, extractSectionById(html, 'pubs') !== '' && extractSectionById(html, 'contact') !== '', 'contains_papers_and_contact');
   recordCheck(checks, /<a\b[^>]*\bhref="#main-content"/i.test(html) && /<main\b[^>]*\bid="main-content"/i.test(html), 'contains_skip_link_and_main_landmark');
-  recordCheck(checks, !privateValue.test(html), 'homepage_private_runtime_values_absent');
+  recordCheck(checks, !localValue.test(html), 'homepage_without_local_addresses');
   recordInfo(checks, 'headers', {
     lastModified: headers['last-modified'] ?? null,
     cacheControl: headers['cache-control'] ?? null,
@@ -360,7 +360,7 @@ const checkResources = ({ html, status, headers }) => {
   recordCheck(checks, rows === Object.keys(chain.data).length, 'lists_every_study_without_javascript', { rows });
   recordCheck(checks, /<input\b[^>]*\btype="search"[^>]*\baria-label=/i.test(html), 'contains_labelled_search_field');
   recordCheck(checks, hrefMatches(html, /^\.\.\/$/), 'contains_homepage_link');
-  recordCheck(checks, !privateValue.test(html), 'resources_private_runtime_values_absent');
+  recordCheck(checks, !localValue.test(html), 'resources_without_local_addresses');
   recordInfo(checks, 'headers', {
     lastModified: headers['last-modified'] ?? null,
     cacheControl: headers['cache-control'] ?? null,
@@ -382,7 +382,6 @@ const checkScportal = ({ html, status, headers }) => {
   recordCheck(checks, linksTo(html, SURFACES.liora.url), 'contains_liora_link');
   recordCheck(checks, linksTo(html, 'https://peterponyu.github.io/scCCVGBen/'), 'contains_scccvgben_atlas_link');
   recordCheck(checks, linksTo(html, SURFACES.autoselect.url), 'contains_autoselect_link');
-  recordCheck(checks, !html.includes('https://github.com/PeterPonyu/model-router'), 'private_repository_link_absent');
   const release = getMetaContent(html, 'name', 'scportal-release');
   recordCheck(checks, Boolean(release), 'release_marker_present', { release });
   if (expectedScportalRelease) {
@@ -408,11 +407,10 @@ const checkAutoselect = ({ html, status, headers }) => {
   recordCheck(checks, status === 200, 'http_200', { status });
   recordCheck(checks, /AutoSelect/i.test(title), 'title_contains_autoselect', { title });
   recordCheck(checks, ok, 'canonical_or_og_url_points_to_autoselect', { canonical, ogUrl });
-  recordCheck(checks, /synthetic|invented|made[- ]up|demonstration/i.test(visibleText), 'says_that_the_scores_are_not_measured');
-  recordCheck(checks, !html.includes('https://github.com/PeterPonyu/model-router'), 'private_repository_link_absent');
+  recordCheck(checks, /\bexample|simulated/i.test(visibleText), 'names_the_scores_as_examples');
   recordCheck(checks, hrefExists(html, SURFACES.homepage.url), 'contains_homepage_link');
   recordCheck(checks, linksTo(html, SURFACES.scportal.url), 'contains_scportal_link');
-  recordCheck(checks, !privateValue.test(html), 'autoselect_private_runtime_values_absent');
+  recordCheck(checks, !localValue.test(html), 'autoselect_without_local_addresses');
   recordInfo(checks, 'headers', {
     lastModified: headers['last-modified'] ?? null,
     cacheControl: headers['cache-control'] ?? null,

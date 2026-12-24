@@ -1,4 +1,4 @@
-# AI / agent tooling — never serve on Pages
+# local tools
 .cursor/
 .cloud/
 .omc/
@@ -6,8 +6,7 @@
 .claude/
 .codex/
 
-# Working audit notes — they cite agent report paths and read as process, not
-# as anything a visitor to the homepage should find.
+# local notes
 DESIGN.md
 *.live.txt
 .env

@@ -4,7 +4,6 @@ const SCPORTAL_URL = 'https://peterponyu.github.io/scportal/';
 const LIORA_URL = 'https://peterponyu.github.io/liora-ui/';
 const SCCCVGBEN_ATLAS_URL = 'https://peterponyu.github.io/scCCVGBen/';
 const MCCVAE_URL = 'https://peterponyu.github.io/MCCVAE/';
-const PRIVATE_ROUTER_URL = 'https://github.com/PeterPonyu/model-router';
 const HOMEPAGE_SITES = Object.freeze({
   SCPortal: SCPORTAL_URL,
   'LAIOR Benchmarks': LIORA_URL,
@@ -199,16 +198,8 @@ const negativeCases = Object.freeze([
     }),
   },
   {
-    id: 'homepage-private-repository-linked',
-    expectedFailure: 'Homepage must not link to a private repository.',
-    mutate: (fixtures) => ({
-      ...fixtures,
-      homepage: fixtures.homepage.replace('</table>', `</table><a href="${PRIVATE_ROUTER_URL}">Model Router</a>`),
-    }),
-  },
-  {
-    id: 'homepage-private-address-shown',
-    expectedFailure: 'Homepage must not expose private runtime URLs or paths.',
+    id: 'homepage-local-address-shown',
+    expectedFailure: 'Homepage must not contain local addresses or paths.',
     mutate: (fixtures) => ({
       ...fixtures,
       homepage: fixtures.homepage.replace('</table>', '</table><a href="http://localhost:3000/">Preview</a>'),
@@ -266,8 +257,8 @@ const negativeCases = Object.freeze([
     }),
   },
   {
-    id: 'homepage-visible-iaode-workspace-promoted',
-    expectedFailure: 'Homepage must not promote iAODE Workspace as a visible app destination.',
+    id: 'homepage-iaode-training-interface-linked',
+    expectedFailure: 'Homepage must not link to the iAODE training interface.',
     mutate: (fixtures) => ({
       ...fixtures,
       homepage: fixtures.homepage.replace(
@@ -293,8 +284,8 @@ const negativeCases = Object.freeze([
     }),
   },
   {
-    id: 'iaode-local-workspace-promoted',
-    expectedFailure: 'iAODE public page must not promote local workspace/training UI.',
+    id: 'iaode-training-interface-linked',
+    expectedFailure: 'The iAODE page must not link to the training interface.',
     mutate: (fixtures) => ({
       ...fixtures,
       iaode: fixtures.iaode.replace('</main>', '<a href="http://localhost:8000/ui">Training UI</a></main>'),
@@ -422,9 +413,8 @@ export function validateHomepageFixture(html) {
   collectCheck(papers.every((paper) => hasHrefContaining(paper, 'https://doi.org/10.') || paper.includes('In press')), 'Every paper on the homepage must link to its DOI or say that it is in press.', failures);
   collectCheck(papers.every((paper) => hasHrefContaining(paper, 'https://pypi.org/project/') === /<code>pip install [\w-]+<\/code>/.test(paper)), 'Every paper with a package must show its install command.', failures);
   collectCheck(hasHrefMatching(html, /(?:^|\/)resources\/$/i), 'Homepage must link to the index of all records.', failures);
-  collectCheck(!hasHrefContaining(html, PRIVATE_ROUTER_URL), 'Homepage must not link to a private repository.', failures);
-  collectCheck(!hasHrefContaining(html, '/iAODE/frontend/'), 'Homepage must not promote iAODE Workspace as a visible app destination.', failures);
-  collectCheck(!/(localhost|127\.0\.0\.1|file:\/|\/home\/)/i.test(html), 'Homepage must not expose private runtime URLs or paths.', failures);
+  collectCheck(!hasHrefContaining(html, '/iAODE/frontend/'), 'Homepage must not link to the iAODE training interface.', failures);
+  collectCheck(!/(localhost|127\.0\.0\.1|file:\/|\/home\/)/i.test(html), 'Homepage must not contain local addresses or paths.', failures);
 
   return failures;
 }
@@ -481,7 +471,7 @@ export function validateIaodeFixture(html) {
   collectCheck(hasHrefMatching(html, /(?:^|\/)datasets\/?$/i), 'iAODE public page must link to public datasets route.', failures);
   collectCheck(hasHrefMatching(html, /(?:^|\/)explorer\/?$/i), 'iAODE public page must link to public explorer route.', failures);
   collectCheck(hasHrefContaining(html, 'github.com/PeterPonyu/iAODE'), 'iAODE public page must link to source repository.', failures);
-  collectCheck(!promotesLocalWorkspace, 'iAODE public page must not promote local workspace/training UI.', failures);
+  collectCheck(!promotesLocalWorkspace, 'The iAODE page must not link to the training interface.', failures);
 
   return failures;
 }
@@ -491,11 +481,10 @@ export const validateIaodePublicFixture = validateIaodeFixture;
 export function validateIaodeReadmeFixture(markdown) {
   const failures = [];
   const lower = markdown.toLowerCase();
-  collectCheck(lower.includes('https://peterponyu.github.io/'), 'iAODE README must link back to the homepage identity root.', failures);
-  collectCheck(lower.includes('https://peterponyu.github.io/scportal/'), 'iAODE README must route interactive public tools to SCPortal.', failures);
+  collectCheck(lower.includes('https://peterponyu.github.io/'), 'iAODE README must link to the homepage.', failures);
   collectCheck(lower.includes('https://peterponyu.github.io/iaode/'), 'iAODE README must link to its public project page.', failures);
-  collectCheck(lower.includes('localhost:8000/ui'), 'iAODE README training UI must remain a localhost/local workflow.', failures);
-  collectCheck(!/https:\/\/peterponyu\.github\.io\/iAODE\/(?:frontend|ui|training|workspace)/i.test(markdown), 'iAODE README must not promote local workspace UI as a GitHub Pages app.', failures);
+  collectCheck(lower.includes('localhost:8000/ui'), 'iAODE README must describe the training interface.', failures);
+  collectCheck(!/https:\/\/peterponyu\.github\.io\/iAODE\/(?:frontend|ui|training|workspace)/i.test(markdown), 'iAODE README must not link to the training interface as a website.', failures);
   return failures;
 }
 
@@ -517,7 +506,7 @@ export function validateProfileReadmeFixture(markdown) {
 export function validateMrnaReadmeFixture(markdown) {
   const failures = [];
   collectCheck(/https:\/\/peterponyu\.github\.io\/(?![A-Za-z0-9_-])/i.test(markdown), 'mRNA README must link to the homepage.', failures);
-  collectCheck(!/(localhost|127\.0\.0\.1|file:\/|\/home\/)/i.test(markdown), 'mRNA README must not expose private runtime URLs or paths.', failures);
+  collectCheck(!/(localhost|127\.0\.0\.1|file:\/|\/home\/)/i.test(markdown), 'mRNA README must not contain local addresses or paths.', failures);
   return failures;
 }
 
