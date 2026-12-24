@@ -6,7 +6,8 @@ between two markers (`<!-- NAME_START -->` … `<!-- NAME_END -->`) are written 
 three files:
 
 - `content/home.json`: papers, packages, one line for every site, the five aims.
-  A new paper is one entry here (and its method in `assets/chain/chain.json`).
+  A new paper (first or corresponding author) is one entry here (and its method in
+  `assets/chain/chain.json`).
 - `assets/chain/chain.json`: data sets, metrics, methods, sites and steps.
 - `public-graph.manifest.upstream.json`: the list of public sites (below).
 

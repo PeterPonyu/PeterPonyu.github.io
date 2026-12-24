@@ -72,10 +72,10 @@
         out += a ? `<rect class="${cls}" data-i="${i}" id="w${i}" role="option" aria-label="${k}" style="${style}" x="${x - 9.4}" y="${y - 9.4}" width="18.8" height="18.8" rx="4"/>` : `<circle class="${cls}" data-i="${i}" id="w${i}" role="option" aria-label="${k}" style="${style}" cx="${x}" cy="${y}" r="${r}"/>`;
       }
       const name = this.getAttribute('site') && this.c.sites[this.getAttribute('site')][0], count = (f) => this.keys.filter((k) => f(k)).length;
-      this.root.querySelector('.box').innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="${first ? 'go' : ''}" tabindex="0" role="listbox" aria-label="${N} public studies, one well each. Arrow keys move between them.">${out}</svg>`;
+      this.root.querySelector('.box').innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="${first ? 'go' : ''}" tabindex="0" role="listbox" aria-label="${N} public studies. Arrow keys move between them.">${out}</svg>`;
       const A = count((k) => this.atac(this.c.data[k]) && this.on(k)), R = used - A;
-      this.root.querySelector('.key').innerHTML = `${R ? `<span><i></i>${R} RNA studies</span>` : ''}${A ? `<span><i class="a"></i>${A} ATAC studies</span>` : ''}${used < N ? `<span><i class="o"></i>${N - used} more on the other sites</span>` : '<span>The darker the well, the more sites show the study</span>'}`;
-      if (this.at === undefined) this.root.querySelector('.say').innerHTML = `<p>${esc(this.getAttribute('note') || (name && used < N ? `${N} public studies, one well each. ${name} uses the ${used} filled ones. Pick a well to read the study and open it on any site.` : `${N} public studies, one well each. Pick a well to read the study and open it on any site.`))}</p>`;
+      this.root.querySelector('.key').innerHTML = `${R ? `<span><i></i>${R} RNA studies</span>` : ''}${A ? `<span><i class="a"></i>${A} ATAC studies</span>` : ''}${used < N ? `<span><i class="o"></i>${N - used} more on the other sites</span>` : '<span>Darker: shown on more sites</span>'}`;
+      if (this.at === undefined) this.root.querySelector('.say').innerHTML = `<p>${esc(this.getAttribute('note') || (name && used < N ? `${N} public studies; the ${used} filled marks belong to ${name}. Select a mark for details and links.` : `${N} public studies. Select a mark for details and links.`))}</p>`;
       else this.mark();
       if (this.only) this.show(this.only);
     }

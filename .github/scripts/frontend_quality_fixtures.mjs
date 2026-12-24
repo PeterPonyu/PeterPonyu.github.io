@@ -46,7 +46,7 @@ const positiveFixtures = Object.freeze({
     <h2><!-- HOMEPAGE_PUBLICATION_COUNT_START -->3<!-- HOMEPAGE_PUBLICATION_COUNT_END --> publications</h2>
     <article class="paper" id="mccvae"><a href="https://doi.org/10.1016/j.bspc.2026.110376">Islands and bridges</a><code>pip install mccvae</code><a href="https://pypi.org/project/mccvae/">PyPI</a></article>
     <article class="paper" id="gahib"><a href="https://doi.org/10.3389/fgene.2026.1863100">GAHIB</a><code>pip install gahib</code><a href="https://pypi.org/project/gahib/">PyPI</a></article>
-    <article class="paper" id="count-decoders">Calibration gains<span>Accepted, not online yet</span></article>
+    <article class="paper" id="count-decoders">Calibration gains<span>In press</span></article>
   </section>
   <section id="apps">
     <h2>The sites</h2>
@@ -168,7 +168,7 @@ const negativeCases = Object.freeze([
   },
   {
     id: 'homepage-doi-removed',
-    expectedFailure: 'Every paper on the homepage must link to its DOI or say that it is accepted.',
+    expectedFailure: 'Every paper on the homepage must link to its DOI or say that it is in press.',
     mutate: (fixtures) => ({
       ...fixtures,
       homepage: fixtures.homepage.replace('https://doi.org/10.3389/fgene.2026.1863100', '#'),
@@ -419,7 +419,7 @@ export function validateHomepageFixture(html) {
   collectCheck(Boolean(apps), 'Homepage must contain #apps section.', failures);
   for (const [name, url] of Object.entries(HOMEPAGE_SITES)) collectCheck(hasHrefContaining(apps, url), `Homepage must link to ${name}.`, failures);
   collectCheck(papers.length > 0 && papers.length === stated, 'Homepage must list as many papers as its heading says.', failures);
-  collectCheck(papers.every((paper) => hasHrefContaining(paper, 'https://doi.org/10.') || paper.includes('Accepted, not online yet')), 'Every paper on the homepage must link to its DOI or say that it is accepted.', failures);
+  collectCheck(papers.every((paper) => hasHrefContaining(paper, 'https://doi.org/10.') || paper.includes('In press')), 'Every paper on the homepage must link to its DOI or say that it is in press.', failures);
   collectCheck(papers.every((paper) => hasHrefContaining(paper, 'https://pypi.org/project/') === /<code>pip install [\w-]+<\/code>/.test(paper)), 'Every paper with a package must show its install command.', failures);
   collectCheck(hasHrefMatching(html, /(?:^|\/)resources\/$/i), 'Homepage must link to the index of all records.', failures);
   collectCheck(!hasHrefContaining(html, PRIVATE_ROUTER_URL), 'Homepage must not link to a private repository.', failures);

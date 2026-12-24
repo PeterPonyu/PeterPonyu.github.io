@@ -80,7 +80,7 @@ assert(count(map, /<li class="lane"/g) === themes.length && count(marked(homepag
 for (const [place, name] of placed.entries()) {
   const paper = content.papers.find((entry) => entry.name === name), own = chain.methods[name]?.own;
   assert(paper, `The themes name an unknown paper: ${name}.`);
-  assert(paper.doi || paper.status === 'accepted', `${name} needs its DOI, or the status accepted.`);
+  assert(paper.doi || paper.status === 'in press', `${name} needs its DOI, or the status in press.`);
   if (own) assert(own.paper === `https://doi.org/${paper.doi}` && own.repo === paper.repo && own.package === paper.pypi, `content/home.json and chain.json differ for ${name}.`);
   const html = paperRows[place] ?? '', id = html.match(/^ id="([^"]+)"/)?.[1];
   assert(html.includes(`<h4>${name}</h4>`) && map.includes(`href="#${id}"`), `The map and the list must show ${name} in the same order.`);

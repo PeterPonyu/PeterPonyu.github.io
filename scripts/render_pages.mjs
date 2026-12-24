@@ -15,7 +15,7 @@ export function studies(chain) {
     .map((id) => ({ id, ...chain.data[id], atac: isAtac(chain.data[id]), on: Object.keys(chain.sites).filter((s) => chain.data[id][s]) }));
 }
 
-const question = { Clusters: 'Are the groups of cells clear?', '2-D view': 'Do neighbours stay neighbours, on UMAP and on t-SNE?', 'Latent space': 'What shape do the cells take in it?', 'Run time': 'How long does it take?' };
+const question = { Clusters: 'Separation, and agreement with labels', '2-D view': 'Neighbourhoods kept in UMAP and t-SNE', 'Latent space': 'Variance structure of the dimensions', 'Run time': 'Training and inference' };
 
 const byName = (content) => Object.fromEntries(content.papers.map((p) => [p.name, p]));
 
@@ -30,10 +30,10 @@ export function areas(content) {
 }
 
 export function map(content) {
-  const paper = byName(content), all = content.papers.map((p) => Date.parse(p.online)), first = Math.min(...all), last = Math.max(...all);
+  const paper = byName(content), all = content.papers.map((p) => Date.parse(p.online)), start = new Date(Math.min(...all)).getUTCFullYear(), first = Date.UTC(start, 0, 1), last = Math.max(...all);
   const at = (t) => +((t - first) / (last - first)).toFixed(4), years = [];
-  for (let y = new Date(first).getUTCFullYear() + 1; Date.UTC(y, 0, 1) < last; y++) years.push([y, at(Date.UTC(y, 0, 1))]);
-  const well = (p) => { const x = at(Date.parse(p.online)); return `<li style="--x:${x}"${x > .52 ? ' class="back"' : ''}><a href="#${slug(p.name)}"><i class="f-well${p.status || p.role ? ' is-open' : ''}"></i>${esc(p.name)}</a></li>`; };
+  for (let y = start; Date.UTC(y, 0, 1) < last; y++) years.push([y, at(Date.UTC(y, 0, 1))]);
+  const well = (p) => { const x = at(Date.parse(p.online)); return `<li style="--x:${x}"${x > .52 ? ' class="back"' : ''}><a href="#${slug(p.name)}"><i class="f-well"></i>${esc(p.name)}</a></li>`; };
   const lane = (t) => `<li class="lane" data-kind="${t.kind}" data-area="${t.area}"><a href="#${t.id}">${esc(t.name)}</a><ul>${t.papers.map((n) => well(paper[n])).join('')}</ul></li>`;
   return `<ol class="lanes" style="${years.map(([, x], i) => `--y${i + 1}:${x}`).join(';')}">
 <li class="years" aria-hidden="true"><span></span><div>${years.map(([y, x]) => `<b style="--x:${x}">${y}</b>`).join('')}</div></li>
@@ -58,7 +58,7 @@ export function stage(chain, content) {
   };
   const a = (href, text) => `<a class="f-link" href="${esc(href)}">${esc(text)}</a>`;
 
-  const wells = `<div class="plate" role="img" aria-label="${S.length} wells, one for each public study: ${rna} RNA, ${S.length - rna} ATAC">${S.map((s) => `<i class="w${s.atac ? ' q' : ''} s${s.on.length}"></i>`).join('')}</div>`;
+  const wells = `<div class="plate" role="img" aria-label="${S.length} public studies: ${rna} RNA, ${S.length - rna} ATAC">${S.map((s) => `<i class="w${s.atac ? ' q' : ''} s${s.on.length}"></i>`).join('')}</div>`;
 
   /* one line per family: its question, then its scores; a score of the 2-D view is measured on two maps and has two wells */
   const names = Object.entries(chain.metrics).map(([, m]) => m), found = (n) => `resources/?q=${q(n)}`;
@@ -77,21 +77,20 @@ export function stage(chain, content) {
 
   const mark = (href, text) => href ? `<td><a href="${esc(href)}" aria-label="${esc(text)}"><i class="w"></i></a></td>` : '<td></td>';
   const code = `<table class="marks"><thead><tr><td></td><th scope="col">Paper</th><th scope="col">Code</th><th scope="col">Package</th><th scope="col">Site</th></tr></thead><tbody>${own.map((m) => { const p = paper[m]; return `<tr data-m="${esc(m)}"><th scope="row"><a href="#${slug(m)}">${esc(m)}</a></th>${mark(`https://doi.org/${p.doi}`, `${m}, paper`)}${mark(p.repo, `${m}, code`)}${mark(p.pypi, `${m}, package`)}${mark(p.site && SITE + p.site, `${m}, site`)}</tr>`; }).join('')}</tbody></table>`;
-  const sites = own.filter((m) => paper[m].site).length, word = ['no', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
 
   return [
-    panel('data', `${S.length} public data sets`, 'One well is one study from GEO: round for RNA, square for ATAC. The stronger its colour, the more sites show the study.',
-      wells + '<p class="read" aria-live="polite">Pick a well to read the study.</p>', a('resources/?step=data', `Search all ${S.length}`)),
-    panel('simulated', `${chain.simulated} simulated runs`, 'Each run is 500 cells with a known continuity, from separate groups (0) to one path (1).<span> Drawn here: a linear, a branching and a cyclic series, every seventh cell.</span>',
+    panel('data', `${S.length} public data sets`, 'Single-cell studies from GEO: RNA (round) and ATAC (square). Darker marks appear on more sites.',
+      wells + '<p class="read" aria-live="polite">Select a mark to see the study.</p>', a('resources/?step=data', 'Search all data sets')),
+    panel('simulated', `${chain.simulated} simulated trajectories`, 'Each has 500 cells and a set continuity, from separate clusters (0) to a single path (1).',
       '<div class="runs" role="img" aria-label="Cells of three simulated series: a line, a branching path and a ring"></div><div class="dial"><label for="c">Continuity</label><output for="c">0.00</output><input id="c" class="f-slider" type="range" min="0" max="19" value="0"></div>',
       a(`${SITE}iAODE/explorer/`, 'Open the explorer on iAODE')),
-    panel('metrics', `${names.length} metrics`, 'Four families of scores, each with its own question. Pick one to see the sites that explain it.',
+    panel('metrics', `${names.length} metrics`, 'Four families of scores, each linked to its definition.',
       families, a('resources/?step=metrics', 'All metrics')),
-    panel('methods', `${names.length && Object.keys(chain.methods).length} methods, ${own.length} of them mine`, `The other ${others.length} are the methods, graph encoders and cell graphs that the papers compare.`,
-      compared + mine(true) + '<p class="read" aria-live="polite">Pick a well to read its name.</p>', a('resources/?step=methods', 'All methods')),
-    panel('choice', 'Choosing a method', `Five aims lead to the ${own.length} methods. AutoSelect on SCPortal shows, with made-up scores, how the question changes the order.`,
+    panel('methods', `${names.length && Object.keys(chain.methods).length} methods`, `The ${own.length} methods of the papers, with the ${others.length} baselines, graph encoders and cell graphs they are compared with.`,
+      compared + mine(true) + '<p class="read" aria-live="polite">Select a mark to see its name.</p>', a('resources/?step=methods', 'All methods')),
+    panel('choice', 'Choosing a method', 'Methods by analysis goal. The AutoSelect demo on SCPortal shows how selection criteria change a ranking.',
       aims + mine(true), a(`${SITE}scportal/autoselect/`, 'Open SCPortal AutoSelect')),
-    panel('code', `${own.length} methods, each with paper, code and package`, `Every mark is a link. ${word[sites] || sites} of the methods have a site of their own.`,
+    panel('code', 'Papers, code and packages', 'Paper, code, package and site of every method.',
       code, a('#pubs', 'Titles, journals and authors')),
   ].join('\n');
 }
@@ -111,7 +110,7 @@ export function papers(content) {
     const links = [[p.repo, 'Code', `Code of ${n}`], [p.pypi, 'PyPI', `${n} on PyPI`], [p.site && SITE + p.site, 'Site', `Site of ${n}`], [p.archive, 'Archive', `Archive of ${n} on Zenodo`]].filter(([href]) => href);
     return `<article class="paper" id="${slug(n)}">
   <div class="work"><h4>${esc(n)}</h4><p class="title">${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">${title}</a>` : title}</p><p class="by">${authors(p.authors)}</p></div>
-  <div class="in"><p><b>${esc(p.journal)}</b>${p.volume ? ` <span class="vol">${esc(p.volume)}</span>` : ''}</p><p class="ids">${p.doi ? `<span>${month(p.online)}</span>` : '<span>Accepted, not online yet</span>'}${p.also.map(([t, h]) => ' ' + plainLink(h, t, `${t}, ${n}`)).join('')}${p.doi ? ' ' + doiLink(p.doi) : ''}</p></div>
+  <div class="in"><p><b>${esc(p.journal)}</b>${p.volume ? ` <span class="vol">${esc(p.volume)}</span>` : ''}</p><p class="ids">${p.doi ? `<span>${month(p.online)}</span>` : '<span>In press</span>'}${p.also.map(([t, h]) => ' ' + plainLink(h, t, `${t}, ${n}`)).join('')}${p.doi ? ' ' + doiLink(p.doi) : ''}</p></div>
   <div class="run">${p.pip ? pip(p.pip) : ''}${links.length ? `<p>${links.map((l) => plainLink(...l)).join('')}</p>` : ''}</div>
 </article>`;
   };
@@ -129,7 +128,7 @@ export function packages(chain, content) {
   <div class="run">${p.pip ? pip(p.pip) : ''}<p>${p.repo ? plainLink(p.repo, 'Code', `Code of ${name}`) : ''}${p.pypi ? plainLink(p.pypi, 'PyPI', `${name} on PyPI`) : ''}${plainLink(SITE + path, 'Site', `Site of ${name}`)}</p></div>
 </div>`;
   });
-  return `<section class="group" id="more-software" data-kind="data"><div class="theme"><h3>More software</h3><p>Packages without a journal article.</p></div><div>\n${rows.join('\n')}\n</div></section>`;
+  return `<section class="group" id="more-software" data-kind="data"><div class="theme"><h3>More software</h3><p>Further packages for single-cell analysis.</p></div><div>\n${rows.join('\n')}\n</div></section>`;
 }
 const stepsWith = (chain, s) => chain.steps.filter((x) => x.pages.some(([w]) => w === s)).length;
 const recordsOn = (chain, s) => ['data', 'metrics', 'methods'].flatMap((k) => Object.values(chain[k])).filter((e) => e[s]).length;
@@ -150,7 +149,7 @@ export function sites(chain, content, manifest) {
   };
   const rows = recordSites(chain), rest = Object.keys(chain.sites).filter((s) => s !== 'home' && !rows.includes(s));
   const row = (s) => `<tr data-site="${id(s)}"><th scope="row"><a href="${SITE + chain.sites[s][1]}">${esc(chain.sites[s][0])}</a><span>${esc(content.sites[s] || '')}</span></th>${STEPS.map((x) => cell(x, s)).join('')}</tr>`;
-  const last = `<tr class="rest"><th scope="row">Package pages<span>How to install one package and work with it.</span></th>${chain.steps.map((x) => { const own = x.pages.filter(([s]) => rest.includes(s)); return own.length ? `<td data-kind="${x.id}">${own.map(([s, path]) => link(path, chain.sites[s][0])).join('')}</td>` : '<td></td>'; }).join('')}</tr>`;
+  const last = `<tr class="rest"><th scope="row">Package pages<span>Installation and usage.</span></th>${chain.steps.map((x) => { const own = x.pages.filter(([s]) => rest.includes(s)); return own.length ? `<td data-kind="${x.id}">${own.map(([s, path]) => link(path, chain.sites[s][0])).join('')}</td>` : '<td></td>'; }).join('')}</tr>`;
   return `<table class="chain"><thead><tr><th scope="col">Site</th>${chain.steps.map((s) => `<th scope="col" data-kind="${s.id}">${esc(s.name)}</th>`).join('')}</tr></thead><tbody>
 ${rows.map(row).join('\n')}
 ${rest.length ? last : ''}
@@ -200,7 +199,7 @@ ${[part('data', 'Data sets', S.length, data), part('simulated', 'Simulated traje
 </table>`,
     INDEX_ORGANISMS: organisms.map(([o, k]) => `<option value="${esc(o)}">${esc(o)} (${k})</option>`).join(''),
     INDEX_SITES: cols.map((s) => `<option value="${s}">${esc(site(s))}</option>`).join(''),
-    INDEX_SHARED: `<p>${some} of the ${S.length} studies are on two or more sites. A study is one GEO series; a site can list several data sets from it.${one.length < cols.length ? ' The two scCCVGBen sites show the same studies and count as one.' : ''} Pick a number to list the studies.</p></div>
+    INDEX_SHARED: `<p>${some} of the ${S.length} studies appear on two or more sites. Select a number to list them.</p></div>
 <table class="shared"><thead><tr><td></td>${one.map((s) => `<th scope="col"><span>${name(s)}</span></th>`).join('')}</tr></thead><tbody>
 ${one.map((a) => `<tr><th scope="row">${name(a)}</th>${one.map((b) => { const k = both(a, b); return `<td${a === b ? ' class="own"' : ''} style="--part:${Math.round(k / most * 100)}%">${k ? `<a href="?step=data&amp;site=${a === b ? a : `${a}+${b}`}" aria-label="${k} studies on ${name(a)}${a === b ? '' : ` and ${name(b)}`}">${k}</a>` : '0'}</td>`; }).join('')}</tr>`).join('\n')}
 </tbody></table>`,

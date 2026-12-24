@@ -4,7 +4,7 @@
   const read = map.querySelector('.read'), hint = read.textContent, lanes = $$('.lane', map);
   const tell = (a) => {
     const row = a && document.querySelector(a.hash); if (!row) { read.textContent = hint; return; }
-    const b = document.createElement('b'), t = document.createElement('span'); b.textContent = row.querySelector('.in b').textContent; t.append(b, `, ${row.querySelector('.ids span').textContent.replace('Accepted', 'accepted')}. ${row.querySelector('.title').textContent}.`); read.replaceChildren(t);
+    const b = document.createElement('b'), t = document.createElement('span'); b.textContent = row.querySelector('.in b').textContent; t.append(b, `, ${row.querySelector('.ids span').textContent.replace('In press', 'in press')}. ${row.querySelector('.title').textContent}.`); read.replaceChildren(t);
   };
   $$('.lane li a', map).forEach((a) => { a.addEventListener('pointerenter', () => tell(a)); a.addEventListener('focus', () => tell(a)); });
   map.addEventListener('pointerleave', () => tell()); map.addEventListener('focusout', (e) => { if (!map.contains(e.relatedTarget)) tell(); });
@@ -180,7 +180,7 @@
   fetch('assets/chain/chain.json').then((r) => r.json()).then((c) => {
     const num = (k) => +k.replace(/\D/g, '') || 1e12, atac = (k) => /ATAC/.test(c.data[k].kind) && !/RNA/.test(c.data[k].kind), keys = Object.keys(c.data).sort((a, b) => atac(a) - atac(b) || num(a) - num(b));
     const links = (e) => Object.keys(c.sites).filter((s) => e[s]).map((s) => `<a href="${text(e[s])}">${text(c.sites[s][0])}</a>`).join('');
-    choose($('.plate'), `${keys.length} public studies, one well each. Arrow keys move between them.`, (i) => { const e = c.data[keys[i]]; return `<span><b>${keys[i]}</b> ${text(e.title)}. ${text(e.organism)}, ${atac(keys[i]) ? 'ATAC' : 'RNA'}.</span>${links(e)}<a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=${keys[i]}">GEO</a>`; });
+    choose($('.plate'), `${keys.length} public studies. Arrow keys move between them.`, (i) => { const e = c.data[keys[i]]; return `<span><b>${keys[i]}</b> ${text(e.title)}. ${text(e.organism)}, ${atac(keys[i]) ? 'ATAC' : 'RNA'}.</span>${links(e)}<a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=${keys[i]}">GEO</a>`; });
     const other = $$('.others .w').map((e) => e.dataset.n);
     choose($('.others'), `${other.length} other methods. Arrow keys move between them.`, (i) => `<b>${text(other[i])}</b> ${links(c.methods[other[i]])}`);
   }).catch(() => {});

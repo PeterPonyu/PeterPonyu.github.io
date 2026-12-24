@@ -72,11 +72,11 @@
     if (kind) {
       const e = c[kind][key], others = Object.keys(c.sites).filter((s) => e[s] && s !== site);
       const more = kind === 'data' ? link('https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=' + key, 'GEO') : '';
-      if (others.length) also = `<div class="also" style="--k:var(--${kind})"><b>${esc(e.name || key)}</b><span>This ${kinds[kind]} is also shown here:</span>${others.map((s) => link(e[s], c.sites[s][0])).join('')}${more}</div>`;
+      if (others.length) also = `<div class="also" style="--k:var(--${kind})"><b>${esc(e.name || key)}</b><span>Also on:</span>${others.map((s) => link(e[s], c.sites[s][0])).join('')}${more}</div>`;
     }
     const total = {data: Object.keys(c.data).length, simulated: c.simulated, metrics: Object.keys(c.metrics).length, methods: Object.keys(c.methods).length, code: c.publications};
     box.innerHTML = `<style>${css}</style><nav class="${dark() ? 'dark' : ''}" aria-label="How the public sites connect"><div class="in">
-      <div class="top"><h2>From the data to the code: one set of public records on every site</h2>${link('resources/', 'Search all data sets, metrics and methods')}</div>${also}
+      <div class="top"><h2>Data sets, metrics, methods and code on all sites</h2>${link('resources/', 'Search all records')}</div>${also}
       <ol>${c.steps.map((s) => `<li style="--k:var(--${s.id})"${s.id === step ? ' class="on"' : ''}><strong>${total[s.id] || '?'}</strong><b>${esc(s.name)}</b><span>${esc(s.about || s.note)}</span>${s.pages.map(([w, path, name, note]) =>
         link(path, name || c.sites[w][0], note).replace('<a ', `<a ${w === site ? 'class="mine" ' : ''}${plain(path) === at ? 'aria-current="page" ' : ''}`)).join('')}</li>`).join('')}</ol></div></nav>`;
   }

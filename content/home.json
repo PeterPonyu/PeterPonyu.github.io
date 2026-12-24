@@ -1,23 +1,23 @@
 {
-  "note": "Text of the home page that has no other source. scripts/sync_public_graph.mjs writes it into index.html together with assets/chain/chain.json. A new paper is one more entry in papers and its name in one theme of areas; a method for single cells is also listed in aims. In authors, ^#,*^ is a raised mark. online is the day on which the article went online (for an accepted paper, the day of the decision).",
+  "note": "Text of the home page that has no other source. scripts/sync_public_graph.mjs writes it into index.html together with assets/chain/chain.json. A new paper is one more entry in papers and its name in one theme of areas; a method for single cells is also listed in aims. In authors, ^#,*^ is a raised mark. online is the day on which the article went online (in press: the day of the decision). Only papers as first or corresponding author.",
   "areas": [
     {
       "id": "cells",
-      "name": "Methods for single-cell data",
+      "name": "Single-cell methods",
       "kind": "methods",
-      "about": "Representation, geometry, dynamics, lineage decisions and generation.",
+      "about": "Representation, latent geometry, dynamics, lineage decisions and generation.",
       "themes": [
         {
           "name": "Representation of cell states",
-          "question": "Which few numbers describe a cell, and can they be read?",
+          "question": "Interpretable low-dimensional representations of cells.",
           "papers": [
             "iVAE",
             "CCVGAE"
           ]
         },
         {
-          "name": "Geometry of the latent space",
-          "question": "Which shape should the space between cells have?",
+          "name": "Latent geometry",
+          "question": "Hyperbolic and contrastive latent spaces for hierarchical and continuous structure.",
           "papers": [
             "LiVAE",
             "MCCVAE",
@@ -26,7 +26,7 @@
         },
         {
           "name": "Cell-state dynamics",
-          "question": "How does one state turn into the next?",
+          "question": "Neural differential equations for trajectories and pseudotime.",
           "papers": [
             "GNODEVAE",
             "CODE",
@@ -36,7 +36,7 @@
         },
         {
           "name": "Lineage decisions",
-          "question": "Where does a path branch, and how committed is a cell?",
+          "question": "Reinforcement learning for branching and cell fate.",
           "papers": [
             "scFocus",
             "scRL"
@@ -44,7 +44,7 @@
         },
         {
           "name": "Generation",
-          "question": "Can a model write the cells that a description asks for?",
+          "question": "Conditional generation of single-cell profiles.",
           "papers": [
             "CLOP-DiT"
           ]
@@ -53,13 +53,13 @@
     },
     {
       "id": "trust",
-      "name": "Evaluation and reliability",
+      "name": "Benchmarks and evaluation",
       "kind": "metrics",
-      "about": "Benchmarks, audits and calibration of single-cell models.",
+      "about": "Method comparison, calibration and foundation-model audits.",
       "themes": [
         {
-          "name": "Evaluation and reliability",
-          "question": "When does a good score mean what it seems to mean?",
+          "name": "Benchmarks and evaluation",
+          "question": "Method comparison, calibration and foundation-model audits.",
           "papers": [
             "scCCVGBen",
             "Novel-cell-type scores",
@@ -71,31 +71,16 @@
     },
     {
       "id": "images",
-      "name": "Tissue and aerial images",
+      "name": "Imaging",
       "kind": "simulated",
-      "about": "Mixed patches of tumour tissue, and boxes with a guarantee.",
+      "about": "Tumour tissue and aerial images.",
       "themes": [
         {
-          "name": "Tissue and aerial images",
-          "question": "What does a patch or a box hold, and how sure is that?",
+          "name": "Imaging",
+          "question": "Cell-type composition of tumour tissue, and certified detection in aerial images.",
           "papers": [
             "SPGD-TME",
             "RotCert"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "blood",
-      "name": "Blood stem cells",
-      "kind": "code",
-      "about": "What keeps them going, at rest and after irradiation.",
-      "themes": [
-        {
-          "name": "Blood stem cells",
-          "question": "What keeps them going, at rest and after injury?",
-          "papers": [
-            "Serine metabolism"
           ]
         }
       ]
@@ -110,7 +95,7 @@
       ]
     },
     {
-      "name": "Geometry of the latent space",
+      "name": "Latent geometry",
       "methods": [
         "LiVAE",
         "GAHIB",
@@ -354,7 +339,7 @@
       "repo": "https://github.com/PeterPonyu/scfocus",
       "pypi": "https://pypi.org/project/scfocus-sc/",
       "pip": "scfocus-sc",
-      "line": "SAC-based branching probability detection for lineage focusing.",
+      "line": "Branching probabilities in single-cell data with soft actor-critic learning.",
       "site": "",
       "online": "2025-05-30"
     },
@@ -396,7 +381,7 @@
       "repo": "https://github.com/PeterPonyu/scRL",
       "pypi": "https://pypi.org/project/scrl-fatedecision/",
       "pip": "scrl-fatedecision",
-      "line": "RL for evaluating cell fate decisions in single-cell data.",
+      "line": "Reinforcement learning for cell-fate evaluation in single-cell data.",
       "site": "",
       "online": "2025-06-11"
     },
@@ -412,7 +397,7 @@
       "also": [],
       "repo": "https://github.com/PeterPonyu/sc-novelty-reliability",
       "archive": "https://doi.org/10.5281/zenodo.22224023",
-      "line": "What has to be reported together with a score that calls a cell type new.",
+      "line": "Reporting protocol for zero-shot novel-cell-type scores.",
       "site": ""
     },
     {
@@ -427,14 +412,14 @@
       "also": [],
       "repo": "https://github.com/PeterPonyu/scfm-reg-audit",
       "archive": "https://doi.org/10.5281/zenodo.21724336",
-      "line": "Tests whether gene graphs from RNA foundation models agree with open chromatin and sequence motifs.",
+      "line": "Motif and accessibility alignment of gene graphs from RNA foundation models.",
       "site": ""
     },
     {
       "name": "Count decoders",
       "year": 2026,
       "online": "2026-12-16",
-      "status": "accepted",
+      "status": "in press",
       "title": "Calibration gains from added dispersion need not carry over to marker recovery in single-cell count decoders",
       "authors": "Fu, Z.^*^",
       "journal": "PeerJ Computer Science",
@@ -443,7 +428,7 @@
       "also": [],
       "repo": "https://github.com/PeterPonyu/HetCLOP-site",
       "archive": "https://doi.org/10.5281/zenodo.21524011",
-      "line": "Compares the dispersion of count decoders at fixed means: calibration, energy distance and marker recall.",
+      "line": "Dispersion, calibration and marker recovery in single-cell count decoders.",
       "site": "HetCLOP-site/"
     },
     {
@@ -463,7 +448,7 @@
       ],
       "repo": "",
       "archive": "https://doi.org/10.5281/zenodo.22759792",
-      "line": "Estimates which cell types share a patch of tumour tissue, and says when the answer can be reported.",
+      "line": "Cell-type composition of mixed spots in tumour tissue.",
       "site": "SPGD-TME-site/"
     },
     {
@@ -478,28 +463,8 @@
       "also": [],
       "repo": "https://github.com/PeterPonyu/rotcert",
       "archive": "https://doi.org/10.5281/zenodo.21392292",
-      "line": "Guaranteed error bounds for rotated boxes around ships, vehicles and tanks in aerial images.",
+      "line": "Conformal certificates for oriented object detection in aerial images.",
       "site": "rotcert/"
-    },
-    {
-      "name": "Serine metabolism",
-      "year": 2024,
-      "online": "2024-08-23",
-      "role": "co-author",
-      "title": "Mitochondrial serine catabolism safeguards maintenance of the hematopoietic stem cell pool in homeostasis and injury",
-      "authors": "Du, C., Liu, C., Yu, K., Zhang, S., Fu, Z. and 12 more",
-      "journal": "Cell Stem Cell",
-      "volume": "31(10), 1484–1500.e9",
-      "doi": "10.1016/j.stem.2024.07.009",
-      "also": [
-        [
-          "PubMed",
-          "https://pubmed.ncbi.nlm.nih.gov/39181130/"
-        ]
-      ],
-      "repo": "",
-      "line": "Serine from the diet protects blood stem cells from ferroptosis, at rest and after irradiation.",
-      "site": ""
     }
   ],
   "packages": [
@@ -508,28 +473,28 @@
       "repo": "https://github.com/PeterPonyu/MoCoO",
       "pypi": "https://pypi.org/project/mocoo/",
       "pip": "mocoo",
-      "line": "Count VAE in PyTorch for single-cell embeddings, with optional momentum contrast and neural ODE heads.",
+      "line": "Count-based VAE for single-cell embeddings with momentum contrast and neural ODE modules.",
       "preprint": "10.64898/2026.03.27.714791",
       "preprint_title": "MoCoO: Momentum Contrast ODE-Regularized VAE for Single-Cell Trajectory Inference and Representation Learning"
     },
     {
       "site": "panode-dpmm",
       "repo": "https://github.com/PeterPonyu/PanODE-DPMM",
-      "line": "Research code for autoencoders regularized by a Dirichlet process mixture.",
+      "line": "Autoencoders with a Dirichlet process mixture prior and flow-matching refinement.",
       "preprint": "10.64898/2026.03.26.714611",
       "preprint_title": "Adaptive Cluster-Count Autoencoders with Dirichlet Process Priors for Geometry-Aware Single-Cell Representation Learning"
     },
     {
       "site": "panode-topic",
       "repo": "https://github.com/PeterPonyu/PanODE-Topic",
-      "line": "Topic-FM and Pure-VAE model families for single-cell representation learning.",
+      "line": "Neural topic models with flow-matching refinement for single-cell data.",
       "preprint": "10.64898/2026.03.26.714651",
       "preprint_title": "Simplex-Constrained Neural Topic VAEs with Flow Refinement for Interpretable Single-Cell Gene-Program Discovery"
     },
     {
       "site": "scmetaintel",
       "repo": "https://github.com/PeterPonyu/scMetaIntel-Hub",
-      "line": "Local software that fetches GEO studies, enriches and normalizes their metadata, and searches them."
+      "line": "Search for single-cell studies in GEO with local language models."
     }
   ],
   "simulated": [
@@ -555,13 +520,13 @@
     }
   ],
   "sites": {
-    "scportal": "Browse the data sets, metrics and methods of all the benchmarks in one place.",
-    "iaode": "Move a slider through the simulated trajectories and watch six metrics respond.",
-    "laior": "Compare the methods of the LAIOR benchmark, metric by metric.",
-    "mccvae": "The RNA and ATAC data sets, metrics and baseline methods of the MCCVAE benchmark.",
-    "cards": "A page for each record of the scCCVGBen benchmark, 100 RNA and 100 ATAC.",
-    "atlas": "The same benchmark as a reference, with its encoders, cell graphs and metrics explained.",
-    "gahib": "How the GAHIB method works, with its data sets, metrics and code."
+    "scportal": "Data sets, metrics and methods of all benchmarks in one place.",
+    "iaode": "Simulated trajectories, public scATAC-seq and scRNA-seq studies, and the iAODE package.",
+    "laior": "Models, data sets and metrics of the LAIOR benchmark.",
+    "mccvae": "Data sets, metrics and baseline methods of the MCCVAE benchmark.",
+    "cards": "Records of the scCCVGBen benchmark: 100 RNA and 100 ATAC data sets.",
+    "atlas": "Encoders, cell graphs, metrics and data sets of scCCVGBen.",
+    "gahib": "Method, results, data sets and code of GAHIB."
   },
   "short": {
     "laior": "LAIOR",
@@ -573,6 +538,6 @@
     "cards": "scCCVGBen"
   },
   "other": {
-    "mrna_intersection": "Browse differential expression, enrichment and intersections of mRNA sequencing results, and search for a gene."
+    "mrna_intersection": "Gene overlap across six mouse mRNA-seq comparisons."
   }
 }
