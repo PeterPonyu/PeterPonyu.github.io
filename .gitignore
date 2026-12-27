@@ -1,0 +1,10 @@
+# local tools
+.cloud/
+
+# local notes
+DESIGN.md
+*.live.txt
+.env
+.env.*
+!.env.example
+node_modules/
