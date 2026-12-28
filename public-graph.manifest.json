@@ -9,7 +9,6 @@
       "homepage": "Homepage",
       "scportal": "SCPortal",
       "liora_benchmarks": "LAIOR Benchmarks",
-      "mrna_intersection": "Mouse mRNA overlap",
       "iaode_pages": "iAODE Pages",
       "iaode_workspace": "iAODE Workspace",
       "mccvae": "MCCVAE",
@@ -40,7 +39,6 @@
       "related_sites": [
         "scportal",
         "liora_benchmarks",
-        "mrna_intersection",
         "iaode_pages",
         "mccvae",
         "scccvgben",
@@ -78,7 +76,6 @@
       "related_sites": [
         "homepage",
         "liora_benchmarks",
-        "mrna_intersection",
         "iaode_pages",
         "mccvae",
         "scccvgben",
@@ -123,37 +120,6 @@
       ],
       "source_repo": "PeterPonyu/liora-ui",
       "deploy_repo": "PeterPonyu/liora-ui"
-    },
-    {
-      "id": "mrna_intersection",
-      "name": "Mouse mRNA overlap",
-      "surface_kind": "pages",
-      "surface_group": "mrna_intersection",
-      "canonical_url": "https://peterponyu.github.io/mrnapp-intersection/",
-      "role": "utility",
-      "availability": "public",
-      "indexing": {
-        "mode": "index_follow"
-      },
-      "visibility": {
-        "homepage": "primary",
-        "homepage_order": 2,
-        "scportal": "featured",
-        "sitemap": true
-      },
-      "presentation": {
-        "homepage": {
-          "kind": "Utility",
-          "summary": "Interactive mRNA intersection analysis and visualization tool.",
-          "cta_label": "Launch"
-        }
-      },
-      "related_sites": [
-        "homepage",
-        "scportal"
-      ],
-      "source_repo": "PeterPonyu/mrnapp-intersection",
-      "deploy_repo": "PeterPonyu/mrnapp-intersection"
     },
     {
       "id": "iaode_pages",

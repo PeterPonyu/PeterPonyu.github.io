@@ -490,11 +490,6 @@
       "line": "Neural topic models with flow-matching refinement for single-cell data.",
       "preprint": "10.64898/2026.03.26.714651",
       "preprint_title": "Simplex-Constrained Neural Topic VAEs with Flow Refinement for Interpretable Single-Cell Gene-Program Discovery"
-    },
-    {
-      "site": "scmetaintel",
-      "repo": "https://github.com/PeterPonyu/scMetaIntel-Hub",
-      "line": "Search for single-cell studies in GEO with local language models."
     }
   ],
   "simulated": [
@@ -536,8 +531,5 @@
   },
   "shared": {
     "cards": "scCCVGBen"
-  },
-  "other": {
-    "mrna_intersection": "Gene overlap across six mouse mRNA-seq comparisons."
   }
 }

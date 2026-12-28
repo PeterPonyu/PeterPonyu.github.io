@@ -159,14 +159,6 @@ ${rest.length ? last : ''}
 /* the same sites as a short list, for the page that answers a wrong address */
 export const siteList = (chain, content) => recordSites(chain).map((s) => `<li><a href="/${chain.sites[s][1]}">${esc(chain.sites[s][0])}</a> ${esc(content.sites[s] || '')}</li>`).join('\n');
 
-/* visible sites of the public graph that are not single-cell sites */
-export function otherSites(chain, content, manifest) {
-  const here = new Set(Object.values(chain.sites).map(([, path]) => SITE + path));
-  return manifest.sites.filter((s) => s.availability === 'public' && s.visibility.homepage !== 'hidden' && s.canonical_url && !here.has(s.canonical_url))
-    .sort((a, b) => a.visibility.homepage_order - b.visibility.homepage_order)
-    .map((s) => `<div data-site="${s.id}"><dt><a class="f-link" href="${s.canonical_url}">${esc(s.name)}</a></dt><dd>${esc(content.other?.[s.id] || s.presentation.homepage.summary)}</dd></div>`).join('\n');
-}
-
 /* ---- resources/index.html: one table of all records; every site that shows more than one record has a column of wells */
 export function index(chain, content) {
   const S = studies(chain), up = '../', cols = Object.keys(chain.sites).filter((s) => recordsOn(chain, s) > 1), n = cols.length;

@@ -35,7 +35,7 @@ const marked = (html, name) => {
 const count = (html, pattern) => (html.match(pattern) ?? []).length;
 const hasExactHref = (html, url) => html.includes(`href="${url}"`) || html.includes(`href="${url}/"`);
 const hasAttribute = (tag, attributeName) => new RegExp(`\\b${attributeName}=["'][^"']+["']`, 'i').test(tag);
-const graph = marked(homepage, 'PUBLIC_GRAPH_SITES') + marked(homepage, 'PUBLIC_GRAPH_OTHER');
+const graph = marked(homepage, 'PUBLIC_GRAPH_SITES');
 const row = (id) => graph.match(new RegExp(`<(tr|div)\\b[^>]*\\bdata-site="${id}"[\\s\\S]*?</\\1>`))?.[0] ?? '';
 
 const homepageSite = siteById.get('homepage');
@@ -125,7 +125,7 @@ for (const [name, html] of Object.entries({ ...pages, 'sitemap.xml': sitemap }))
 }
 
 // addresses inside the home page that other pages and bookmarks use
-for (const id of ['pubs', 'soft', 'records', 'apps', 'about', 'contact', 'journey', 'focus', 'routes', 'edit-maps', 'ai-usage']) {
+for (const id of ['pubs', 'soft', 'records', 'apps', 'about', 'contact', 'journey', 'focus', 'routes', 'ai-usage']) {
   assert(count(homepage, new RegExp(`\\bid="${id}"`, 'g')) === 1, `Homepage must keep the address #${id}.`);
 }
 

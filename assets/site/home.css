@@ -183,12 +183,10 @@ html:not(.js) :is(.dial,.runs,.f-theme,#step-simulated>p span){display:none}
 .chain .rest th{font-weight:700;font-size:1.16rem}.chain .rest th span{font-weight:400;font-size:1.0625rem}
 
 /* ---- the second line of work, other sites, contact */
-.pair{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(32px,5vw,80px)}
-.pair .f-lead{margin-top:12px}
+#focus .f-lead{margin-top:12px}
 .lines{margin-top:20px!important}
 .lines>div{display:grid;grid-template-columns:7.4rem 1fr;gap:4px 20px;border-top:1px solid var(--line);padding:13px 0 15px}
 .lines dt{font-weight:700}.lines dd{margin:0;max-width:36em}
-#edit-maps .lines>div{grid-template-columns:1fr}#edit-maps dt{font-size:1.16rem}#edit-maps dt a{position:relative}#edit-maps dt a::before{content:"";position:absolute;inset:-9px 0}
 .reach{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(24px,4vw,56px);align-items:start}
 .reach .f-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mail{font-size:clamp(1.35rem,1rem + 1.4vw,1.9rem);font-weight:700;margin:10px 0 8px!important}
@@ -234,7 +232,7 @@ html:not(.js) :is(.dial,.runs,.f-theme,#step-simulated>p span){display:none}
   .stage{grid-column:1;grid-row:auto;min-height:0;margin-inline:calc(-1*var(--gap));clip-path:polygon(22px 0,100% 0,100% 100%,0 100%,0 22px);padding:22px var(--gap) 18px;--row:36px;scroll-margin-top:8px}
   .foot{display:grid;gap:4px}
   .f-page .next{min-height:48px;font-size:1.06rem}
-  .top,.pair,.reach,.lost{grid-template-columns:minmax(0,1fr)}
+  .top,.reach,.lost{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:760px){
   .group{display:block;border-top:0;margin-top:26px}.group:first-of-type{margin-top:0}

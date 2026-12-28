@@ -11,7 +11,6 @@ import {
   validateIaodePublicFixture,
   validateIaodeReadmeFixture,
   validateMccvaeFixture,
-  validateMrnaReadmeFixture,
   validateProfileReadmeFixture,
 } from './frontend_quality_fixtures.mjs';
 
@@ -89,19 +88,6 @@ const V2A_SURFACES = {
         localPath: path.resolve(root, '../PeterPonyu-profile/README.md'),
         preferLocal: false,
         fileName: 'profile-readme.md',
-      },
-    },
-  },
-  mrna: {
-    label: 'Mouse mRNA overlap',
-    sources: {
-      readme: {
-        label: 'README',
-        url: 'https://raw.githubusercontent.com/PeterPonyu/mrnapp-intersection/main/README.md',
-        githubApiUrl: 'https://api.github.com/repos/PeterPonyu/mrnapp-intersection/readme?ref=main',
-        localPath: path.resolve(root, '../peterponyu-readme-audit/mrnapp-intersection/README.md'),
-        preferLocal: false,
-        fileName: 'mrna-intersection-readme.md',
       },
     },
   },
@@ -632,9 +618,6 @@ const checkV2ASurface = (surfaceKey, fetchedSources) => {
   if (surfaceKey === 'profile') {
     const readme = fetchedSources.readme?.text ?? '';
     validationFailures.push(...validateProfileReadmeFixture(readme));
-  } else if (surfaceKey === 'mrna') {
-    const readme = fetchedSources.readme?.text ?? '';
-    validationFailures.push(...validateMrnaReadmeFixture(readme));
   } else if (surfaceKey === 'mccvae') {
     validationFailures.push(...validateMccvaeFixture(fetchedSources.page?.text ?? ''));
   } else if (surfaceKey === 'iaode') {

@@ -1,0 +1,260 @@
+{
+  "ok": true,
+  "timestamp": "20261228T023852Z",
+  "mode": "fixture-self-test",
+  "reportDir": "reports/frontend-quality-20261228T023852Z",
+  "failures": [],
+  "cases": [
+    {
+      "id": "homepage-paper-row-removed",
+      "ok": true,
+      "expectedFailure": "Homepage must list as many papers as its heading says.",
+      "observedFailures": [
+        {
+          "surface": "homepage",
+          "message": "Homepage must list as many papers as its heading says."
+        }
+      ]
+    },
+    {
+      "id": "homepage-doi-removed",
+      "ok": true,
+      "expectedFailure": "Every paper on the homepage must link to its DOI or say that it is in press.",
+      "observedFailures": [
+        {
+          "surface": "homepage",
+          "message": "Every paper on the homepage must link to its DOI or say that it is in press."
+        }
+      ]
+    },
+    {
+      "id": "homepage-install-command-removed",
+      "ok": true,
+      "expectedFailure": "Every paper with a package must show its install command.",
+      "observedFailures": [
+        {
+          "surface": "homepage",
+          "message": "Every paper with a package must show its install command."
+        }
+      ]
+    },
+    {
+      "id": "homepage-index-link-removed",
+      "ok": true,
+      "expectedFailure": "Homepage must link to the index of all records.",
+      "observedFailures": [
+        {
+          "surface": "homepage",
+          "message": "Homepage must link to the index of all records."
+        }
+      ]
+    },
+    {
+      "id": "homepage-atlas-link-removed",
+      "ok": true,
+      "expectedFailure": "Homepage must link to the scCCVGBen atlas.",
+      "observedFailures": [
+        {
+          "surface": "homepage",
+          "message": "Homepage must link to the scCCVGBen atlas."
+        }
+      ]
+    },
+    {
+      "id": "homepage-local-address-shown",
+      "ok": true,
+      "expectedFailure": "Homepage must not contain local addresses or paths.",
+      "observedFailures": [
+        {
+          "surface": "homepage",
+          "message": "Homepage must not contain local addresses or paths."
+        }
+      ]
+    },
+    {
+      "id": "homepage-mccvae-portal-removed",
+      "ok": true,
+      "expectedFailure": "Homepage must link to the MCCVAE portal.",
+      "observedFailures": [
+        {
+          "surface": "homepage",
+          "message": "Homepage must link to the MCCVAE portal."
+        }
+      ]
+    },
+    {
+      "id": "scportal-liora-link-removed",
+      "ok": true,
+      "expectedFailure": "SCPortal must link to Liora/LAIOR.",
+      "observedFailures": [
+        {
+          "surface": "scportal",
+          "message": "SCPortal must link to Liora/LAIOR."
+        }
+      ]
+    },
+    {
+      "id": "scportal-model-route-removed",
+      "ok": true,
+      "expectedFailure": "SCPortal must link to datasets, explorer, benchmarks, and models public routes.",
+      "observedFailures": [
+        {
+          "surface": "scportal",
+          "message": "SCPortal must link to datasets, explorer, benchmarks, and models public routes."
+        }
+      ]
+    },
+    {
+      "id": "liora-metric-route-removed",
+      "ok": true,
+      "expectedFailure": "Liora must link to model, dataset, and metric routes.",
+      "observedFailures": [
+        {
+          "surface": "liora",
+          "message": "Liora must link to model, dataset, and metric routes."
+        }
+      ]
+    },
+    {
+      "id": "liora-zero-dataset-count",
+      "ok": true,
+      "expectedFailure": "Liora datasets count must be nonzero.",
+      "observedFailures": [
+        {
+          "surface": "liora",
+          "message": "Liora datasets count must be nonzero."
+        }
+      ]
+    },
+    {
+      "id": "liora-visible-counts-removed-but-hydration-kept",
+      "ok": true,
+      "expectedFailure": "Liora models count must be present.",
+      "observedFailures": [
+        {
+          "surface": "liora",
+          "message": "Liora models count must be present."
+        },
+        {
+          "surface": "liora",
+          "message": "Liora models count must be nonzero."
+        },
+        {
+          "surface": "liora",
+          "message": "Liora datasets count must be present."
+        },
+        {
+          "surface": "liora",
+          "message": "Liora datasets count must be nonzero."
+        },
+        {
+          "surface": "liora",
+          "message": "Liora metrics count must be present."
+        },
+        {
+          "surface": "liora",
+          "message": "Liora metrics count must be nonzero."
+        }
+      ]
+    },
+    {
+      "id": "homepage-iaode-training-interface-linked",
+      "ok": true,
+      "expectedFailure": "Homepage must not link to the iAODE training interface.",
+      "observedFailures": [
+        {
+          "surface": "homepage",
+          "message": "Homepage must not link to the iAODE training interface."
+        }
+      ]
+    },
+    {
+      "id": "mccvae-metric-route-removed",
+      "ok": true,
+      "expectedFailure": "MCCVAE must link to its model, dataset, and metric pages.",
+      "observedFailures": [
+        {
+          "surface": "mccvae",
+          "message": "MCCVAE must link to its model, dataset, and metric pages."
+        }
+      ]
+    },
+    {
+      "id": "mccvae-hidden-from-search",
+      "ok": true,
+      "expectedFailure": "The MCCVAE portal must allow indexing.",
+      "observedFailures": [
+        {
+          "surface": "mccvae",
+          "message": "The MCCVAE portal must allow indexing."
+        }
+      ]
+    },
+    {
+      "id": "iaode-training-interface-linked",
+      "ok": true,
+      "expectedFailure": "The iAODE page must not link to the training interface.",
+      "observedFailures": [
+        {
+          "surface": "iaode",
+          "message": "The iAODE page must not link to the training interface."
+        }
+      ]
+    },
+    {
+      "id": "profile-homepage-link-removed",
+      "ok": true,
+      "expectedFailure": "Profile README must link to the canonical homepage.",
+      "observedFailures": [
+        {
+          "surface": "profileReadme",
+          "message": "Profile README must link to the canonical homepage."
+        }
+      ]
+    },
+    {
+      "id": "profile-mcc-paper-removed",
+      "ok": true,
+      "expectedFailure": "Profile README must link to the published MCCVAE paper and its code.",
+      "observedFailures": [
+        {
+          "surface": "profileReadme",
+          "message": "Profile README must link to the published MCCVAE paper and its code."
+        }
+      ]
+    },
+    {
+      "id": "profile-current-focus-removed",
+      "ok": true,
+      "expectedFailure": "Profile README must name both lines of work.",
+      "observedFailures": [
+        {
+          "surface": "profileReadme",
+          "message": "Profile README must name both lines of work."
+        }
+      ]
+    },
+    {
+      "id": "profile-publications-heading-removed",
+      "ok": true,
+      "expectedFailure": "Profile README must keep a section with publications.",
+      "observedFailures": [
+        {
+          "surface": "profileReadme",
+          "message": "Profile README must keep a section with publications."
+        }
+      ]
+    },
+    {
+      "id": "profile-identity-links-removed",
+      "ok": true,
+      "expectedFailure": "Profile README must link to ORCID and Scopus.",
+      "observedFailures": [
+        {
+          "surface": "profileReadme",
+          "message": "Profile README must link to ORCID and Scopus."
+        }
+      ]
+    }
+  ]
+}

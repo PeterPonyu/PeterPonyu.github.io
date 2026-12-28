@@ -146,7 +146,6 @@ homepage = fill(homepage, 'STAGE', pages.stage(chain, content));
 homepage = fill(homepage, 'PUBLICATION_LIST', pages.papers(content));
 homepage = fill(homepage, 'PACKAGE_LIST', pages.packages(chain, content));
 homepage = fill(homepage, 'PUBLIC_GRAPH_SITES', pages.sites(chain, content, manifest));
-homepage = fill(homepage, 'PUBLIC_GRAPH_OTHER', pages.otherSites(chain, content, manifest));
 
 let index = fs.readFileSync(indexPath, 'utf8');
 for (const [name, body] of Object.entries(pages.index(chain, content))) index = fill(index, name, body, /ORGANISMS|SITES/.test(name));

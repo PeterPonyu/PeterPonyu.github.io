@@ -148,12 +148,6 @@ Islands and bridges: Momentum contrastive coupling unifies discrete and continuo
 
 [ORCID](https://orcid.org/0009-0001-8329-0108) [Scopus](https://www.scopus.com/authid/detail.uri?authorId=59315299200)
 `,
-  mrnaReadme: `# Mouse mRNA overlap
-
-Browse precomputed mRNA-seq analysis results.
-
-[Zeyu Fu](https://peterponyu.github.io/) [Site](https://peterponyu.github.io/mrnapp-intersection/)
-`,
 });
 
 const negativeCases = Object.freeze([
@@ -333,14 +327,6 @@ const negativeCases = Object.freeze([
       profileReadme: fixtures.profileReadme.replace('https://orcid.org/0009-0001-8329-0108', '#'),
     }),
   },
-  {
-    id: 'mrna-homepage-link-removed',
-    expectedFailure: 'mRNA README must link to the homepage.',
-    mutate: (fixtures) => ({
-      ...fixtures,
-      mrnaReadme: fixtures.mrnaReadme.replace('(https://peterponyu.github.io/)', '(https://example.com/)'),
-    }),
-  },
 ]);
 
 function stripNonVisibleBlocks(value) {
@@ -503,13 +489,6 @@ export function validateProfileReadmeFixture(markdown) {
   return failures;
 }
 
-export function validateMrnaReadmeFixture(markdown) {
-  const failures = [];
-  collectCheck(/https:\/\/peterponyu\.github\.io\/(?![A-Za-z0-9_-])/i.test(markdown), 'mRNA README must link to the homepage.', failures);
-  collectCheck(!/(localhost|127\.0\.0\.1|file:\/|\/home\/)/i.test(markdown), 'mRNA README must not contain local addresses or paths.', failures);
-  return failures;
-}
-
 export function validateFlagshipHtmlFixtures(fixtures) {
   const checks = {
     homepage: validateHomepageFixture(fixtures.homepage),
@@ -518,7 +497,6 @@ export function validateFlagshipHtmlFixtures(fixtures) {
     mccvae: validateMccvaeFixture(fixtures.mccvae),
     iaode: validateIaodeFixture(fixtures.iaode),
     profileReadme: validateProfileReadmeFixture(fixtures.profileReadme),
-    mrnaReadme: validateMrnaReadmeFixture(fixtures.mrnaReadme),
   };
   const failures = Object.entries(checks).flatMap(([surface, list]) =>
     list.map((message) => ({ surface, message })),
